@@ -1,0 +1,1075 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap');
+
+/* ============================================
+   JM RESIDENCY - HOMEPAGE ABOUT SECTION
+   Synced with Navbar, Footer, Hero & Logo palette:
+   - Ivory Cream (#fcf9f2 / #f6efe0)
+   - Midnight Obsidian Navy (#071a26 / #041018)
+   - Temple Bronze Gold (#b57a2c / #d9a85a)
+   - Sun Amber (#f2b86b)
+   - Vermilion Crimson (#c82323)
+============================================ */
+
+.homepage-about {
+  --jm-ivory: #fcf9f2;
+  --jm-cream: #f6efe0;
+  --jm-cream-2: #ede1c6;
+  --jm-gold: #b57a2c;
+  --jm-gold-dark: #8f5c1a;
+  --jm-gold-light: #d9a85a;
+  --jm-sun: #f2b86b;
+  --jm-crimson: #c82323;
+  --jm-crimson-dark: #9e1616;
+  --jm-navy: #071a26;
+  --jm-navy-deep: #041018;
+  --jm-navy-light: #123145;
+  --jm-muted: #556b78;
+
+  --grad-navy: linear-gradient(135deg, #123145 0%, #071a26 100%);
+  --grad-crimson: linear-gradient(135deg, #c82323 0%, #9e1616 100%);
+  --grad-gold: linear-gradient(135deg, #d9a85a 0%, #b57a2c 100%);
+
+  position: relative;
+  width: 100%;
+  padding: 75px 4%;
+  background:
+    radial-gradient(circle at 8% 15%, rgba(242, 184, 107, 0.22), transparent 45%),
+    radial-gradient(circle at 95% 90%, rgba(200, 35, 35, 0.08), transparent 45%),
+    linear-gradient(135deg, var(--jm-ivory) 0%, var(--jm-cream) 65%, var(--jm-cream-2) 100%);
+  overflow: hidden;
+  font-family: "Plus Jakarta Sans", "Poppins", sans-serif;
+  box-sizing: border-box;
+}
+
+.homepage-about *,
+.homepage-about *::before,
+.homepage-about *::after {
+  box-sizing: border-box;
+}
+
+/* Regal top accent bar matching Navbar & Footer */
+.homepage-about::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3.5px;
+  background: linear-gradient(
+    90deg,
+    var(--jm-navy) 0%,
+    var(--jm-gold) 35%,
+    var(--jm-crimson) 68%,
+    var(--jm-gold-light) 100%
+  );
+}
+
+/* ============================================
+   MAIN CONTAINER
+============================================ */
+
+.about-container {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: .94fr 1.06fr;
+  align-items: center;
+  gap: 55px;
+}
+
+/* ============================================
+   IMAGE COLLAGE
+============================================ */
+
+.about-visual {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  height: 510px;
+  margin: 0 auto;
+}
+
+.about-main-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 84%;
+  height: 420px;
+  overflow: hidden;
+  border-radius: 30px 30px 0 30px;
+  border: 1.5px solid rgba(181, 122, 44, 0.35);
+  background: var(--jm-cream-2);
+  opacity: 0;
+  transform: translate(-140px, 32px) scale(.86);
+  transition:
+    opacity 1.2s ease,
+    transform 1.5s cubic-bezier(.16,1,.3,1);
+  box-shadow: 0 22px 48px rgba(7, 26, 38, 0.18);
+}
+
+.about-visible .about-main-image {
+  opacity: 1;
+  transform: translate(0) scale(1);
+}
+
+.about-main-image img,
+.about-secondary-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 1.4s cubic-bezier(.2,.7,.3,1);
+}
+
+.about-main-image:hover img,
+.about-secondary-image:hover img {
+  transform: scale(1.07);
+}
+
+/* IMAGE OVERLAY */
+
+.image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(7, 26, 38, 0.14),
+    transparent 55%,
+    rgba(181, 122, 44, 0.16)
+  );
+  pointer-events: none;
+}
+
+/* IMAGE SHINE */
+
+.image-shine {
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(255, 255, 255, 0.32),
+    transparent
+  );
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+
+.about-visible .image-shine {
+  animation: imageShine 2.2s ease 1.5s forwards;
+}
+
+@keyframes imageShine {
+  from { left: -150%; }
+  to { left: 170%; }
+}
+
+/* ============================================
+   EXPERIENCE BADGE
+============================================ */
+
+.experience-badge {
+  position: absolute;
+  top: 120px;
+  right: 1%;
+  z-index: 5;
+  width: 124px;
+  height: 120px;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  border-radius: 16px;
+  background: var(--grad-navy);
+  color: var(--jm-ivory);
+  border: 1.5px solid var(--jm-gold-light);
+  border-bottom: 3.5px solid var(--jm-crimson);
+  box-shadow: 0 18px 38px rgba(4, 16, 24, 0.35);
+  opacity: 0;
+  transform: translateX(130px) rotate(10deg) scale(.72);
+  transition:
+    opacity 1s ease .7s,
+    transform 1.3s cubic-bezier(.16,1,.3,1) .7s;
+}
+
+.about-visible .experience-badge {
+  opacity: 1;
+  transform: translateX(0) rotate(0) scale(1);
+  animation: badgeFloat 4.5s ease-in-out 2.1s infinite;
+}
+
+.experience-number {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--jm-gold-light);
+}
+
+.experience-years,
+.experience-text {
+  font-size: 13.5px;
+  color: rgba(252, 249, 242, 0.9);
+  margin-top: 2px;
+}
+
+.badge-decoration {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  right: -7px;
+  top: -7px;
+  border-top: 2.5px solid var(--jm-crimson);
+  border-right: 2.5px solid var(--jm-crimson);
+  border-radius: 0 10px 0 0;
+}
+
+@keyframes badgeFloat {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -8px; }
+}
+
+/* ============================================
+   SECONDARY IMAGE
+============================================ */
+
+.about-secondary-image {
+  position: absolute;
+  right: 0;
+  bottom: 8px;
+  width: 60%;
+  height: 245px;
+  border: 7px solid var(--jm-ivory);
+  border-radius: 28px;
+  overflow: hidden;
+  z-index: 3;
+  background: var(--jm-cream-2);
+  opacity: 0;
+  transform: translate(130px,130px) scale(.75);
+  transition:
+    opacity 1.2s ease .45s,
+    transform 1.5s cubic-bezier(.16,1,.3,1) .45s;
+  box-shadow: 0 20px 44px rgba(7, 26, 38, 0.22);
+}
+
+.about-visible .about-secondary-image {
+  opacity: 1;
+  transform: translate(0) scale(1);
+  animation: secondaryFloat 5s ease-in-out 2s infinite;
+}
+
+@keyframes secondaryFloat {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -10px; }
+}
+
+/* ============================================
+   DECORATIVE CIRCLE
+============================================ */
+
+.about-circle-decoration {
+  position: absolute;
+  width: 165px;
+  height: 165px;
+  right: -36px;
+  bottom: -24px;
+  border: 1.5px dashed rgba(181, 122, 44, 0.45);
+  border-radius: 50%;
+  z-index: 0;
+  opacity: 0;
+  transform: scale(.4);
+  transition:
+    opacity 1.5s ease 1s,
+    transform 1.5s ease 1s;
+}
+
+.about-visible .about-circle-decoration {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ============================================
+   CONTENT SECTION
+============================================ */
+
+.about-content {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  z-index: 2;
+}
+
+.reveal-item {
+  opacity: 0;
+}
+
+.about-visible .reveal-item {
+  animation: revealUp 1.1s cubic-bezier(.16,1,.3,1)
+    var(--item-delay,0s) both;
+}
+
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(42px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ORNAMENT */
+
+.about-ornament {
+  width: 175px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: var(--jm-crimson);
+  margin-bottom: 8px;
+  --item-delay: .1s;
+}
+
+.about-ornament span {
+  position: relative;
+  width: 56px;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--jm-navy), var(--jm-gold), var(--jm-crimson));
+}
+
+.about-ornament span::after {
+  content: "✣";
+  position: absolute;
+  top: -10px;
+  font-size: 11px;
+  color: var(--jm-gold-dark);
+}
+
+.about-ornament span:first-child::after {
+  left: 0;
+}
+
+.about-ornament span:last-child::after {
+  right: 0;
+}
+
+.about-ornament div {
+  font-size: 26px;
+  line-height: 1;
+}
+
+/* LABEL */
+
+.about-label {
+  display: block;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  color: var(--jm-gold-dark);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  margin-bottom: 10px;
+  --item-delay: .25s;
+}
+
+/* HEADING */
+
+.about-heading {
+  position: relative;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(34px,3.2vw,48px);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -.6px;
+  color: var(--jm-navy);
+  margin: 0 0 32px;
+  --item-delay: .4s;
+}
+
+.about-heading::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -15px;
+  width: 58px;
+  height: 3.5px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--jm-gold), var(--jm-crimson));
+}
+
+/* DESCRIPTION */
+
+.about-description {
+  width: 100%;
+  max-width: 100%;
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: var(--jm-muted);
+  font-weight: 400;
+  margin: 0 0 26px;
+  --item-delay: .58s;
+}
+
+/* ============================================
+   SERVICE CARDS
+============================================ */
+
+.about-service-cards {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 18px;
+  margin-bottom: 26px;
+}
+
+.about-service-card {
+  min-height: 86px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border: 1.5px solid rgba(181, 122, 44, 0.25);
+  border-left: 3.5px solid var(--jm-gold);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 8px 22px rgba(7, 26, 38, 0.08);
+  transition:
+    translate .45s cubic-bezier(.16,1,.3,1),
+    box-shadow .45s ease,
+    border-color .35s ease,
+    background .35s ease;
+}
+
+.about-service-card:nth-child(1) {
+  --item-delay: .78s;
+}
+
+.about-service-card:nth-child(2) {
+  --item-delay: .95s;
+}
+
+.about-service-card:hover {
+  translate: 0 -7px;
+  background: #ffffff;
+  border-color: var(--jm-gold-light);
+  border-left-color: var(--jm-crimson);
+  box-shadow: 0 18px 36px rgba(7, 26, 38, 0.14);
+}
+
+.service-icon {
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--grad-navy);
+  border: 1px solid rgba(217, 168, 90, 0.5);
+  border-radius: 16px;
+  color: var(--jm-gold-light);
+  box-shadow: 0 8px 16px rgba(7, 26, 38, 0.25);
+  transition: transform .45s ease, background .45s ease, color .45s ease;
+}
+
+.service-icon svg {
+  width: 32px;
+  height: 32px;
+}
+
+.about-service-card:hover .service-icon {
+  transform: rotate(-8deg) scale(1.08);
+  background: var(--grad-crimson);
+  color: #ffffff;
+}
+
+.about-service-card > span {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 21px;
+  line-height: 1.18;
+  font-weight: 700;
+  color: var(--jm-navy);
+}
+
+/* ============================================
+   FEATURES
+============================================ */
+
+.about-features {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 14px 20px;
+  margin-bottom: 28px;
+}
+
+.about-feature {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--jm-navy);
+  min-width: 0;
+}
+
+.feature-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  border-radius: 50%;
+  background: rgba(181, 122, 44, 0.16);
+  color: var(--jm-gold-dark);
+  font-size: 14px;
+  transition: transform .45s ease, background .35s ease, color .35s ease;
+}
+
+.about-feature:hover .feature-icon {
+  transform: rotate(90deg) scale(1.15);
+  background: var(--jm-crimson);
+  color: #ffffff;
+}
+
+/* ============================================
+   BOOK ROOM BUTTON
+============================================ */
+
+.about-discover-button {
+  position: relative;
+  width: fit-content;
+  min-width: 195px;
+  height: 50px;
+  padding: 0 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  white-space: nowrap;
+  border-radius: 999px;
+  background: var(--grad-navy);
+  border: 1.5px solid var(--jm-gold-light);
+  color: var(--jm-ivory);
+  text-decoration: none;
+  font-size: 14.5px;
+  font-weight: 700;
+  overflow: hidden;
+  box-shadow: 0 12px 24px rgba(7, 26, 38, 0.28);
+  --item-delay: 1.95s;
+  transition: translate .4s ease, box-shadow .4s ease, color .35s ease;
+}
+
+.about-discover-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--grad-crimson);
+  opacity: 0;
+  transition: opacity .4s ease;
+  z-index: 0;
+}
+
+.about-discover-button > span {
+  position: relative;
+  z-index: 1;
+}
+
+.about-discover-button:hover {
+  color: #ffffff;
+  translate: 0 -5px;
+  box-shadow: 0 16px 32px rgba(200, 35, 35, 0.35);
+}
+
+.about-discover-button:hover::before {
+  opacity: 1;
+}
+
+.discover-arrow {
+  color: var(--jm-gold-light);
+  font-size: 19px;
+  transition: transform .4s ease, color .35s ease;
+}
+
+.about-discover-button:hover .discover-arrow {
+  color: #ffffff;
+  transform: translateX(7px);
+}
+
+.about-discover-button:focus-visible {
+  outline: 3px solid var(--jm-crimson);
+  outline-offset: 3px;
+}
+
+.button-shine {
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  transform: skewX(-20deg);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.about-discover-button:hover .button-shine {
+  animation: buttonShine .8s ease forwards;
+}
+
+@keyframes buttonShine {
+  from { left: -130%; }
+  to { left: 150%; }
+}
+
+/* ============================================
+   LARGE LAPTOP
+============================================ */
+
+@media (max-width: 1320px) and (min-width: 1051px) {
+  .about-container {
+    gap: 38px;
+  }
+
+  .about-visual {
+    height: 470px;
+  }
+
+  .about-main-image {
+    height: 385px;
+  }
+
+  .about-secondary-image {
+    height: 225px;
+  }
+
+  .about-heading {
+    font-size: 40px;
+  }
+
+  .about-service-card > span {
+    font-size: 19px;
+  }
+}
+
+/* ============================================
+   TABLET - 768px TO 1050px
+============================================ */
+
+@media (max-width: 1050px) and (min-width: 601px) {
+
+  .homepage-about {
+    width: 100%;
+    padding: 55px 0 65px;
+  }
+
+  .about-container {
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 45px;
+    padding: 0;
+  }
+
+  .about-visual {
+    width: 90%;
+    max-width: 850px;
+    height: auto;
+    aspect-ratio: 1.48 / 1;
+    margin: 0 auto;
+  }
+
+  .about-main-image {
+    width: 82%;
+    height: 88%;
+    top: 0;
+    left: 0;
+    border-radius: 28px 28px 0 28px;
+  }
+
+  .about-secondary-image {
+    width: 57%;
+    height: 48%;
+    right: 0;
+    bottom: 0;
+    border: 8px solid var(--jm-ivory);
+    border-radius: 26px;
+  }
+
+  .experience-badge {
+    top: 20%;
+    right: 0;
+    width: 115px;
+    height: 110px;
+    padding: 12px 15px;
+  }
+
+  .experience-number {
+    font-size: 34px;
+  }
+
+  .experience-years,
+  .experience-text {
+    font-size: 13px;
+  }
+
+  .about-circle-decoration {
+    width: 150px;
+    height: 150px;
+    right: -20px;
+    bottom: -25px;
+  }
+
+  .about-content {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 5%;
+    margin: 0;
+  }
+
+  .about-ornament {
+    width: 175px;
+    margin-bottom: 12px;
+  }
+
+  .about-label {
+    font-size: 16px;
+    letter-spacing: 1.4px;
+    margin-bottom: 12px;
+  }
+
+  .about-heading {
+    width: 100%;
+    max-width: 100%;
+    font-size: clamp(38px,5.2vw,54px);
+    line-height: 1.13;
+    margin-bottom: 34px;
+  }
+
+  .about-description {
+    width: 100%;
+    max-width: 100%;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 28px;
+  }
+
+  .about-service-cards {
+    width: 100%;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+
+  .about-service-card {
+    min-height: 95px;
+    padding: 17px 20px;
+    gap: 16px;
+  }
+
+  .service-icon {
+    width: 55px;
+    height: 55px;
+    min-width: 55px;
+  }
+
+  .service-icon svg {
+    width: 34px;
+    height: 34px;
+  }
+
+  .about-service-card > span {
+    font-size: 22px;
+  }
+
+  .about-features {
+    width: 100%;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 18px 25px;
+    margin-bottom: 30px;
+  }
+
+  .about-feature {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .about-discover-button {
+    min-width: 200px;
+    height: 53px;
+    font-size: 15px;
+  }
+}
+
+/* ============================================
+   MOBILE - UP TO 600px
+============================================ */
+
+@media (max-width: 600px) {
+
+  .homepage-about {
+    padding: 42px 0 55px;
+  }
+
+  .about-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding: 0;
+  }
+
+  .about-visual {
+    width: 91%;
+    max-width: 460px;
+    height: auto;
+    aspect-ratio: 1 / 1.04;
+  }
+
+  .about-main-image {
+    width: 84%;
+    height: 77%;
+    border-radius: 22px 22px 0 22px;
+  }
+
+  .about-secondary-image {
+    width: 62%;
+    height: 43%;
+    bottom: 0;
+    border: 5px solid var(--jm-ivory);
+    border-radius: 19px;
+  }
+
+  .experience-badge {
+    width: 85px;
+    height: 88px;
+    top: 17%;
+    right: 0;
+    padding: 9px 10px;
+    border-radius: 12px;
+  }
+
+  .experience-number {
+    font-size: 25px;
+  }
+
+  .experience-years,
+  .experience-text {
+    font-size: 11px;
+  }
+
+  .about-circle-decoration {
+    width: 100px;
+    height: 100px;
+    right: -15px;
+    bottom: -12px;
+  }
+
+  .about-content {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 5%;
+  }
+
+  .about-ornament {
+    width: 140px;
+    margin-bottom: 8px;
+  }
+
+  .about-label {
+    font-size: 12px;
+    letter-spacing: 1px;
+    line-height: 1.7;
+  }
+
+  .about-heading {
+    width: 100%;
+    font-size: clamp(29px,7vw,36px);
+    line-height: 1.15;
+    letter-spacing: -.4px;
+    margin-bottom: 27px;
+  }
+
+  .desktop-break {
+    display: none;
+  }
+
+  .about-description {
+    width: 100%;
+    font-size: 13.5px;
+    line-height: 1.85;
+    margin-bottom: 22px;
+  }
+
+  .about-service-cards {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+
+  .about-service-card {
+    min-height: 76px;
+    padding: 10px 9px;
+    gap: 8px;
+    border-radius: 14px;
+  }
+
+  .service-icon {
+    width: 37px;
+    height: 37px;
+    min-width: 37px;
+    border-radius: 10px;
+  }
+
+  .service-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .about-service-card > span {
+    font-size: 14px;
+    line-height: 1.25;
+  }
+
+  .about-features {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .about-feature {
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
+  .feature-icon {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+  }
+
+  .about-discover-button {
+    min-width: 175px;
+    height: 47px;
+    padding: 0 22px;
+    font-size: 13.5px;
+  }
+}
+
+/* ============================================
+   SMALL MOBILE - UP TO 380px
+============================================ */
+
+@media (max-width: 380px) {
+
+  .about-content {
+    padding: 0 4%;
+  }
+
+  .about-visual {
+    width: 93%;
+  }
+
+  .about-heading {
+    font-size: 28px;
+  }
+
+  .about-label {
+    font-size: 11px;
+  }
+
+  .about-service-cards {
+    gap: 8px;
+  }
+
+  .about-service-card {
+    padding: 8px 7px;
+    gap: 6px;
+  }
+
+  .about-service-card > span {
+    font-size: 12.5px;
+  }
+
+  .service-icon {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+  }
+
+  .service-icon svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .experience-badge {
+    width: 75px;
+    height: 78px;
+  }
+
+  .experience-number {
+    font-size: 22px;
+  }
+
+  .experience-years,
+  .experience-text {
+    font-size: 10px;
+  }
+}
+
+/* ============================================
+   EXTRA SMALL DEVICES
+============================================ */
+
+@media (max-width: 320px) {
+
+  .about-service-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .about-service-card {
+    min-height: 65px;
+    padding: 10px 12px;
+  }
+
+  .about-service-card > span {
+    font-size: 15px;
+  }
+}
+
+/* ============================================
+   REDUCED MOTION
+============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .homepage-about *,
+  .homepage-about *::before,
+  .homepage-about *::after {
+    animation: none !important;
+    transition: none !important;
+    filter: none !important;
+  }
+
+  .about-main-image,
+  .about-secondary-image,
+  .experience-badge,
+  .about-circle-decoration,
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

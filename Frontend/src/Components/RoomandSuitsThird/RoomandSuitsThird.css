@@ -1,0 +1,282 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Cormorant+Garamond:wght@600;700&display=swap');
+
+/* =====================================
+   JM RESIDENCY - ROOM & SUITES THIRD SECTION
+   Synced with Navbar, Footer & Site palette:
+   - Midnight Obsidian Navy (#071a26 / #041018)
+   - Temple Bronze Gold (#b57a2c / #d9a85a)
+   - Vermilion Crimson (#c82323)
+   - Warm Ivory Cream (#fcf9f2)
+===================================== */
+
+.RoomSuitsThird-section {
+  --jm-ivory: #fcf9f2;
+  --jm-navy: #071a26;
+  --jm-navy-deep: #041018;
+  --jm-gold: #b57a2c;
+  --jm-gold-light: #d9a85a;
+  --jm-crimson: #c82323;
+
+  position: relative;
+  width: 100%;
+  height: 300px;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  background-color: var(--jm-navy-deep);
+  background-image: url("https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=2000&q=90");
+  background-position: center 55%;
+  background-repeat: no-repeat;
+  background-size: cover;
+
+  isolation: isolate;
+  cursor: default;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+.RoomSuitsThird-section *,
+.RoomSuitsThird-section *::before,
+.RoomSuitsThird-section *::after {
+  box-sizing: border-box;
+}
+
+/* Regal top & bottom accent bars matching Navbar & Footer */
+.RoomSuitsThird-section::before,
+.RoomSuitsThird-section::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  z-index: 2;
+  background: linear-gradient(
+    90deg,
+    var(--jm-navy) 0%,
+    var(--jm-gold) 35%,
+    var(--jm-crimson) 68%,
+    var(--jm-gold-light) 100%
+  );
+}
+
+.RoomSuitsThird-section::before { top: 0; }
+.RoomSuitsThird-section::after  { bottom: 0; }
+
+/* MIDNIGHT NAVY OVERLAY */
+
+.RoomSuitsThird-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background: linear-gradient(
+    100deg,
+    rgba(4, 16, 24, 0.94) 0%,
+    rgba(7, 26, 38, 0.86) 52%,
+    rgba(18, 49, 69, 0.84) 100%
+  );
+}
+
+/* CONTAINER */
+
+.RoomSuitsThird-container {
+  position: relative;
+  width: 100%;
+  max-width: 1600px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 30px 55px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* STATISTICS GRID */
+
+.RoomSuitsThird-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+/* INDIVIDUAL STATISTIC */
+
+.RoomSuitsThird-item {
+  position: relative;
+  padding: 8px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  opacity: 0;
+  transform: translateY(25px);
+
+  animation: RoomSuitsThirdReveal 0.9s ease forwards;
+  animation-delay: calc(var(--item-index) * 0.17s);
+}
+
+/* Subtle gold divider between stats */
+.RoomSuitsThird-item + .RoomSuitsThird-item {
+  border-left: 1px solid rgba(217, 168, 90, 0.35);
+}
+
+/* NUMBER */
+
+.RoomSuitsThird-number {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(44px, 4.2vw, 76px);
+  font-weight: 700;
+  line-height: 1.1;
+
+  color: var(--jm-gold-light);
+  letter-spacing: 1px;
+  white-space: nowrap;
+
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.35);
+
+  transition: transform 0.4s ease, color 0.3s ease;
+}
+
+/* LABEL */
+
+.RoomSuitsThird-label {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(14px, 1.2vw, 18px);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  color: var(--jm-ivory);
+
+  margin: 12px 0 0;
+  text-align: center;
+}
+
+/* DECORATIVE GOLD-CRIMSON LINE */
+
+.RoomSuitsThird-line {
+  width: 28px;
+  height: 3px;
+  border-radius: 3px;
+
+  background: linear-gradient(90deg, var(--jm-gold-light), var(--jm-crimson));
+
+  margin-top: 12px;
+
+  transition: width 0.5s ease;
+}
+
+.RoomSuitsThird-item:hover .RoomSuitsThird-line {
+  width: 60px;
+}
+
+.RoomSuitsThird-item:hover .RoomSuitsThird-number {
+  color: #ffffff;
+  transform: translateY(-4px);
+}
+
+/* REVEAL ANIMATION */
+
+@keyframes RoomSuitsThirdReveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* TABLET */
+
+@media (max-width: 991px) {
+  .RoomSuitsThird-section {
+    height: 300px;
+    min-height: 300px;
+  }
+
+  .RoomSuitsThird-container {
+    padding: 25px;
+  }
+
+  .RoomSuitsThird-grid {
+    gap: 12px;
+  }
+
+  .RoomSuitsThird-number {
+    font-size: 48px;
+  }
+
+  .RoomSuitsThird-label {
+    font-size: 14px;
+    margin-top: 10px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .RoomSuitsThird-section {
+    height: auto;
+    min-height: 390px;
+    background-position: center;
+  }
+
+  .RoomSuitsThird-container {
+    padding: 40px 15px;
+  }
+
+  .RoomSuitsThird-grid {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 40px;
+    column-gap: 10px;
+  }
+
+  .RoomSuitsThird-item + .RoomSuitsThird-item {
+    border-left: none;
+  }
+
+  .RoomSuitsThird-item:nth-child(even) {
+    border-left: 1px solid rgba(217, 168, 90, 0.35);
+  }
+
+  .RoomSuitsThird-number {
+    font-size: 43px;
+  }
+
+  .RoomSuitsThird-label {
+    font-size: 12.5px;
+    margin-top: 10px;
+  }
+
+  .RoomSuitsThird-line {
+    margin-top: 9px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+  .RoomSuitsThird-section {
+    min-height: 350px;
+  }
+
+  .RoomSuitsThird-number {
+    font-size: 36px;
+  }
+
+  .RoomSuitsThird-label {
+    font-size: 11.5px;
+  }
+}

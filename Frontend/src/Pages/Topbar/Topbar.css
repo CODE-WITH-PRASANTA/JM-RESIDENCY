@@ -1,0 +1,259 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
+/* =========================================================
+   JM RESIDENCY - TOPBAR
+   Synced with Navbar, Footer & Site palette:
+   - Midnight Obsidian Navy (#071a26 / #041018)
+   - Temple Bronze Gold (#b57a2c / #d9a85a)
+   - Sun Amber (#f2b86b)
+   - Vermilion Crimson (#c82323 / #9e1616)
+   - Warm Ivory Cream (#fcf9f2)
+========================================================= */
+
+.Topbar {
+  --jm-ivory: #fcf9f2;
+  --jm-navy: #071a26;
+  --jm-navy-deep: #041018;
+  --jm-navy-light: #123145;
+  --jm-gold: #b57a2c;
+  --jm-gold-light: #d9a85a;
+  --jm-sun: #f2b86b;
+  --jm-crimson: #c82323;
+  --jm-crimson-dark: #9e1616;
+
+  position: relative;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--jm-navy-deep) 0%,
+    var(--jm-navy) 50%,
+    var(--jm-navy-deep) 100%
+  );
+  color: var(--jm-ivory);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  border-bottom: 1px solid rgba(217, 168, 90, 0.35);
+  z-index: 1001;
+  box-sizing: border-box;
+}
+
+/* Subtle regal accent line along the very top */
+.Topbar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2.5px;
+  background: linear-gradient(
+    90deg,
+    var(--jm-gold) 0%,
+    var(--jm-sun) 30%,
+    var(--jm-crimson) 68%,
+    var(--jm-gold-light) 100%
+  );
+}
+
+.Topbar *,
+.Topbar *::before,
+.Topbar *::after {
+  box-sizing: border-box;
+}
+
+.Topbar__container {
+  width: 100%;
+  max-width: 1360px;
+  min-height: 40px;
+  margin: 0 auto;
+  padding: 6px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* =========================================================
+   LEFT SIDE: CONTACT DETAILS
+========================================================= */
+
+.Topbar__left {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 14px;
+  min-width: 0;
+}
+
+.Topbar__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: rgba(252, 249, 242, 0.9);
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.Topbar__item svg {
+  color: var(--jm-gold-light);
+  flex-shrink: 0;
+}
+
+.Topbar__phone {
+  font-weight: 700;
+  color: var(--jm-ivory);
+  letter-spacing: 0.02em;
+}
+
+.Topbar__icon-wrap {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(217, 168, 90, 0.16);
+  border: 1px solid rgba(217, 168, 90, 0.45);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.Topbar__phone:hover {
+  color: var(--jm-sun);
+}
+
+.Topbar__phone:hover .Topbar__icon-wrap {
+  background: var(--jm-crimson);
+  border-color: var(--jm-gold-light);
+}
+
+.Topbar__phone:hover .Topbar__icon-wrap svg {
+  color: #ffffff;
+}
+
+.Topbar__divider {
+  width: 1px;
+  height: 14px;
+  background: rgba(217, 168, 90, 0.35);
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   RIGHT SIDE: SOCIAL ICONS
+========================================================= */
+
+.Topbar__right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.Topbar__follow-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--jm-gold-light);
+}
+
+.Topbar__socials {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.Topbar__social-link {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--jm-ivory);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(217, 168, 90, 0.45);
+  text-decoration: none;
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.Topbar__social-link:hover {
+  transform: translateY(-2px);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.Topbar__social-link--whatsapp:hover {
+  background: #25d366;
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.35);
+}
+
+.Topbar__social-link--instagram:hover {
+  background: linear-gradient(135deg, #f58529 0%, #dd2a7b 55%, #8134af 100%);
+  box-shadow: 0 4px 12px rgba(221, 42, 123, 0.35);
+}
+
+.Topbar__social-link--youtube:hover {
+  background: #e11d48;
+  box-shadow: 0 4px 12px rgba(225, 29, 72, 0.35);
+}
+
+.Topbar__social-link:focus-visible,
+.Topbar__phone:focus-visible {
+  outline: 2px solid var(--jm-sun);
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS
+========================================================= */
+
+@media (max-width: 960px) {
+  .Topbar__hours,
+  .Topbar__divider--hours {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .Topbar__location,
+  .Topbar__divider,
+  .Topbar__follow-label {
+    display: none;
+  }
+
+  .Topbar__container {
+    min-height: 38px;
+    padding: 6px 16px;
+  }
+}
+
+@media (max-width: 420px) {
+  .Topbar__container {
+    padding: 6px 12px;
+    gap: 10px;
+  }
+
+  .Topbar__item {
+    font-size: 12px;
+    gap: 6px;
+  }
+
+  .Topbar__social-link {
+    width: 25px;
+    height: 25px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .Topbar *,
+  .Topbar *::before,
+  .Topbar *::after {
+    transition: none !important;
+  }
+}

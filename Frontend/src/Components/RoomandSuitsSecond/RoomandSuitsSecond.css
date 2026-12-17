@@ -1,0 +1,438 @@
+/* =========================================================
+   JM RESIDENCY - ROOMS & SUITES GRID
+   Synced with Navbar, Footer & Site palette:
+   - Ivory Cream (#fcf9f2 / #f6efe0)
+   - Midnight Obsidian Navy (#071a26 / #041018)
+   - Temple Bronze Gold (#b57a2c / #d9a85a)
+   - Sun Amber (#f2b86b)
+   - Vermilion Crimson (#c82323 / #9e1616)
+========================================================= */
+
+.RoomandSuitsSecond {
+  --jm-ivory: #fcf9f2;
+  --jm-cream: #f6efe0;
+  --jm-cream-2: #ede1c6;
+  --jm-navy: #071a26;
+  --jm-navy-deep: #041018;
+  --jm-navy-light: #123145;
+  --jm-gold: #b57a2c;
+  --jm-gold-dark: #8f5c1a;
+  --jm-gold-light: #d9a85a;
+  --jm-sun: #f2b86b;
+  --jm-crimson: #c82323;
+  --jm-crimson-dark: #9e1616;
+  --jm-muted: #556b78;
+
+  position: relative;
+  padding: 64px 5% 88px;
+  background:
+    radial-gradient(circle at 6% 12%, rgba(242, 184, 107, 0.2), transparent 42%),
+    radial-gradient(circle at 94% 88%, rgba(200, 35, 35, 0.06), transparent 42%),
+    linear-gradient(180deg, var(--jm-ivory) 0%, var(--jm-cream) 100%);
+  box-sizing: border-box;
+  font-family: "Plus Jakarta Sans", "Poppins", system-ui, sans-serif;
+}
+
+.RoomandSuitsSecond::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3.5px;
+  background: linear-gradient(
+    90deg,
+    var(--jm-navy) 0%,
+    var(--jm-gold) 35%,
+    var(--jm-crimson) 68%,
+    var(--jm-gold-light) 100%
+  );
+}
+
+.RoomandSuitsSecond-container {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.RoomandSuitsSecond-heading {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 48px;
+}
+
+.RoomandSuitsSecond-headingDecoration {
+  display: block;
+  color: var(--jm-crimson);
+  letter-spacing: 3px;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.RoomandSuitsSecond-subtitle {
+  display: inline-block;
+  color: var(--jm-gold-dark);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3.5px;
+  margin-bottom: 10px;
+}
+
+.RoomandSuitsSecond-heading h2 {
+  position: relative;
+  margin: 0 0 18px;
+  padding-bottom: 16px;
+  font-family: "Cormorant Garamond", "Times New Roman", Georgia, serif;
+  font-size: clamp(32px, 3.4vw, 48px);
+  font-weight: 700;
+  color: var(--jm-navy);
+}
+
+.RoomandSuitsSecond-heading h2::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 64px;
+  height: 3.5px;
+  transform: translateX(-50%);
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--jm-gold), var(--jm-crimson));
+}
+
+.RoomandSuitsSecond-lead {
+  margin: 0;
+  color: var(--jm-muted);
+  font-size: 15.5px;
+  line-height: 1.65;
+}
+
+.RoomandSuitsSecond-empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--jm-muted);
+  font-size: 16px;
+}
+
+.RoomandSuitsSecond-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+@media (max-width: 1080px) {
+  .RoomandSuitsSecond-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .RoomandSuitsSecond {
+    padding: 44px 16px 64px;
+  }
+
+  .RoomandSuitsSecond-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+/* =========================================================
+   ROOM CARD
+========================================================= */
+
+.RoomandSuitsSecond-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  background: linear-gradient(180deg, #ffffff 0%, var(--jm-ivory) 100%);
+  border: 1.5px solid rgba(181, 122, 44, 0.28);
+  border-bottom: 4px solid var(--jm-gold);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(7, 26, 38, 0.08);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.3s ease;
+}
+
+.RoomandSuitsSecond-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--jm-gold-light);
+  border-bottom-color: var(--jm-crimson);
+  box-shadow: 0 22px 44px rgba(7, 26, 38, 0.16);
+}
+
+.RoomandSuitsSecond-media {
+  position: relative;
+  width: 100%;
+  height: 235px;
+  background: var(--jm-cream-2);
+  overflow: hidden;
+}
+
+.RoomandSuitsSecond-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.RoomandSuitsSecond-card:hover .RoomandSuitsSecond-image {
+  transform: scale(1.06);
+}
+
+.RoomandSuitsSecond-noImage {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: var(--jm-muted);
+  font-size: 14px;
+}
+
+.RoomandSuitsSecond-badges {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.RoomandSuitsSecond-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  backdrop-filter: blur(8px);
+}
+
+.RoomandSuitsSecond-badge.is-featured {
+  background: rgba(7, 26, 38, 0.9);
+  color: var(--jm-gold-light);
+  border: 1px solid rgba(217, 168, 90, 0.55);
+}
+
+.RoomandSuitsSecond-badge.is-offer {
+  background: rgba(200, 35, 35, 0.92);
+  color: #ffffff;
+  border: 1px solid rgba(217, 168, 90, 0.45);
+}
+
+.RoomandSuitsSecond-photoCount {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(4, 16, 24, 0.78);
+  color: var(--jm-ivory);
+  border: 1px solid rgba(217, 168, 90, 0.4);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.RoomandSuitsSecond-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 20px 22px 22px;
+}
+
+.RoomandSuitsSecond-titleRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.RoomandSuitsSecond-titleRow h3 {
+  margin: 0;
+  font-family: "Cormorant Garamond", "Times New Roman", Georgia, serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--jm-navy);
+  line-height: 1.25;
+  transition: color 0.3s ease;
+}
+
+.RoomandSuitsSecond-card:hover .RoomandSuitsSecond-titleRow h3 {
+  color: var(--jm-crimson);
+}
+
+.RoomandSuitsSecond-stars {
+  color: var(--jm-gold);
+  font-size: 13px;
+  white-space: nowrap;
+  margin-top: 4px;
+}
+
+.RoomandSuitsSecond-location {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 10px;
+  font-size: 13px;
+  color: var(--jm-gold-dark);
+  font-weight: 600;
+}
+
+.RoomandSuitsSecond-desc {
+  margin: 0 0 14px;
+  font-size: 14px;
+  color: var(--jm-muted);
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.RoomandSuitsSecond-metaRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--jm-navy);
+}
+
+.RoomandSuitsSecond-metaRow span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.RoomandSuitsSecond-metaRow svg {
+  color: var(--jm-gold-dark);
+}
+
+.RoomandSuitsSecond-amenities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.RoomandSuitsSecond-amenities span {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--jm-cream);
+  color: var(--jm-navy);
+  border: 1px solid rgba(181, 122, 44, 0.25);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.RoomandSuitsSecond-amenities span.is-more {
+  background: rgba(200, 35, 35, 0.08);
+  color: var(--jm-crimson-dark);
+  border-color: rgba(200, 35, 35, 0.22);
+}
+
+.RoomandSuitsSecond-footer {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid rgba(181, 122, 44, 0.24);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.RoomandSuitsSecond-priceMain {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.RoomandSuitsSecond-priceMain strong {
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-size: 25px;
+  font-weight: 700;
+  color: var(--jm-navy);
+}
+
+.RoomandSuitsSecond-priceMain span {
+  font-size: 12px;
+  color: var(--jm-muted);
+}
+
+.RoomandSuitsSecond-priceSub {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  margin-top: 2px;
+}
+
+.RoomandSuitsSecond-priceSub del {
+  color: #94a3b8;
+}
+
+.RoomandSuitsSecond-priceSub span {
+  color: var(--jm-crimson);
+  font-weight: 700;
+}
+
+.RoomandSuitsSecond-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--jm-navy-light) 0%, var(--jm-navy) 100%);
+  border: 1.5px solid var(--jm-gold-light);
+  color: var(--jm-ivory);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.25s ease;
+}
+
+.RoomandSuitsSecond-card:hover .RoomandSuitsSecond-cta {
+  background: linear-gradient(135deg, var(--jm-crimson) 0%, var(--jm-crimson-dark) 100%);
+  color: #ffffff;
+  transform: translateX(2px);
+}
+
+/* =========================================================
+   PAGINATION
+========================================================= */
+
+.RoomandSuitsSecond-pagination {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 40px;
+}
+
+.RoomandSuitsSecond-pagination button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(181, 122, 44, 0.45);
+  background: #ffffff;
+  color: var(--jm-navy);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.RoomandSuitsSecond-pagination button:hover {
+  border-color: var(--jm-crimson);
+  color: var(--jm-crimson);
+}
+
+.RoomandSuitsSecond-pagination button.is-active {
+  background: var(--jm-navy);
+  border-color: var(--jm-gold-light);
+  color: var(--jm-gold-light);
+}

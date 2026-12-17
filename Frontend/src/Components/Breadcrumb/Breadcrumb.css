@@ -1,0 +1,316 @@
+/* =========================================
+   JM RESIDENCY
+   PREMIUM PARALLAX BREADCRUMB
+   Synced with Navbar, Footer & Site palette:
+   - Midnight Obsidian Navy (#071a26 / #041018)
+   - Temple Bronze Gold (#b57a2c / #d9a85a)
+   - Vermilion Crimson (#c82323)
+   - Warm Ivory Cream (#fcf9f2)
+========================================= */
+
+.hotel-breadcrumb {
+  --jm-ivory: #fcf9f2;
+  --jm-navy: #071a26;
+  --jm-navy-deep: #041018;
+  --jm-gold: #b57a2c;
+  --jm-gold-dark: #8f5c1a;
+  --jm-gold-light: #d9a85a;
+  --jm-crimson: #c82323;
+
+  width: 100%;
+  min-height: 390px;
+
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  background-color: var(--jm-navy-deep);
+  background-size: cover;
+  background-position: center 45%;
+  background-repeat: no-repeat;
+
+  /* PARALLAX EFFECT */
+  background-attachment: fixed;
+
+  margin: 0;
+  padding: 70px 7%;
+
+  border-bottom: 3px solid var(--jm-gold);
+}
+
+/* =========================================
+   DARK OVERLAY
+========================================= */
+
+.hotel-breadcrumb-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    90deg,
+    rgba(4, 16, 24, 0.92) 0%,
+    rgba(7, 26, 38, 0.72) 48%,
+    rgba(181, 122, 44, 0.2) 100%
+  );
+
+  z-index: -1;
+}
+
+/* =========================================
+   CONTENT
+========================================= */
+
+.hotel-breadcrumb-content {
+  width: 100%;
+  max-width: 1250px;
+
+  margin: 0 auto;
+
+  position: relative;
+  z-index: 2;
+
+  color: #ffffff;
+}
+
+/* BRAND TAG */
+
+.hotel-breadcrumb-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+
+  color: var(--jm-gold-light);
+
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+
+  margin-bottom: 20px;
+}
+
+.breadcrumb-tag-line {
+  width: 28px;
+  height: 2px;
+
+  background: linear-gradient(90deg, var(--jm-gold-light), var(--jm-crimson));
+}
+
+/* TITLE */
+
+.hotel-breadcrumb-content h1 {
+  font-family: Georgia, "Times New Roman", serif;
+
+  font-size: clamp(38px, 5vw, 58px);
+  font-weight: 700;
+
+  line-height: 1.15;
+
+  color: #ffffff;
+
+  margin: 0;
+  padding: 0;
+
+  text-shadow: 0 3px 15px rgba(0, 0, 0, 0.4);
+}
+
+/* DECORATIVE LINE */
+
+.hotel-breadcrumb-line {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  margin: 22px 0;
+}
+
+.hotel-breadcrumb-line span:first-child,
+.hotel-breadcrumb-line span:last-child {
+  width: 48px;
+  height: 2px;
+
+  background: linear-gradient(90deg, var(--jm-gold), var(--jm-gold-light));
+}
+
+.hotel-breadcrumb-diamond {
+  color: var(--jm-crimson);
+  font-size: 12px;
+}
+
+/* SUBTITLE */
+
+.hotel-breadcrumb-content p {
+  max-width: 650px;
+
+  font-size: 16px;
+  line-height: 1.8;
+
+  font-weight: 400;
+
+  color: rgba(252, 249, 242, 0.92);
+
+  margin: 0 0 27px;
+}
+
+/* =========================================
+   BREADCRUMB NAVIGATION
+========================================= */
+
+.hotel-breadcrumb-nav {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 13px;
+
+  padding: 12px 21px;
+
+  background: rgba(252, 249, 242, 0.96);
+
+  border: 1.5px solid var(--jm-gold-light);
+  border-radius: 50px;
+
+  box-shadow: 0 10px 26px rgba(4, 16, 24, 0.35);
+}
+
+.hotel-breadcrumb-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  color: var(--jm-navy);
+
+  font-size: 14px;
+  font-weight: 600;
+
+  text-decoration: none;
+
+  transition: color 0.3s ease;
+}
+
+.hotel-breadcrumb-link:hover {
+  color: var(--jm-crimson);
+}
+
+.hotel-breadcrumb-arrow {
+  color: var(--jm-gold);
+  font-size: 11px;
+}
+
+.hotel-breadcrumb-active {
+  color: var(--jm-gold-dark);
+
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* =========================================
+   BOTTOM DECORATIVE BORDER
+========================================= */
+
+.hotel-breadcrumb-bottom {
+  position: absolute;
+
+  bottom: 0;
+  left: 0;
+
+  width: 100%;
+  height: 5px;
+
+  background: linear-gradient(
+    90deg,
+    var(--jm-navy) 0%,
+    var(--jm-gold) 35%,
+    var(--jm-crimson) 68%,
+    var(--jm-gold-light) 100%
+  );
+
+  z-index: 3;
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 992px) {
+  .hotel-breadcrumb {
+    min-height: 350px;
+    padding: 60px 5%;
+
+    background-position: center;
+  }
+
+  .hotel-breadcrumb-content h1 {
+    font-size: 43px;
+  }
+
+  .hotel-breadcrumb-content p {
+    font-size: 15px;
+    max-width: 550px;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 576px) {
+  .hotel-breadcrumb {
+    min-height: 320px;
+
+    padding: 45px 22px;
+
+    background-position: center;
+
+    /* Fixed background is disabled on mobile */
+    background-attachment: scroll;
+  }
+
+  .hotel-breadcrumb-content {
+    text-align: center;
+  }
+
+  .hotel-breadcrumb-tag {
+    font-size: 9px;
+    letter-spacing: 2px;
+
+    gap: 7px;
+    margin-bottom: 16px;
+  }
+
+  .breadcrumb-tag-line {
+    width: 18px;
+  }
+
+  .hotel-breadcrumb-content h1 {
+    font-size: 34px;
+  }
+
+  .hotel-breadcrumb-line {
+    justify-content: center;
+    margin: 17px 0;
+  }
+
+  .hotel-breadcrumb-content p {
+    font-size: 13px;
+    line-height: 1.7;
+
+    margin-bottom: 22px;
+  }
+
+  .hotel-breadcrumb-nav {
+    gap: 9px;
+    padding: 10px 15px;
+  }
+
+  .hotel-breadcrumb-link,
+  .hotel-breadcrumb-active {
+    font-size: 12px;
+  }
+
+  .hotel-breadcrumb-arrow {
+    font-size: 9px;
+  }
+}

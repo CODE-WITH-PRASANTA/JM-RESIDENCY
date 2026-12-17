@@ -1,0 +1,314 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@600;700&display=swap');
+
+/* =========================================================
+   JM RESIDENCY - GALLERY SECOND SECTION (INSTAGRAM STRIP)
+   Synced with Navbar, Footer & Site palette:
+   - Ivory Cream (#fcf9f2 / #f6efe0)
+   - Midnight Obsidian Navy (#071a26 / #041018)
+   - Temple Bronze Gold (#b57a2c / #d9a85a)
+   - Sun Amber (#f2b86b)
+   - Vermilion Crimson (#c82323 / #9e1616)
+========================================================= */
+
+.GallarySecond-section {
+  --jm-ivory: #fcf9f2;
+  --jm-cream: #f6efe0;
+  --jm-cream-2: #ede1c6;
+  --jm-navy: #071a26;
+  --jm-navy-deep: #041018;
+  --jm-navy-light: #123145;
+  --jm-gold: #b57a2c;
+  --jm-gold-dark: #8f5c1a;
+  --jm-gold-light: #d9a85a;
+  --jm-crimson: #c82323;
+  --jm-crimson-dark: #9e1616;
+
+  position: relative;
+  width: 100%;
+  padding: 120px 0 110px;
+  background: linear-gradient(
+    180deg,
+    var(--jm-cream) 0%,
+    var(--jm-ivory) 55%,
+    var(--jm-cream-2) 100%
+  );
+  overflow: hidden;
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+.GallarySecond-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3.5px;
+  background: linear-gradient(
+    90deg,
+    var(--jm-navy) 0%,
+    var(--jm-gold) 35%,
+    var(--jm-crimson) 68%,
+    var(--jm-gold-light) 100%
+  );
+  z-index: 3;
+}
+
+.GallarySecond-section *,
+.GallarySecond-section *::before,
+.GallarySecond-section *::after {
+  box-sizing: border-box;
+}
+
+/* HEADING */
+
+.GallarySecond-heading {
+  width: 90%;
+  max-width: 1380px;
+  margin: 0 auto 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+}
+
+.GallarySecond-heading h2 {
+  flex-shrink: 0;
+  margin: 0;
+  color: var(--jm-navy);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(24px, 2.2vw, 34px);
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  line-height: 1.3;
+}
+
+.GallarySecond-line {
+  height: 1.5px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, var(--jm-gold), var(--jm-crimson), transparent);
+}
+
+/* SLIDER */
+
+.GallarySecond-slider {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.GallarySecond-track {
+  display: flex;
+  align-items: center;
+  gap: 62px;
+  width: max-content;
+  padding-left: 29px;
+  animation: GallarySecondMove 38s linear infinite;
+  will-change: transform;
+}
+
+.GallarySecond-slider:hover .GallarySecond-track {
+  animation-play-state: paused;
+}
+
+/* MOVE RIGHT CONTINUOUSLY */
+
+@keyframes GallarySecondMove {
+  from {
+    transform: translateX(-50%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* IMAGE CARD */
+
+.GallarySecond-card {
+  position: relative;
+  display: block;
+  flex: 0 0 250px;
+  width: 250px;
+  height: 345px;
+  overflow: hidden;
+  border-radius: 36px;
+  border: 1.5px solid rgba(181, 122, 44, 0.45);
+  border-bottom: 4px solid var(--jm-gold);
+  text-decoration: none;
+  isolation: isolate;
+  background: var(--jm-cream-2);
+  box-shadow: 0 14px 30px rgba(7, 26, 38, 0.12);
+  transition: transform 0.35s ease, border-color 0.3s ease, box-shadow 0.35s ease;
+}
+
+.GallarySecond-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--jm-gold-light);
+  border-bottom-color: var(--jm-crimson);
+  box-shadow: 0 22px 42px rgba(7, 26, 38, 0.22);
+}
+
+.GallarySecond-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition:
+    transform 0.65s ease,
+    filter 0.45s ease;
+}
+
+/* DARK TRANSPARENT BLURRED HOVER */
+
+.GallarySecond-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(4, 16, 24, 0.72);
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
+  opacity: 0;
+  transition:
+    opacity 0.4s ease,
+    backdrop-filter 0.4s ease,
+    -webkit-backdrop-filter 0.4s ease;
+}
+
+/* INSTAGRAM ICON */
+
+.GallarySecond-instagram {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--jm-gold-light);
+  background: linear-gradient(135deg, var(--jm-navy-light), var(--jm-navy));
+  border: 1.5px solid var(--jm-gold-light);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+  transform: scale(0.75);
+  opacity: 0;
+  transition:
+    transform 0.35s ease,
+    opacity 0.35s ease,
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+/* HOVER EFFECT */
+
+.GallarySecond-card:hover img {
+  transform: scale(1.08);
+  filter: blur(2px) brightness(0.68);
+}
+
+.GallarySecond-card:hover .GallarySecond-overlay {
+  opacity: 1;
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+.GallarySecond-card:hover .GallarySecond-instagram {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.GallarySecond-card:hover .GallarySecond-instagram:hover {
+  background: linear-gradient(135deg, var(--jm-crimson), var(--jm-crimson-dark));
+  color: #ffffff;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1024px) {
+  .GallarySecond-section {
+    padding: 100px 0;
+  }
+
+  .GallarySecond-track {
+    gap: 35px;
+  }
+
+  .GallarySecond-card {
+    flex-basis: 230px;
+    width: 230px;
+    height: 320px;
+    border-radius: 30px;
+  }
+
+  .GallarySecond-heading {
+    margin-bottom: 55px;
+  }
+}
+
+@media (max-width: 768px) {
+  .GallarySecond-section {
+    padding: 80px 0;
+  }
+
+  .GallarySecond-heading {
+    width: 92%;
+    gap: 18px;
+    margin-bottom: 45px;
+  }
+
+  .GallarySecond-heading h2 {
+    font-size: 21px;
+  }
+
+  .GallarySecond-track {
+    gap: 25px;
+    padding-left: 20px;
+  }
+
+  .GallarySecond-card {
+    flex-basis: 210px;
+    width: 210px;
+    height: 290px;
+    border-radius: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .GallarySecond-section {
+    padding: 65px 0;
+  }
+
+  .GallarySecond-heading {
+    gap: 12px;
+    margin-bottom: 35px;
+  }
+
+  .GallarySecond-heading h2 {
+    font-size: 18px;
+  }
+
+  .GallarySecond-track {
+    gap: 20px;
+  }
+
+  .GallarySecond-card {
+    flex-basis: 185px;
+    width: 185px;
+    height: 260px;
+    border-radius: 25px;
+  }
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .GallarySecond-track {
+    animation: none;
+  }
+
+  .GallarySecond-card img,
+  .GallarySecond-overlay,
+  .GallarySecond-instagram {
+    transition: none;
+  }
+}

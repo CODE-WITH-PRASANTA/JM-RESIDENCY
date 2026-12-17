@@ -1,0 +1,463 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap");
+
+/* =================================
+   JM RESIDENCY - ABOUT THIRD SECTION
+   Synced with Navbar, Footer & Site palette:
+   - Ivory Cream (#fcf9f2 / #f6efe0)
+   - Midnight Obsidian Navy (#071a26 / #041018)
+   - Temple Bronze Gold (#b57a2c / #d9a85a)
+   - Vermilion Crimson (#c82323 / #9e1616)
+================================= */
+
+.about-third {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 520px;
+
+  --jm-ivory: #fcf9f2;
+  --jm-cream: #f6efe0;
+  --jm-cream-2: #ede1c6;
+  --jm-gold: #b57a2c;
+  --jm-gold-dark: #8f5c1a;
+  --jm-gold-light: #d9a85a;
+  --jm-crimson: #c82323;
+  --jm-crimson-dark: #9e1616;
+  --jm-navy: #071a26;
+  --jm-navy-deep: #041018;
+  --jm-navy-light: #123145;
+  --jm-muted: #556b78;
+
+  --grad-navy: linear-gradient(135deg, #123145 0%, #071a26 100%);
+  --grad-crimson: linear-gradient(135deg, #c82323 0%, #9e1616 100%);
+  --grad-gold: linear-gradient(135deg, #d9a85a 0%, #b57a2c 100%);
+
+  position: relative;
+
+  width: 100%;
+  padding: 80px 5% 90px;
+
+  box-sizing: border-box;
+  overflow: hidden;
+
+  background:
+    radial-gradient(circle at 4% 5%, rgba(242, 184, 107, 0.2), transparent 40%),
+    radial-gradient(circle at 96% 95%, rgba(200, 35, 35, 0.08), transparent 40%),
+    linear-gradient(135deg, var(--jm-cream) 0%, var(--jm-ivory) 60%, var(--jm-cream-2) 100%);
+
+  font-family: "Poppins", sans-serif;
+}
+
+.about-third::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3.5px;
+  background: linear-gradient(
+    90deg,
+    var(--jm-navy) 0%,
+    var(--jm-gold) 35%,
+    var(--jm-crimson) 68%,
+    var(--jm-gold-light) 100%
+  );
+}
+
+.about-third * {
+  box-sizing: border-box;
+}
+
+/* =================================
+   CONTAINER
+================================= */
+
+.about-third__container {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 30px;
+}
+
+/* =================================
+   FEATURE CARD
+================================= */
+
+.about-third__card {
+  position: relative;
+
+  min-width: 0;
+  padding: 40px 28px 34px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  background: linear-gradient(165deg, #ffffff 0%, var(--jm-ivory) 100%);
+
+  border: 1.5px solid rgba(181, 122, 44, 0.25);
+  border-top: 5px solid var(--jm-navy);
+  border-bottom: 5px solid var(--jm-crimson);
+  border-radius: 30px;
+
+  box-shadow: 0 12px 28px rgba(7, 26, 38, 0.1);
+
+  overflow: hidden;
+
+  opacity: 0;
+
+  transition:
+    translate 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.about-third--visible .about-third__card {
+  opacity: 1;
+  animation: aboutThirdReveal 0.85s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+  animation-delay: calc(var(--card-index) * 0.16s);
+}
+
+@keyframes aboutThirdReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 30px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.about-third__card:hover {
+  translate: 0 -10px;
+
+  border-color: rgba(181, 122, 44, 0.65);
+  border-top-color: var(--jm-navy);
+  border-bottom-color: var(--jm-crimson);
+  box-shadow: 0 22px 44px rgba(7, 26, 38, 0.18);
+}
+
+/* Big faded number in the corner */
+
+.about-third__number {
+  position: absolute;
+
+  top: 6px;
+  right: 22px;
+
+  color: rgba(181, 122, 44, 0.14);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 84px;
+  font-weight: 700;
+  line-height: 1;
+
+  pointer-events: none;
+  user-select: none;
+}
+
+/* =================================
+   ICON
+================================= */
+
+.about-third__icon-wrap {
+  position: relative;
+
+  width: 112px;
+  height: 112px;
+
+  margin-bottom: 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-third__icon {
+  width: 92px;
+  height: 92px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border-radius: 50%;
+
+  background: var(--grad-navy);
+  border: 1.5px solid var(--jm-gold-light);
+
+  box-shadow: 0 10px 20px rgba(7, 26, 38, 0.28);
+
+  transition:
+    transform 0.6s ease,
+    background 0.5s ease;
+}
+
+.about-third__icon svg {
+  width: 56px;
+  height: 56px;
+
+  stroke: var(--jm-gold-light);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  transition: transform 0.6s ease, stroke 0.35s ease;
+}
+
+/* Dashed gold ring */
+
+.about-third__icon-decoration {
+  position: absolute;
+
+  width: 112px;
+  height: 112px;
+
+  border: 1.5px dashed var(--jm-gold);
+  border-radius: 50%;
+
+  transform: scale(0.85);
+  opacity: 0.45;
+
+  transition:
+    transform 0.6s ease,
+    opacity 0.5s ease,
+    border-color 0.35s ease;
+}
+
+.about-third__card:hover .about-third__icon {
+  background: var(--grad-crimson);
+  transform: rotateY(180deg);
+}
+
+.about-third__card:hover .about-third__icon svg {
+  stroke: #ffffff;
+  transform: rotateY(-180deg);
+}
+
+.about-third__card:hover .about-third__icon-decoration {
+  border-color: var(--jm-crimson);
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* =================================
+   TITLE
+================================= */
+
+.about-third__title {
+  margin: 4px 0 14px;
+
+  color: var(--jm-navy);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+
+  transition: color 0.4s ease;
+}
+
+.about-third__card:hover .about-third__title {
+  color: var(--jm-crimson);
+}
+
+/* =================================
+   DIVIDER
+================================= */
+
+.about-third__divider {
+  width: 50px;
+  height: 3px;
+
+  margin: 0 auto 16px;
+
+  border-radius: 3px;
+
+  background: rgba(181, 122, 44, 0.22);
+
+  overflow: hidden;
+
+  transition: width 0.5s ease;
+}
+
+.about-third__divider span {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  background: linear-gradient(90deg, var(--jm-gold), var(--jm-crimson));
+
+  transform: translateX(-100%);
+
+  transition: transform 0.5s ease;
+}
+
+.about-third__card:hover .about-third__divider {
+  width: 80px;
+}
+
+.about-third__card:hover .about-third__divider span {
+  transform: translateX(0);
+}
+
+/* =================================
+   DESCRIPTION
+================================= */
+
+.about-third__description {
+  max-width: 380px;
+  margin: 0 auto;
+
+  color: var(--jm-muted);
+  font-size: 15.5px;
+  font-weight: 400;
+  line-height: 1.85;
+}
+
+/* =================================
+   LAPTOP
+================================= */
+
+@media (max-width: 1200px) {
+  .about-third {
+    padding: 70px 4% 80px;
+  }
+
+  .about-third__container {
+    gap: 20px;
+  }
+
+  .about-third__card {
+    padding: 36px 20px 30px;
+    border-radius: 26px;
+  }
+
+  .about-third__title {
+    font-size: 28px;
+  }
+
+  .about-third__description {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+}
+
+/* =================================
+   TABLET
+================================= */
+
+@media (max-width: 860px) {
+  .about-third {
+    padding: 60px 5% 70px;
+  }
+
+  .about-third__container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .about-third__card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+
+    width: calc(50% - 11px);
+    justify-self: center;
+  }
+
+  .about-third__icon-wrap {
+    width: 100px;
+    height: 100px;
+  }
+
+  .about-third__icon {
+    width: 82px;
+    height: 82px;
+  }
+
+  .about-third__icon svg {
+    width: 50px;
+    height: 50px;
+  }
+
+  .about-third__icon-decoration {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+/* =================================
+   MOBILE
+================================= */
+
+@media (max-width: 560px) {
+  .about-third {
+    padding: 50px 18px 60px;
+  }
+
+  .about-third__container {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .about-third__card:last-child:nth-child(odd) {
+    grid-column: auto;
+
+    width: 100%;
+  }
+
+  .about-third__card {
+    padding: 34px 20px 28px;
+    border-radius: 24px;
+  }
+
+  .about-third__number {
+    font-size: 70px;
+  }
+
+  .about-third__title {
+    font-size: 29px;
+  }
+
+  .about-third__description {
+    max-width: 340px;
+    font-size: 15px;
+  }
+}
+
+/* =================================
+   TOUCH: no hover, so no lift needed
+================================= */
+
+@media (hover: none) {
+  .about-third__card:hover {
+    translate: 0 0;
+  }
+}
+
+/* =================================
+   ACCESSIBILITY
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .about-third__card {
+    opacity: 1 !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .about-third__icon,
+  .about-third__icon svg,
+  .about-third__icon-decoration,
+  .about-third__title,
+  .about-third__divider,
+  .about-third__divider span {
+    transition: none !important;
+  }
+}

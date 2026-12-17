@@ -1,0 +1,38 @@
+import React from "react";
+
+// Breadcrumb
+import Breadcrumb from "../../Components/Breadcrumb/Breadcrumb";
+
+// About Components
+import AboutFirst from "../../Components/AboutFirst/AboutFirst";
+import AboutThird from "../../Components/AboutThird/AboutThird";
+import AboutFourth from "../../Components/AboutFourth/AboutFourth";
+import AboutFifth from "../../Components/AboutFifth/AboutFifth";
+import AboutSixth from "../../Components/AboutSixth/AboutSixth";
+import AboutSeven from "../../Components/AboutSeven/AboutSeven";
+import AboutEight from "../../Components/AboutEight/AboutEight";
+import AboutNineth from "../../Components/AboutNineth/AboutNineth";
+
+const About = () => {
+  return (
+    <>
+      {/* About Breadcrumb */}
+      <Breadcrumb
+        title="About Us"
+        subtitle="Discover the warmth, comfort, and peaceful hospitality of JM Residency, Puri."
+      />
+
+      {/* About Page Sections */}
+      <AboutFirst/>
+      <AboutThird />
+      <AboutFourth />
+      <AboutFifth />
+      <AboutSixth />
+      <AboutSeven />
+      <AboutEight />
+      <AboutNineth />
+    </>
+  );
+};
+
+export default About;

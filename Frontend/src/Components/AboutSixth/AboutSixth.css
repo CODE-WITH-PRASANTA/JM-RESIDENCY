@@ -1,0 +1,278 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Cormorant+Garamond:wght@600;700&display=swap');
+
+/* =========================================================
+   JM RESIDENCY - STATISTICS SECTION
+   Synced with Navbar, Footer & Site palette:
+   - Midnight Obsidian Navy (#071a26 / #041018)
+   - Temple Bronze Gold (#b57a2c / #d9a85a)
+   - Vermilion Crimson (#c82323)
+   - Warm Ivory Cream (#fcf9f2)
+========================================================= */
+
+.about-sixth {
+  --jm-ivory: #fcf9f2;
+  --jm-gold: #b57a2c;
+  --jm-gold-light: #d9a85a;
+  --jm-crimson: #c82323;
+  --jm-navy: #071a26;
+  --jm-navy-deep: #041018;
+
+  --as-pad: clamp(18px, 4vw, 60px);
+  --as-safe-right: var(--as-pad);
+
+  position: relative;
+  width: 100%;
+  min-height: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: var(--jm-navy-deep);
+  font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+}
+
+@media (min-width: 1280px) {
+  .about-sixth {
+    --as-safe-right: 100px;
+  }
+}
+
+/* Regal top & bottom accent bars */
+.about-sixth::before,
+.about-sixth::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    var(--jm-navy) 0%,
+    var(--jm-gold) 35%,
+    var(--jm-crimson) 68%,
+    var(--jm-gold-light) 100%
+  );
+}
+
+.about-sixth::before { top: 0; }
+.about-sixth::after  { bottom: 0; }
+
+/* ---------- Background image ---------- */
+.about-sixth__background {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image: url("https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=2200&q=90");
+  background-position: center 55%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  transform: scale(1.04);
+  transition: transform 8s ease;
+}
+
+.about-sixth:hover .about-sixth__background {
+  transform: scale(1.09);
+}
+
+/* ---------- Midnight Navy & Warm Gold-Crimson overlay ---------- */
+.about-sixth__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    100deg,
+    rgba(4, 16, 24, 0.94) 0%,
+    rgba(7, 26, 38, 0.86) 55%,
+    rgba(18, 49, 69, 0.82) 100%
+  );
+}
+
+/* ---------- Container ---------- */
+.about-sixth__container {
+  width: 100%;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 64px var(--as-safe-right) 64px var(--as-pad);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+}
+
+/* ---------- Single stat ---------- */
+.about-sixth__item {
+  padding: 8px 20px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(25px);
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.3, 1);
+  transition-delay: calc(var(--item-index) * 150ms);
+}
+
+.about-sixth__item--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Gold dividers between stats */
+.about-sixth__item + .about-sixth__item {
+  border-left: 1px solid rgba(217, 168, 90, 0.35);
+}
+
+/* ---------- Numbers ---------- */
+.about-sixth__number {
+  margin: 0 0 14px;
+  color: #ffffff;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(46px, 4vw, 68px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+}
+
+.about-sixth__suffix {
+  margin-left: 2px;
+  color: var(--jm-gold-light);
+  font-size: 0.74em;
+}
+
+/* ---------- Labels ---------- */
+.about-sixth__label {
+  position: relative;
+  margin: 0;
+  padding-top: 16px;
+  color: rgba(252, 249, 242, 0.92);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+/* Gold-to-crimson bar above label */
+.about-sixth__label::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 40px;
+  height: 3px;
+  transform: translateX(-50%);
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--jm-gold-light), var(--jm-crimson));
+  transition: width 0.4s ease;
+}
+
+.about-sixth__item:hover .about-sixth__label::before {
+  width: 64px;
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+@media (max-width: 900px) {
+  .about-sixth {
+    min-height: 380px;
+  }
+
+  .about-sixth__container {
+    max-width: 720px;
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 46px;
+    column-gap: 20px;
+    padding: 60px 30px;
+  }
+
+  .about-sixth__item + .about-sixth__item {
+    border-left: none;
+  }
+
+  .about-sixth__item:nth-child(even) {
+    border-left: 1px solid rgba(217, 168, 90, 0.35);
+  }
+
+  .about-sixth__number {
+    font-size: 54px;
+  }
+
+  .about-sixth__label {
+    font-size: 13.5px;
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+@media (max-width: 520px) {
+  .about-sixth {
+    min-height: 420px;
+  }
+
+  .about-sixth__container {
+    gap: 42px 8px;
+    padding: 54px 16px;
+  }
+
+  .about-sixth__item {
+    padding: 6px 8px;
+  }
+
+  .about-sixth__number {
+    font-size: clamp(36px, 10vw, 46px);
+    margin-bottom: 12px;
+  }
+
+  .about-sixth__label {
+    padding-top: 14px;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+  }
+
+  .about-sixth__label::before {
+    width: 32px;
+  }
+
+  .about-sixth__overlay {
+    background: linear-gradient(
+      160deg,
+      rgba(4, 16, 24, 0.94),
+      rgba(7, 26, 38, 0.86)
+    );
+  }
+}
+
+/* Small mobile */
+@media (max-width: 360px) {
+  .about-sixth__container {
+    padding: 46px 10px;
+    gap: 36px 6px;
+  }
+
+  .about-sixth__number {
+    font-size: 34px;
+  }
+
+  .about-sixth__label {
+    font-size: 11px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .about-sixth__item,
+  .about-sixth__background,
+  .about-sixth__label::before {
+    transition: none;
+  }
+
+  .about-sixth__item {
+    opacity: 1;
+    transform: none;
+  }
+}

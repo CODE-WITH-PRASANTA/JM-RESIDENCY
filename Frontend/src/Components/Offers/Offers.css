@@ -1,0 +1,742 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+
+/* =========================================
+   JM RESIDENCY - OFFERS SECTION
+   Synced with Navbar, Footer & Site palette:
+   - Ivory Cream (#fcf9f2 / #f6efe0)
+   - Midnight Obsidian Navy (#071a26 / #041018)
+   - Temple Bronze Gold (#b57a2c / #d9a85a)
+   - Sun Amber (#f2b86b)
+   - Vermilion Crimson (#c82323 / #9e1616)
+========================================= */
+
+.Offers-section {
+  --jm-ivory: #fcf9f2;
+  --jm-cream: #f6efe0;
+  --jm-cream-2: #ede1c6;
+  --jm-navy: #071a26;
+  --jm-navy-deep: #041018;
+  --jm-navy-light: #123145;
+  --jm-gold: #b57a2c;
+  --jm-gold-dark: #8f5c1a;
+  --jm-gold-light: #d9a85a;
+  --jm-sun: #f2b86b;
+  --jm-crimson: #c82323;
+  --jm-crimson-dark: #9e1616;
+  --jm-muted: #556b78;
+
+  position: relative;
+  width: 100%;
+  padding: 64px 5% 84px;
+  background:
+    radial-gradient(circle at 6% 10%, rgba(242, 184, 107, 0.2), transparent 42%),
+    radial-gradient(circle at 95% 92%, rgba(200, 35, 35, 0.08), transparent 42%),
+    linear-gradient(180deg, var(--jm-ivory) 0%, var(--jm-cream) 100%);
+  overflow: hidden;
+  box-sizing: border-box;
+  font-family: "Plus Jakarta Sans", "Poppins", sans-serif;
+}
+
+/* Regal top accent bar matching Navbar & Footer */
+.Offers-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3.5px;
+  background: linear-gradient(
+    90deg,
+    var(--jm-navy) 0%,
+    var(--jm-gold) 35%,
+    var(--jm-crimson) 68%,
+    var(--jm-gold-light) 100%
+  );
+  z-index: 3;
+}
+
+.Offers-container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.Offers-header {
+  max-width: 980px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+.Offers-subtitle {
+  display: inline-block;
+  margin-bottom: 16px;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1.5px solid rgba(181, 122, 44, 0.55);
+
+  color: var(--jm-gold-dark);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 16px;
+  letter-spacing: 3px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.Offers-heading {
+  position: relative;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding-bottom: 18px;
+
+  color: var(--jm-navy);
+  font-family: "Cormorant Garamond", "Times New Roman", Georgia, serif;
+  font-size: clamp(36px, 3.6vw, 56px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.4px;
+}
+
+.Offers-heading::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 72px;
+  height: 3.5px;
+  transform: translateX(-50%);
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--jm-gold), var(--jm-crimson));
+}
+
+.Offers-heading-decoration {
+  width: 50%;
+  max-width: 740px;
+  margin: 30px auto 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.Offers-heading-decoration span {
+  width: 100%;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, rgba(181, 122, 44, 0.45), transparent);
+}
+
+.Offers-heading-decoration span:last-child {
+  width: 90%;
+  margin-left: auto;
+}
+
+/* =========================================
+   OFFERS LIST
+========================================= */
+
+.Offers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* =========================================
+   OFFER CARD
+========================================= */
+
+.Offers-card {
+  width: 100%;
+  min-height: 270px;
+  padding: 20px 26px;
+
+  display: grid;
+  grid-template-columns: 0.95fr 1.15fr;
+  align-items: stretch;
+  gap: 32px;
+
+  border: 1.5px solid rgba(181, 122, 44, 0.28);
+  border-bottom: 4px solid var(--jm-gold);
+  border-radius: 24px;
+  background: linear-gradient(170deg, #ffffff 0%, var(--jm-ivory) 100%);
+  box-shadow: 0 12px 30px rgba(7, 26, 38, 0.08);
+
+  box-sizing: border-box;
+  overflow: hidden;
+
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.Offers-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--jm-gold-light);
+  border-bottom-color: var(--jm-crimson);
+  box-shadow: 0 22px 46px rgba(7, 26, 38, 0.16);
+}
+
+/* =========================================
+   ALTERNATING CARD
+========================================= */
+
+.Offers-card-reverse {
+  grid-template-columns: 1.15fr 0.95fr;
+}
+
+.Offers-card-reverse .Offers-image-box {
+  order: 2;
+}
+
+.Offers-card-reverse .Offers-content {
+  order: 1;
+}
+
+/* =========================================
+   IMAGE BOX
+========================================= */
+
+.Offers-image-box {
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  max-height: 275px;
+
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid rgba(181, 122, 44, 0.3);
+
+  background: var(--jm-cream-2);
+}
+
+.Offers-image {
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+
+  display: block;
+  object-fit: cover;
+  object-position: center;
+
+  transition:
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.5s ease;
+}
+
+.Offers-card:hover .Offers-image {
+  transform: scale(1.08);
+  filter: brightness(0.85);
+}
+
+/* Image overlay */
+
+.Offers-image-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    to top,
+    rgba(4, 16, 24, 0.78),
+    transparent 58%
+  );
+
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+
+.Offers-card:hover .Offers-image-overlay {
+  opacity: 1;
+}
+
+/* Image number */
+
+.Offers-image-number {
+  position: absolute;
+  bottom: 20px;
+  left: 24px;
+
+  color: var(--jm-gold-light);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 36px;
+  font-weight: 700;
+
+  opacity: 0;
+  transform: translateY(15px);
+
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease;
+}
+
+.Offers-card:hover .Offers-image-number {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================
+   OFFER CONTENT
+========================================= */
+
+.Offers-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  min-width: 0;
+  padding: 8px 5px;
+}
+
+/* Title */
+
+.Offers-title {
+  margin: 0;
+
+  color: var(--jm-navy);
+  font-family: "Cormorant Garamond", "Times New Roman", Georgia, serif;
+  font-size: clamp(28px, 2.2vw, 38px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.2px;
+
+  transition: color 0.3s ease;
+}
+
+.Offers-card:hover .Offers-title {
+  color: var(--jm-crimson);
+}
+
+/* Title underline */
+
+.Offers-title-line {
+  width: 84px;
+  height: 3px;
+  border-radius: 3px;
+  margin-top: 12px;
+
+  background: linear-gradient(90deg, var(--jm-gold), var(--jm-crimson));
+
+  transition: width 0.4s ease;
+}
+
+.Offers-card:hover .Offers-title-line {
+  width: 132px;
+}
+
+/* =========================================
+   RATING
+========================================= */
+
+.Offers-rating {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.Offers-stars {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+
+  color: var(--jm-gold);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.Offers-review {
+  color: var(--jm-muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* =========================================
+   DESCRIPTION
+========================================= */
+
+.Offers-description {
+  margin: 12px 0 16px;
+
+  color: var(--jm-muted);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: 0.1px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.Offers-footer {
+  width: 100%;
+  padding-top: 16px;
+  margin-top: auto;
+
+  border-top: 1px solid rgba(181, 122, 44, 0.25);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.Offers-price-details {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.Offers-price {
+  color: var(--jm-navy);
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.Offers-expiry {
+  background: rgba(7, 26, 38, 0.08);
+  color: var(--jm-gold-dark);
+  border: 1px solid rgba(181, 122, 44, 0.35);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+/* =========================================
+   VIEW OFFER BUTTON
+========================================= */
+
+.Offers-button {
+  min-width: 120px;
+  min-height: 48px;
+  padding: 10px 24px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+
+  border: 1.5px solid var(--jm-gold-light);
+  border-radius: 999px;
+
+  color: var(--jm-ivory);
+  background: linear-gradient(135deg, var(--jm-navy-light) 0%, var(--jm-navy) 100%);
+
+  text-decoration: none;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+
+  transition:
+    color 0.35s ease,
+    background 0.35s ease,
+    border-color 0.35s ease,
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.Offers-button-arrow {
+  color: var(--jm-gold-light);
+  font-size: 22px;
+  font-weight: 400;
+  transition: transform 0.35s ease, color 0.35s ease;
+}
+
+.Offers-button:hover {
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--jm-crimson) 0%, var(--jm-crimson-dark) 100%);
+  border-color: var(--jm-gold-light);
+
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(200, 35, 35, 0.32);
+}
+
+.Offers-button:hover .Offers-button-arrow {
+  color: #ffffff;
+  transform: translateX(6px);
+}
+
+/* =========================================
+   LARGE LAPTOP
+========================================= */
+
+@media (max-width: 1200px) {
+
+  .Offers-section {
+    padding: 75px 4%;
+  }
+
+  .Offers-card {
+    min-height: 400px;
+    padding: 28px;
+    gap: 30px;
+    border-radius: 30px;
+  }
+
+  .Offers-image-box,
+  .Offers-image {
+    min-height: 340px;
+  }
+
+  .Offers-description {
+    font-size: 16px;
+    line-height: 1.8;
+    margin: 25px 0;
+  }
+
+  .Offers-title {
+    font-size: 29px;
+  }
+
+  .Offers-button {
+    min-width: 175px;
+    min-height: 54px;
+    font-size: 14px;
+  }
+
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+  .Offers-section {
+    padding: 65px 5%;
+  }
+
+  .Offers-header {
+    margin-bottom: 50px;
+  }
+
+  .Offers-heading {
+    font-size: 38px;
+  }
+
+  .Offers-card,
+  .Offers-card-reverse {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 25px;
+    min-height: auto;
+  }
+
+  .Offers-card-reverse .Offers-image-box,
+  .Offers-card-reverse .Offers-content {
+    order: initial;
+  }
+
+  .Offers-image-box,
+  .Offers-image {
+    height: 400px;
+    min-height: 0;
+  }
+
+  .Offers-content {
+    padding: 5px;
+  }
+
+  .Offers-title {
+    font-size: 32px;
+  }
+
+  .Offers-description {
+    font-size: 17px;
+    line-height: 1.85;
+  }
+
+  .Offers-footer {
+    margin-top: 10px;
+  }
+
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+  .Offers-section {
+    padding: 50px 18px 65px;
+  }
+
+  .Offers-header {
+    margin-bottom: 38px;
+  }
+
+  .Offers-subtitle {
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+  }
+
+  .Offers-heading {
+    font-size: 30px;
+    line-height: 1.35;
+  }
+
+  .Offers-heading-decoration {
+    width: 75%;
+    margin-top: 25px;
+    gap: 13px;
+  }
+
+  .Offers-list {
+    gap: 25px;
+  }
+
+  .Offers-card,
+  .Offers-card-reverse {
+    padding: 15px;
+    gap: 22px;
+    border-radius: 25px;
+  }
+
+  .Offers-image-box,
+  .Offers-image {
+    height: 260px;
+    min-height: 0;
+    border-radius: 18px;
+  }
+
+  .Offers-title {
+    font-size: 26px;
+    line-height: 1.3;
+  }
+
+  .Offers-title-line {
+    width: 75px;
+    margin-top: 17px;
+  }
+
+  .Offers-rating {
+    margin-top: 17px;
+    gap: 10px;
+  }
+
+  .Offers-stars {
+    font-size: 19px;
+  }
+
+  .Offers-review {
+    font-size: 14px;
+  }
+
+  .Offers-description {
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 22px 0;
+  }
+
+  .Offers-footer {
+    padding-top: 20px;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .Offers-price-details {
+    gap: 12px;
+  }
+
+  .Offers-price {
+    font-size: 25px;
+  }
+
+  .Offers-expiry {
+    font-size: 13px;
+  }
+
+  .Offers-button {
+    min-width: 155px;
+    min-height: 50px;
+    padding: 10px 17px;
+    border-radius: 18px;
+    font-size: 13px;
+  }
+
+  .Offers-button-arrow {
+    font-size: 21px;
+  }
+
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+
+  .Offers-section {
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+
+  .Offers-heading {
+    font-size: 26px;
+  }
+
+  .Offers-card,
+  .Offers-card-reverse {
+    padding: 12px;
+  }
+
+  .Offers-image-box,
+  .Offers-image {
+    height: 220px;
+  }
+
+  .Offers-title {
+    font-size: 23px;
+  }
+
+  .Offers-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .Offers-button {
+    width: 100%;
+  }
+
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .Offers-card,
+  .Offers-image,
+  .Offers-image-overlay,
+  .Offers-image-number,
+  .Offers-title,
+  .Offers-title-line,
+  .Offers-button,
+  .Offers-button-arrow {
+    transition: none !important;
+  }
+
+  .Offers-card:hover {
+    transform: none;
+  }
+
+  .Offers-card:hover .Offers-image {
+    transform: none;
+  }
+
+}

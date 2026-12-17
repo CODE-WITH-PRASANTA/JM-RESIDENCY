@@ -1,0 +1,632 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap');
+
+/* =========================================
+   JM RESIDENCY - TEAM SECTION
+   Synced with Navbar, Footer, Hero, About,
+   Rooms, Why Choose Us, Amenities, Offers,
+   Testimonials & Gallery palette:
+   - Ivory Cream (#fcf9f2 / #f6efe0)
+   - Midnight Obsidian Navy (#071a26 / #041018)
+   - Temple Bronze Gold (#b57a2c / #d9a85a)
+   - Sun Amber (#f2b86b)
+   - Vermilion Crimson (#c82323)
+========================================= */
+
+.homepage-team {
+  --jm-ivory: #fcf9f2;
+  --jm-cream: #f6efe0;
+  --jm-cream-2: #ede1c6;
+  --jm-gold: #b57a2c;
+  --jm-gold-dark: #8f5c1a;
+  --jm-gold-light: #d9a85a;
+  --jm-sun: #f2b86b;
+  --jm-crimson: #c82323;
+  --jm-crimson-dark: #9e1616;
+  --jm-navy: #071a26;
+  --jm-navy-deep: #041018;
+  --jm-navy-light: #123145;
+  --jm-muted: #556b78;
+
+  --grad-navy: linear-gradient(135deg, #123145 0%, #071a26 100%);
+  --grad-crimson: linear-gradient(135deg, #c82323 0%, #9e1616 100%);
+  --grad-gold: linear-gradient(135deg, #d9a85a 0%, #b57a2c 100%);
+
+  position: relative;
+
+  width: 100%;
+  padding: 85px 0 90px;
+
+  background:
+    radial-gradient(circle at 6% 15%, rgba(242, 184, 107, 0.2), transparent 42%),
+    radial-gradient(circle at 95% 90%, rgba(200, 35, 35, 0.08), transparent 42%),
+    linear-gradient(135deg, var(--jm-ivory) 0%, var(--jm-cream) 60%, var(--jm-cream-2) 100%);
+
+  overflow: hidden;
+  box-sizing: border-box;
+  font-family: "Plus Jakarta Sans", "Poppins", sans-serif;
+}
+
+/* Regal top accent bar matching Navbar & Footer */
+.homepage-team::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 3.5px;
+
+  background: linear-gradient(
+    90deg,
+    var(--jm-navy) 0%,
+    var(--jm-gold) 35%,
+    var(--jm-crimson) 68%,
+    var(--jm-gold-light) 100%
+  );
+}
+
+.homepage-team * {
+  box-sizing: border-box;
+}
+
+.team-container {
+  width: 100%;
+  max-width: 1400px;
+  padding: 0 5.5%;
+  margin: 0 auto;
+}
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.team-heading {
+  text-align: center;
+  margin-bottom: 60px;
+
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.team-section-visible .team-heading {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.team-ornament {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  color: var(--jm-crimson);
+  margin-bottom: 12px;
+}
+
+.team-ornament i {
+  display: block;
+  width: 65px;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--jm-navy), var(--jm-gold), var(--jm-crimson));
+}
+
+.team-ornament span {
+  font-size: 17px;
+}
+
+.team-heading > p {
+  margin: 0 0 12px;
+  color: var(--jm-gold-dark);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.team-heading h2 {
+  position: relative;
+
+  margin: 0;
+  padding-bottom: 24px;
+
+  color: var(--jm-navy);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(40px, 4vw, 60px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -1px;
+}
+
+.team-heading h2::after {
+  content: "";
+
+  position: absolute;
+
+  left: 50%;
+  bottom: 0;
+
+  width: 70px;
+  height: 4px;
+
+  transform: translateX(-50%);
+
+  border-radius: 4px;
+
+  background: linear-gradient(90deg, var(--jm-gold), var(--jm-crimson));
+}
+
+.team-status {
+  text-align: center;
+  color: var(--jm-muted);
+  font-size: 15px;
+  padding: 20px 0;
+  margin: 0;
+}
+
+/* =========================================
+   TEAM GRID
+========================================= */
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
+  align-items: stretch;
+}
+
+/* =========================================
+   TEAM CARD
+========================================= */
+
+.team-card {
+  position: relative;
+
+  min-width: 0;
+  padding: 0 24px 28px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  background: linear-gradient(170deg, #ffffff 0%, var(--jm-ivory) 100%);
+
+  border-radius: 30px;
+  border: 1.5px solid rgba(181, 122, 44, 0.25);
+  border-bottom: 5px solid var(--jm-crimson);
+
+  box-shadow: 0 16px 40px rgba(7, 26, 38, 0.12);
+
+  overflow: hidden;
+  isolation: isolate;
+
+  opacity: 0;
+
+  transition:
+    translate 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.5s ease,
+    border-color 0.4s ease;
+}
+
+.team-section-visible .team-card {
+  animation: teamCardIn 0.9s cubic-bezier(0.2, 0.7, 0.3, 1)
+    var(--team-delay, 0ms) both;
+}
+
+@keyframes teamCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(55px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.team-card:hover {
+  translate: 0 -10px;
+
+  border-color: rgba(181, 122, 44, 0.65);
+  border-bottom-color: var(--jm-crimson);
+
+  box-shadow: 0 30px 60px rgba(7, 26, 38, 0.22);
+}
+
+/* =========================================
+   BANNER BEHIND PHOTO
+========================================= */
+
+.team-card-banner {
+  position: relative;
+
+  width: calc(100% + 48px);
+  height: 120px;
+
+  margin: 0 -24px;
+
+  background: var(--grad-navy);
+
+  overflow: hidden;
+}
+
+.team-card-banner::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  bottom: 0;
+
+  width: 100%;
+  height: 4px;
+
+  background: linear-gradient(90deg, var(--jm-gold), var(--jm-crimson), var(--jm-gold-light));
+}
+
+.team-banner-ring {
+  position: absolute;
+
+  border: 1px solid rgba(217, 168, 90, 0.28);
+  border-radius: 50%;
+
+  transition: transform 0.8s ease;
+}
+
+.team-banner-ring-one {
+  width: 150px;
+  height: 150px;
+
+  top: -60px;
+  right: -30px;
+}
+
+.team-banner-ring-two {
+  width: 110px;
+  height: 110px;
+
+  bottom: -55px;
+  left: -25px;
+
+  border-color: rgba(200, 35, 35, 0.35);
+}
+
+.team-card:hover .team-banner-ring-one {
+  transform: scale(1.25);
+}
+
+.team-card:hover .team-banner-ring-two {
+  transform: scale(1.35);
+}
+
+/* =========================================
+   PROFILE IMAGE (overlaps the banner)
+========================================= */
+
+.team-image-wrapper {
+  position: relative;
+  z-index: 2;
+
+  width: 190px;
+  height: 190px;
+
+  margin-top: -95px;
+  margin-bottom: 18px;
+
+  padding: 5px;
+
+  border-radius: 50%;
+
+  background: linear-gradient(135deg, var(--jm-gold-light), var(--jm-crimson));
+
+  box-shadow: 0 16px 34px rgba(7, 26, 38, 0.28);
+
+  transition: transform 0.5s ease;
+}
+
+.team-card:hover .team-image-wrapper {
+  transform: scale(1.04) rotate(3deg);
+}
+
+.team-image-border {
+  width: 100%;
+  height: 100%;
+
+  border-radius: 50%;
+  overflow: hidden;
+
+  border: 5px solid #ffffff;
+}
+
+.team-image-border img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center top;
+
+  border-radius: 50%;
+
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.team-card:hover .team-image-border img {
+  transform: scale(1.1);
+}
+
+/* =========================================
+   MEMBER DETAILS
+========================================= */
+
+.team-member-info {
+  text-align: center;
+}
+
+.team-member-info h3 {
+  margin: 0 0 10px;
+
+  color: var(--jm-navy);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.15;
+
+  transition: color 0.3s ease;
+}
+
+.team-card:hover .team-member-info h3 {
+  color: var(--jm-crimson);
+}
+
+.team-member-info p {
+  display: inline-block;
+
+  margin: 0;
+  padding: 6px 18px;
+
+  border-radius: 30px;
+
+  background: var(--grad-navy);
+  color: var(--jm-gold-light);
+  border: 1px solid rgba(217, 168, 90, 0.6);
+
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  line-height: 1.4;
+
+  box-shadow: 0 6px 14px rgba(7, 26, 38, 0.24);
+}
+
+.team-card-divider {
+  width: 100%;
+  height: 1px;
+
+  margin: 22px 0 20px;
+
+  background: linear-gradient(90deg, transparent, rgba(181, 122, 44, 0.45), transparent);
+}
+
+/* =========================================
+   SOCIAL LINKS
+========================================= */
+
+.team-social-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+}
+
+.team-social-link {
+  position: relative;
+
+  width: 44px;
+  height: 44px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--jm-gold-light);
+  border: 1.5px solid rgba(217, 168, 90, 0.55);
+  text-decoration: none;
+
+  border-radius: 50%;
+  background: var(--grad-navy);
+
+  box-shadow: 0 8px 18px rgba(7, 26, 38, 0.25);
+
+  overflow: hidden;
+
+  transition:
+    color 0.35s ease,
+    border-color 0.35s ease,
+    translate 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.team-social-link::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background: var(--grad-crimson);
+
+  opacity: 0;
+
+  transition: opacity 0.35s ease;
+}
+
+.team-social-svg {
+  position: relative;
+  z-index: 1;
+
+  width: 18px;
+  height: 18px;
+
+  fill: currentColor;
+}
+
+.team-social-link:hover {
+  color: #ffffff;
+  border-color: var(--jm-gold-light);
+
+  translate: 0 -6px;
+
+  box-shadow: 0 12px 22px rgba(200, 35, 35, 0.35);
+}
+
+.team-social-link:hover::before {
+  opacity: 1;
+}
+
+.team-social-link:focus-visible {
+  outline: 3px solid var(--jm-crimson);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   LAPTOP
+========================================= */
+
+@media (max-width: 1200px) {
+  .team-container {
+    padding: 0 4%;
+  }
+
+  .team-grid {
+    gap: 20px;
+  }
+
+  .team-card {
+    padding: 0 18px 26px;
+    border-radius: 26px;
+  }
+
+  .team-card-banner {
+    width: calc(100% + 36px);
+    margin: 0 -18px;
+    height: 105px;
+  }
+
+  .team-image-wrapper {
+    width: 165px;
+    height: 165px;
+    margin-top: -82px;
+  }
+
+  .team-member-info h3 {
+    font-size: 26px;
+  }
+
+  .team-social-links {
+    gap: 8px;
+  }
+
+  .team-social-link {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .homepage-team {
+    padding: 70px 0 75px;
+  }
+
+  .team-heading {
+    margin-bottom: 45px;
+  }
+
+  .team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .homepage-team {
+    padding: 60px 0 65px;
+  }
+
+  .team-container {
+    padding: 0 18px;
+  }
+
+  .team-heading {
+    margin-bottom: 32px;
+  }
+
+  .team-heading > p {
+    font-size: 19px;
+  }
+
+  .team-heading h2 {
+    font-size: 38px;
+  }
+
+  .team-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .team-card {
+    padding: 0 20px 26px;
+    border-radius: 26px;
+  }
+
+  .team-card-banner {
+    width: calc(100% + 40px);
+    margin: 0 -20px;
+    height: 100px;
+  }
+
+  .team-image-wrapper {
+    width: 160px;
+    height: 160px;
+    margin-top: -80px;
+  }
+
+  .team-member-info h3 {
+    font-size: 27px;
+  }
+
+  .team-social-link {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .team-heading,
+  .team-card {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .team-card img,
+  .team-social-link,
+  .team-banner-ring {
+    transition: none;
+  }
+}

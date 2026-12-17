@@ -1,0 +1,41 @@
+
+/* APP MAIN */
+#root {
+  width: 100%;
+  min-height: 100vh;
+  isolation: isolate;
+}
+
+/* PREVENT HORIZONTAL OVERFLOW */
+body {
+  overflow-x: clip;
+}
+
+/* PAGE SECTIONS */
+main,
+section {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* IMAGE RENDERING */
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* SMOOTH PAGE TRANSITIONS */
+html:focus-within {
+  scroll-behavior: smooth;
+}
+
+/* MOBILE OPTIMIZATION */
+@media (max-width: 768px) {
+  html {
+    scroll-padding-top: 65px;
+  }
+
+  body {
+    -webkit-overflow-scrolling: touch;
+  }
+}

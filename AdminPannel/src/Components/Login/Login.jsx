@@ -1,0 +1,289 @@
+import React, { useState, useEffect, useRef } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
+
+import {
+  FiMail,
+  FiLock,
+  FiEye,
+  FiEyeOff,
+  FiCheckCircle,
+  FiArrowRight,
+  FiHome,
+  FiStar,
+  FiShield,
+} from "react-icons/fi";
+import { FaUser } from "react-icons/fa";
+
+import "./Login.css";
+import cultureImage from "../../assets/login.png";
+import { API_BASE } from "../../config/api";
+import { getToken, setAuthSession, clearAuthSession } from "../../utils/auth";
+
+const BRAND_NAME = "Shreekhetra Guest House";
+
+const Login = () => {
+  const [formData, setFormData] = useState({
+    identifier: "",
+    password: "",
+    rememberMe: true,
+  });
+
+  const [showPassword, setShowPassword] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [infoMessage, setInfoMessage] = useState("");
+
+  const navigate = useNavigate();
+  const location = useLocation();
+  const redirectTimer = useRef(null);
+
+  // Redirect back to the originally requested protected page, or /admin
+  const destination = location.state?.from?.pathname || "/admin";
+
+  // If already signed in with a valid JWT, skip the login screen
+  useEffect(() => {
+    const token = getToken();
+    if (!token) return;
+
+    let cancelled = false;
+    fetch(`${API_BASE}/api/auth/verify`, {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+      .then((res) => {
+        if (!cancelled && res.ok) {
+          navigate(destination, { replace: true });
+        } else if (!cancelled) {
+          clearAuthSession();
+        }
+      })
+      .catch(() => {});
+
+    return () => {
+      cancelled = true;
+    };
+  }, [navigate, destination]);
+
+  // Clear redirect timer on unmount
+  useEffect(() => {
+    return () => clearTimeout(redirectTimer.current);
+  }, []);
+
+  const handleChange = (e) => {
+    const { name, value, type, checked } = e.target;
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: type === "checkbox" ? checked : value,
+    }));
+
+    if (errorMessage) setErrorMessage("");
+    if (infoMessage) setInfoMessage("");
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (isLoading || isSuccess) return;
+
+    setIsLoading(true);
+    setErrorMessage("");
+    setInfoMessage("");
+
+    try {
+      const res = await fetch(`${API_BASE}/api/auth/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          identifier: formData.identifier.trim(),
+          password: formData.password,
+        }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok || !data.token) {
+        setErrorMessage(
+          data.message || "Incorrect username or password. Please try again."
+        );
+        return;
+      }
+
+      setAuthSession(data.token, data.admin, formData.rememberMe);
+
+      setIsSuccess(true);
+      redirectTimer.current = setTimeout(() => {
+        navigate(destination, { replace: true });
+      }, 1500);
+    } catch (err) {
+      setErrorMessage("Something went wrong. Check your connection and try again.");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleForgot = (e) => {
+    e.preventDefault();
+    setErrorMessage("");
+    setInfoMessage("Please contact the system administrator to reset your password.");
+  };
+
+  return (
+    <div className="Login-container">
+      {isSuccess && (
+        <div className="Login-success-overlay" role="status" aria-live="polite">
+          <div className="Login-success-card-3d">
+            <div className="Login-success-icon-wrapper">
+              <FiCheckCircle size={74} className="Login-success-icon" />
+            </div>
+            <h2 className="Login-success-title">Welcome back</h2>
+            <p className="Login-success-subtitle">
+              Signing you in to {BRAND_NAME}
+            </p>
+            <div className="Login-success-loader"></div>
+          </div>
+        </div>
+      )}
+
+      <div className={`Login-card-wrapper ${isSuccess ? "Login-blur" : ""}`}>
+        {/* LEFT BRANDING SECTION */}
+        <div
+          className="Login-brand-section"
+          style={{
+            backgroundImage: `linear-gradient(180deg, rgba(7, 18, 52, 0.78) 0%, rgba(8, 26, 77, 0.93) 100%), url(${cultureImage})`,
+          }}
+        >
+          <div className="Login-brand-header">
+            <div className="Login-logo-container">
+              <div className="Login-logo-badge">
+                <FiHome className="Login-logo-icon" />
+              </div>
+              <div className="Login-logo-text-group">
+                <h2 className="Login-brand-title">{BRAND_NAME}</h2>
+                <span className="Login-brand-subtitle">ADMIN PANEL</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="Login-hero-content">
+            <span className="Login-hero-tagline">
+              <FiStar className="Login-tagline-icon" /> Comfort &amp; Hospitality
+            </span>
+            <h1 className="Login-hero-heading">
+              A Peaceful Stay, <br />
+              <span className="Login-hero-highlight">Beautifully Managed.</span>
+            </h1>
+            <p className="Login-hero-description">
+              Manage hotel bookings, tour packages, guest enquiries, and your
+              gallery from one secure and simple dashboard.
+            </p>
+          </div>
+
+          <div className="Login-hero-footer">
+            <p className="Login-secure-note">
+              <FiShield className="Login-secure-icon" />
+              Secure admin access only
+            </p>
+          </div>
+        </div>
+
+        {/* RIGHT LOGIN FORM SECTION */}
+        <div className="Login-form-section">
+          <div className="Login-avatar-container">
+            <div className="Login-avatar-3d">
+              <FaUser size={22} />
+            </div>
+          </div>
+
+          <div className="Login-form-header">
+            <h2>Welcome back</h2>
+            <p>Sign in to manage bookings, enquiries, and your gallery</p>
+          </div>
+
+          {errorMessage && (
+            <div className="Login-error-badge" role="alert">
+              {errorMessage}
+            </div>
+          )}
+
+          {infoMessage && (
+            <div className="Login-info-badge" role="status">
+              {infoMessage}
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="Login-form" noValidate={false}>
+            <div className="Login-input-group">
+              <FiMail className="Login-input-icon" size={18} />
+              <input
+                type="text"
+                name="identifier"
+                placeholder="Username or email address"
+                aria-label="Username or email address"
+                value={formData.identifier}
+                onChange={handleChange}
+                autoComplete="username"
+                autoFocus
+                disabled={isLoading}
+                required
+              />
+            </div>
+
+            <div className="Login-input-group">
+              <FiLock className="Login-input-icon" size={18} />
+              <input
+                type={showPassword ? "text" : "password"}
+                name="password"
+                placeholder="Password"
+                aria-label="Password"
+                value={formData.password}
+                onChange={handleChange}
+                autoComplete="current-password"
+                disabled={isLoading}
+                required
+              />
+              <button
+                type="button"
+                className="Login-password-toggle"
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label={showPassword ? "Hide password" : "Show password"}
+              >
+                {showPassword ? <FiEyeOff size={18} /> : <FiEye size={18} />}
+              </button>
+            </div>
+
+            <div className="Login-form-options">
+              <label className="Login-checkbox-label">
+                <input
+                  type="checkbox"
+                  name="rememberMe"
+                  checked={formData.rememberMe}
+                  onChange={handleChange}
+                />
+                <span>Remember me</span>
+              </label>
+              <a href="#forgot" className="Login-forgot-link" onClick={handleForgot}>
+                Forgot password?
+              </a>
+            </div>
+
+            <button type="submit" className="Login-submit-btn" disabled={isLoading}>
+              {isLoading ? (
+                <>
+                  <span className="Login-spinner" aria-hidden="true"></span>
+                  <span>Signing in…</span>
+                </>
+              ) : (
+                <>
+                  <span>Sign in to dashboard</span>
+                  <FiArrowRight size={18} />
+                </>
+              )}
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Login;
