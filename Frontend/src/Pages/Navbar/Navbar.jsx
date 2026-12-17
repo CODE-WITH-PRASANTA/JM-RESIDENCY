@@ -1,27 +1,41 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+
+import React, { useState, useEffect, useRef } from "react";
+import { Link, useLocation } from "react-router-dom";
+
 import logo from "../../assets/JM Residency Logo.webp";
 import "./Navbar.css";
 
-/* ---------- Menu data ---------- */
+/* =========================================
+   NAVIGATION DATA
+========================================= */
+
 const NAV_ITEMS = [
-  { label: 'Home', href: '/' },
-  { label: 'About', href: '/about' },
-  { label: 'Rooms & Suites', href: '/rooms' },
-  { label: 'Services', href: '/services' },
-  { label: 'Offer', href: '/offer' },
-  { label: 'Gallery', href: '/gallery' },
-  { label: 'Our Happy Clients', href: '/clients' },
-  { label: 'FAQ', href: '/faq' },
-  { label: 'News', href: '/news' },
-  { label: 'Contact', href: '/contact' },
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Rooms & Suites", href: "/rooms" },
+  { label: "Services", href: "/services" },
+  { label: "Offer", href: "/offer" },
+  { label: "Gallery", href: "/gallery" },
+  { label: "Our Happy Clients", href: "/clients" },
+  { label: "FAQ", href: "/faq" },
+  { label: "News", href: "/news" },
+  { label: "Contact", href: "/contact" },
 ];
 
-const DESKTOP_MIN = 1280;
+/* Desktop breakpoint */
+const DESKTOP_MIN = 1480;
 
-/* ---------- Close Icon ---------- */
+/* =========================================
+   CLOSE ICON
+========================================= */
+
 const CloseIcon = () => (
-  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+  <svg
+    viewBox="0 0 24 24"
+    width="22"
+    height="22"
+    aria-hidden="true"
+  >
     <path
       d="M6 6l12 12M18 6L6 18"
       fill="none"
@@ -32,7 +46,10 @@ const CloseIcon = () => (
   </svg>
 );
 
-/* ---------- Arrow Icon ---------- */
+/* =========================================
+   ARROW ICON
+========================================= */
+
 const ArrowIcon = () => (
   <svg
     className="navbar__cta-arrow"
@@ -52,7 +69,10 @@ const ArrowIcon = () => (
   </svg>
 );
 
-/* ---------- Navbar Component ---------- */
+/* =========================================
+   NAVBAR COMPONENT
+========================================= */
+
 const Navbar = () => {
   const { pathname } = useLocation();
 
@@ -61,103 +81,138 @@ const Navbar = () => {
 
   const navRef = useRef(null);
 
-  /* ---------- Active Link ---------- */
-  const isActive = (href) =>
-    href === '/'
-      ? pathname === '/'
-      : pathname.startsWith(href);
+  /* =========================================
+     ACTIVE LINK
+  ========================================= */
 
-  /* ---------- Page Change ---------- */
+  const isActive = (href) => {
+    return href === "/"
+      ? pathname === "/"
+      : pathname.startsWith(href);
+  };
+
+  /* =========================================
+     ROUTE CHANGE
+  ========================================= */
+
   useEffect(() => {
     setDrawerOpen(false);
     window.scrollTo(0, 0);
   }, [pathname]);
 
-  /* ---------- Scroll Effect + Progress ---------- */
+  /* =========================================
+     SCROLL EFFECT + PROGRESS BAR
+  ========================================= */
+
   useEffect(() => {
-    const onScroll = () => {
-      const y = window.scrollY || 0;
+    const handleScroll = () => {
+      const scrollY = window.scrollY || 0;
 
-      setScrolled(y > 24);
+      setScrolled(scrollY > 24);
 
-      const max =
-        document.documentElement.scrollHeight - window.innerHeight;
+      const maxScroll =
+        document.documentElement.scrollHeight -
+        window.innerHeight;
 
       const progress =
-        max > 0 ? Math.min(y / max, 1) : 0;
+        maxScroll > 0
+          ? Math.min(scrollY / maxScroll, 1)
+          : 0;
 
       if (navRef.current) {
         navRef.current.style.setProperty(
-          '--progress',
+          "--progress",
           progress.toFixed(3)
         );
       }
     };
 
-    onScroll();
+    handleScroll();
 
-    window.addEventListener('scroll', onScroll, {
+    window.addEventListener("scroll", handleScroll, {
       passive: true,
     });
 
-    window.addEventListener('resize', onScroll);
+    window.addEventListener("resize", handleScroll);
 
     return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
     };
-  }, [pathname]);
+  }, []);
 
-  /* ---------- Lock Body Scroll ---------- */
+  /* =========================================
+     BODY SCROLL LOCK
+  ========================================= */
+
   useEffect(() => {
-    document.body.style.overflow = drawerOpen ? 'hidden' : '';
+    document.body.style.overflow = drawerOpen
+      ? "hidden"
+      : "";
 
     return () => {
-      document.body.style.overflow = '';
+      document.body.style.overflow = "";
     };
   }, [drawerOpen]);
 
-  /* ---------- Escape Key + Desktop Resize ---------- */
+  /* =========================================
+     ESCAPE KEY + RESIZE
+  ========================================= */
+
   useEffect(() => {
-    const onKey = (e) => {
-      if (e.key === 'Escape') {
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
         setDrawerOpen(false);
       }
     };
 
-    const onResize = () => {
+    const handleResize = () => {
       if (window.innerWidth >= DESKTOP_MIN) {
         setDrawerOpen(false);
       }
     };
 
-    document.addEventListener('keydown', onKey);
-    window.addEventListener('resize', onResize);
+    document.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("resize", handleResize);
 
     return () => {
-      document.removeEventListener('keydown', onKey);
-      window.removeEventListener('resize', onResize);
+      document.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("resize", handleResize);
     };
   }, []);
 
-  /* ---------- Close Drawer ---------- */
-  const closeDrawer = () => setDrawerOpen(false);
+  /* =========================================
+     CLOSE DRAWER
+  ========================================= */
+
+  const closeDrawer = () => {
+    setDrawerOpen(false);
+  };
+
+  /* =========================================
+     RENDER
+  ========================================= */
 
   return (
     <>
+      {/* =====================================
+          MAIN NAVBAR
+      ===================================== */}
+
       <header
-        className={`navbar ${
-          scrolled ? 'navbar--scrolled' : ''
-        }`}
         ref={navRef}
+        className={`navbar ${
+          scrolled ? "navbar--scrolled" : ""
+        }`}
       >
         <div className="navbar__container">
 
-          {/* Logo */}
+          {/* LOGO */}
+
           <Link
             to="/"
             className="navbar__brand"
-            aria-label="JM Residency Guest House - Home"
+            aria-label="JM Residency Guest House Home"
           >
             <span className="navbar__logo">
               <img
@@ -169,39 +224,48 @@ const Navbar = () => {
             </span>
           </Link>
 
-          {/* Desktop Navigation */}
+          {/* DESKTOP NAVIGATION */}
+
           <nav
             className="navbar__nav"
-            aria-label="Primary"
+            aria-label="Primary navigation"
           >
             <ul className="navbar__menu">
-              {NAV_ITEMS.map((item) => (
-                <li
-                  key={item.label}
-                  className="navbar__item"
-                >
-                  <Link
-                    to={item.href}
-                    className={`navbar__link ${
-                      isActive(item.href)
-                        ? 'navbar__link--active'
-                        : ''
-                    }`}
-                    aria-current={
-                      isActive(item.href) ? 'page' : undefined
-                    }
+
+              {NAV_ITEMS.map((item) => {
+                const active = isActive(item.href);
+
+                return (
+                  <li
+                    key={item.label}
+                    className="navbar__item"
                   >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
+                    <Link
+                      to={item.href}
+                      className={`navbar__link ${
+                        active
+                          ? "navbar__link--active"
+                          : ""
+                      }`}
+                      aria-current={
+                        active ? "page" : undefined
+                      }
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              })}
+
             </ul>
           </nav>
 
-          {/* Actions */}
+          {/* RIGHT ACTIONS */}
+
           <div className="navbar__actions">
 
-            {/* Book Your Stay - Desktop */}
+            {/* BOOKING BUTTON */}
+
             <Link
               to="/contact"
               className="navbar__cta"
@@ -210,18 +274,24 @@ const Navbar = () => {
               <ArrowIcon />
             </Link>
 
-            {/* Mobile Menu Toggle */}
+            {/* MOBILE MENU BUTTON */}
+
             <button
               type="button"
               className={`navbar__toggle ${
-                drawerOpen ? 'navbar__toggle--active' : ''
+                drawerOpen
+                  ? "navbar__toggle--active"
+                  : ""
               }`}
               aria-label={
-                drawerOpen ? 'Close menu' : 'Open menu'
+                drawerOpen
+                  ? "Close menu"
+                  : "Open menu"
               }
               aria-expanded={drawerOpen}
+              aria-controls="navbar-mobile-drawer"
               onClick={() =>
-                setDrawerOpen((v) => !v)
+                setDrawerOpen((previous) => !previous)
               }
             >
               <span className="navbar__toggle-line" />
@@ -232,87 +302,114 @@ const Navbar = () => {
           </div>
         </div>
 
-        {/* Scroll Progress Line */}
+        {/* SCROLL PROGRESS */}
+
         <span
           className="navbar__progress"
           aria-hidden="true"
         />
       </header>
 
-      {/* Mobile Overlay */}
+      {/* =====================================
+          MOBILE OVERLAY
+      ===================================== */}
+
       <div
         className={`navbar__overlay ${
-          drawerOpen ? 'navbar__overlay--show' : ''
+          drawerOpen
+            ? "navbar__overlay--show"
+            : ""
         }`}
         onClick={closeDrawer}
         aria-hidden="true"
       />
 
-      {/* Mobile Drawer */}
+      {/* =====================================
+          MOBILE DRAWER
+      ===================================== */}
+
       <aside
+        id="navbar-mobile-drawer"
         className={`navbar__drawer ${
-          drawerOpen ? 'navbar__drawer--open' : ''
+          drawerOpen
+            ? "navbar__drawer--open"
+            : ""
         }`}
         aria-hidden={!drawerOpen}
-        aria-label="Mobile menu"
+        aria-label="Mobile navigation"
+        inert={!drawerOpen}
       >
 
-        {/* Drawer Header */}
+        {/* DRAWER HEADER */}
+
         <div className="navbar__drawer-head">
 
-          <span className="navbar__drawer-logo">
-            <img
-              src={logo}
-              alt="JM Residency Guest House"
-              className="navbar__drawer-logo-img"
-            />
-          </span>
+          <Link
+            to="/"
+            onClick={closeDrawer}
+            className="navbar__drawer-brand"
+          >
+            <span className="navbar__drawer-logo">
+              <img
+                src={logo}
+                alt="JM Residency"
+                className="navbar__drawer-logo-img"
+              />
+            </span>
+          </Link>
 
           <button
             type="button"
             className="navbar__drawer-close"
-            aria-label="Close menu"
             onClick={closeDrawer}
+            aria-label="Close navigation"
           >
             <CloseIcon />
           </button>
 
         </div>
 
-        {/* Drawer Navigation */}
-        <ul className="navbar__drawer-list">
-          {NAV_ITEMS.map((item, i) => (
-            <li
-              key={item.label}
-              style={{ '--i': i }}
-              className={`navbar__drawer-item ${
-                isActive(item.href)
-                  ? 'navbar__drawer-item--active'
-                  : ''
-              }`}
-            >
-              <Link
-                to={item.href}
-                className="navbar__drawer-link"
-                onClick={closeDrawer}
-                aria-current={
-                  isActive(item.href) ? 'page' : undefined
-                }
-              >
-                <span className="navbar__drawer-label">
-                  {item.label}
-                </span>
+        {/* DRAWER NAVIGATION */}
 
-                <ArrowIcon />
-              </Link>
-            </li>
-          ))}
+        <ul className="navbar__drawer-list">
+
+          {NAV_ITEMS.map((item, index) => {
+            const active = isActive(item.href);
+
+            return (
+              <li
+                key={item.label}
+                style={{ "--i": index }}
+                className={`navbar__drawer-item ${
+                  active
+                    ? "navbar__drawer-item--active"
+                    : ""
+                }`}
+              >
+                <Link
+                  to={item.href}
+                  className="navbar__drawer-link"
+                  onClick={closeDrawer}
+                  aria-current={
+                    active ? "page" : undefined
+                  }
+                >
+                  <span className="navbar__drawer-label">
+                    {item.label}
+                  </span>
+
+                  <ArrowIcon />
+                </Link>
+              </li>
+            );
+          })}
+
         </ul>
 
-        {/* Drawer Footer */}
+        {/* DRAWER FOOTER */}
+
         <div className="navbar__drawer-foot">
 
-          {/* Book Your Stay - Mobile */}
           <Link
             to="/contact"
             className="navbar__cta navbar__cta--block"
@@ -328,12 +425,6 @@ const Navbar = () => {
 
         </div>
       </aside>
-
-      {/* Navbar Spacer */}
-      <div
-        className="navbar__spacer"
-        aria-hidden="true"
-      />
     </>
   );
 };

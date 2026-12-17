@@ -31,6 +31,7 @@ import Offer from "./Pages/Offer/Offer";
 import PageLoader from "./Components/PageLoader/PageLoader";
 import PrivacyPolicy from "./Components/PrivacyPolicy/PrivacyPolicy";
 import TermAndCondition from "./Components/TermAndCondition/TermAndCondition";
+import Topbar from "./Pages/Topbar/Topbar";
 
 
 const AppContent = () => {
@@ -60,6 +61,7 @@ const AppContent = () => {
 
         /* Show complete website after loader finishes */
         <>
+          <Topbar/>
           <Navbar />
 
           <Routes>
