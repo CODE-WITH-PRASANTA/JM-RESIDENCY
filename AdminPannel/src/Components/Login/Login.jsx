@@ -19,7 +19,7 @@ import cultureImage from "../../assets/login.png";
 import { API_BASE } from "../../config/api";
 import { getToken, setAuthSession, clearAuthSession } from "../../utils/auth";
 
-const BRAND_NAME = "Shreekhetra Guest House";
+const BRAND_NAME = "JM Residency";
 
 const Login = () => {
   const [formData, setFormData] = useState({

@@ -26,7 +26,7 @@ import {
   Quote,
 } from "lucide-react";
 
-import logo from "../../assets/SriKshetra Residency 03.png";
+import logo from "../../assets/JM LOGO.webp";
 import "./Sidebar.css";
 
 const NAV_ITEMS = [
@@ -150,8 +150,8 @@ const Sidebar = ({
   onMobileClose = () => {},
   onProfileClick = () => {},
   onLogout = () => {},
-  brandName = "Srikhetra Guest House",
-  brandTagline = "ADMIN PANEL",
+  brandName = "JM Residency",
+  brandTagline = "PURI-ADMIN PANEL",
   version = "v2.5.0",
 }) => {
   const location = useLocation();
