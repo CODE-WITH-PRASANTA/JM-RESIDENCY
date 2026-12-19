@@ -9,7 +9,7 @@ import heroImage5 from "../../assets/jagannath-5.webp";
 import heroImage6 from "../../assets/jagannath-6.webp";
 import "./HomepageMain.css";
 
-const SLIDE_MS = 5500; // keep in sync with --hm-slide-ms in the CSS
+const SLIDE_MS = 6500; // keep in sync with --hm-slide-ms in the CSS
 
 /* ---------- Hero slides (titleLead + titleAccent form the heading) ---------- */
 const slides = [
@@ -496,6 +496,84 @@ const CountUp = ({ end, suffix = "" }) => {
 };
 
 /* =========================================================
+   HERO CONTENT (staggered entrance / graceful exit)
+   - the active slide's text animates in word by word
+   - the previous slide's text stays on top as a "leaving" layer
+     and fades out while the new image slides in
+========================================================= */
+const Words = ({ text, start = 0 }) => {
+  const words = text.split(" ");
+  return words.map((w, i) => (
+    <React.Fragment key={`${w}-${i}`}>
+      <span className="homepage-main__word" style={{ "--w": start + i }}>
+        {w}
+      </span>
+      {i < words.length - 1 ? " " : ""}
+    </React.Fragment>
+  ));
+};
+
+const SlideContent = ({ slide: s, leaving = false }) => {
+  const Title = leaving ? "div" : "h1";
+  const leadCount = s.titleLead.split(" ").length;
+  const tab = leaving ? -1 : undefined;
+
+  return (
+    <div
+      className={`homepage-main__content ${leaving ? "is-leaving" : ""}`}
+      aria-hidden={leaving ? "true" : undefined}
+    >
+      <span className="homepage-main__kicker homepage-main__reveal" style={{ "--d": 0 }}>
+        <span className="homepage-main__kicker-dot" aria-hidden="true" />
+        {s.subtitle}
+      </span>
+
+      <Title className="homepage-main__title">
+        <span className="homepage-main__title-lead">
+          <Words text={s.titleLead} start={1} />
+        </span>{" "}
+        <em className="homepage-main__title-accent">
+          <Words text={s.titleAccent} start={1 + leadCount} />
+        </em>
+      </Title>
+
+      <p className="homepage-main__tagline homepage-main__reveal" style={{ "--d": 6 }}>
+        {s.tagline}
+      </p>
+      <p className="homepage-main__description homepage-main__reveal" style={{ "--d": 7 }}>
+        {s.description}
+      </p>
+
+      <div className="homepage-main__actions homepage-main__reveal" style={{ "--d": 8 }}>
+        <a href="#booking" tabIndex={tab} className="homepage-main__btn-primary">
+          <span>Book your stay</span>
+          <Icon name="arrow" size={18} />
+        </a>
+
+        <div className="homepage-main__btn-pill">
+          <a href="#booking" tabIndex={tab}>
+            Check availability
+          </a>
+          <a href="/rooms" tabIndex={tab} className="homepage-main__btn-pill-accent">
+            Rooms
+            <Icon name="arrow" size={15} />
+          </a>
+        </div>
+      </div>
+
+      <ul className="homepage-main__chips homepage-main__reveal" style={{ "--d": 9 }}>
+        {HIGHLIGHTS.map((label) => (
+          <li key={label} className="homepage-main__chip">
+            <Icon name="check" size={15} />
+            <span>{label}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+};
+
+/* =========================================================
    MAIN COMPONENT
 ========================================================= */
 const HomepageMain = () => {
@@ -513,6 +591,15 @@ const HomepageMain = () => {
   const [error, setError] = useState("");
 
   const today = getToday();
+
+  /* ---------- Preload every hero image so slides never flash/pop in ---------- */
+  useEffect(() => {
+    slides.forEach((s) => {
+      const img = new Image();
+      img.decoding = "async";
+      img.src = s.image;
+    });
+  }, []);
 
   /* ---------- Load active rooms ---------- */
   useEffect(() => {
@@ -654,54 +741,25 @@ const HomepageMain = () => {
             const state =
               index === slide.active ? "is-active" : index === slide.prev ? "is-prev" : "";
             return (
-              <div
-                key={index}
-                className={`homepage-main__slide ${state}`}
-                style={{ backgroundImage: `url(${s.image})` }}
-              />
+              <div key={index} className={`homepage-main__slide ${state}`}>
+                <div className="homepage-main__slide-inner">
+                  <div
+                    className="homepage-main__slide-img"
+                    style={{ backgroundImage: `url(${s.image})` }}
+                  />
+                </div>
+              </div>
             );
           })}
         </div>
 
         <div className="homepage-main__veil" />
 
-        <div className="homepage-main__content" key={slide.active}>
-          <span className="homepage-main__kicker">
-            <span className="homepage-main__kicker-dot" aria-hidden="true" />
-            {current.subtitle}
-          </span>
-
-          <h1 className="homepage-main__title">
-            <span className="homepage-main__title-lead">{current.titleLead}</span>{" "}
-            <em className="homepage-main__title-accent">{current.titleAccent}</em>
-          </h1>
-
-          <p className="homepage-main__tagline">{current.tagline}</p>
-          <p className="homepage-main__description">{current.description}</p>
-
-          <div className="homepage-main__actions">
-            <a href="#booking" className="homepage-main__btn-primary">
-              <span>Book your stay</span>
-              <Icon name="arrow" size={18} />
-            </a>
-
-            <div className="homepage-main__btn-pill">
-              <a href="#booking">Check availability</a>
-              <a href="/rooms" className="homepage-main__btn-pill-accent">
-                Rooms
-                <Icon name="arrow" size={15} />
-              </a>
-            </div>
-          </div>
-
-          <ul className="homepage-main__chips">
-            {HIGHLIGHTS.map((label) => (
-              <li key={label} className="homepage-main__chip">
-                <Icon name="check" size={15} />
-                <span>{label}</span>
-              </li>
-            ))}
-          </ul>
+        <div className="homepage-main__stage">
+          {slide.prev >= 0 && (
+            <SlideContent key={`out-${slide.prev}`} slide={slides[slide.prev]} leaving />
+          )}
+          <SlideContent key={`in-${slide.active}`} slide={current} />
         </div>
 
         <div className="homepage-main__controls">

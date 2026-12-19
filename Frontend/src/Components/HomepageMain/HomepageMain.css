@@ -23,8 +23,10 @@
   --hm-navy-light: #123145;
   --hm-muted: #556b78;
   --hm-ease: cubic-bezier(0.22, 0.8, 0.2, 1);
-  --hm-slide-ease: cubic-bezier(0.77, 0, 0.18, 1);
-  --hm-slide-ms: 5500ms; /* keep in sync with SLIDE_MS in the JSX */
+  --hm-slide-ease: cubic-bezier(0.76, 0, 0.2, 1);
+  --hm-slide-ms: 6500ms; /* keep in sync with SLIDE_MS in the JSX */
+  --hm-slide-dur: 1700ms; /* image reveal duration */
+  --hm-in-delay: 700ms; /* text starts entering after the image begins moving */
   --hm-pad-x: clamp(20px, 6vw, 110px);
 
   width: 100%;
@@ -62,39 +64,96 @@
   overflow: hidden;
   isolation: isolate;
   text-align: center;
-  background: var(--hm-cream);
+  background: var(--hm-navy-deep);
 }
 
-/* ---------- Sliding background (right -> left) ---------- */
+/* ---------- Premium slider ----------
+   New image is revealed with a smooth clip-path wipe (right -> left)
+   while its photo glides in with parallax and slowly zooms (Ken Burns).
+   The outgoing image drifts left and darkens underneath.            */
 .homepage-main__slides {
   position: absolute;
   inset: 0;
   z-index: -3;
   overflow: hidden;
-  background: var(--hm-cream);
+  background: var(--hm-navy-deep);
 }
 
 .homepage-main__slide {
   position: absolute;
   inset: 0;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
-  transform: translate3d(100%, 0, 0);
-  will-change: transform;
+  z-index: 0;
+  overflow: hidden;
+  visibility: hidden;
+  clip-path: inset(0 0 0 100%);
+  backface-visibility: hidden;
+  will-change: clip-path, transform;
+}
+
+/* soft dim that fades in over the outgoing slide */
+.homepage-main__slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(4, 16, 24, 0.75), rgba(4, 16, 24, 0.45));
+  opacity: 0;
 }
 
 .homepage-main__slide.is-active {
   z-index: 2;
-  transform: translate3d(0, 0, 0);
-  transition: transform 1.5s var(--hm-slide-ease);
+  visibility: visible;
+  clip-path: inset(0 0 0 0);
+  transition:
+    clip-path var(--hm-slide-dur) var(--hm-slide-ease),
+    transform var(--hm-slide-dur) var(--hm-slide-ease);
 }
 
-/* outgoing slide drifts left more slowly (parallax), covered by the new one */
 .homepage-main__slide.is-prev {
   z-index: 1;
-  transform: translate3d(-26%, 0, 0);
-  transition: transform 1.5s var(--hm-slide-ease);
+  visibility: visible;
+  clip-path: inset(0 0 0 0);
+  transform: translate3d(-14%, 0, 0);
+  transition:
+    clip-path var(--hm-slide-dur) var(--hm-slide-ease),
+    transform var(--hm-slide-dur) var(--hm-slide-ease);
+}
+
+.homepage-main__slide.is-prev::after {
+  opacity: 1;
+  transition: opacity var(--hm-slide-dur) var(--hm-slide-ease);
+}
+
+/* parallax layer: photo slides in a little slower than the wipe */
+.homepage-main__slide-inner {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(22%, 0, 0);
+  will-change: transform;
+}
+
+.homepage-main__slide.is-active .homepage-main__slide-inner,
+.homepage-main__slide.is-prev .homepage-main__slide-inner {
+  transform: translate3d(0, 0, 0);
+  transition: transform var(--hm-slide-dur) var(--hm-slide-ease);
+}
+
+/* Ken Burns layer: slow cinematic zoom-out while the slide is visible */
+.homepage-main__slide-img {
+  position: absolute;
+  inset: -3%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  transform: scale(1.16);
+  will-change: transform;
+}
+
+.homepage-main__slide.is-active .homepage-main__slide-img,
+.homepage-main__slide.is-prev .homepage-main__slide-img {
+  transform: scale(1.02);
+  transition: transform calc(var(--hm-slide-ms) + 2400ms) cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 
 /* ---------- Clear photo: only a very light edge scrim for text legibility ---------- */
@@ -112,19 +171,88 @@
   );
 }
 
-/* ---------- Content ---------- */
-.homepage-main__content {
+/* ---------- Content stage ---------- */
+.homepage-main__stage {
+  position: relative;
   width: 100%;
   max-width: 980px;
+}
+
+.homepage-main__content {
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  animation: homepageMainRise 1.1s var(--hm-ease) 0.35s both;
 }
 
-@keyframes homepageMainRise {
-  from { opacity: 0; transform: translateX(46px); }
-  to   { opacity: 1; transform: translateX(0); }
+/* previous slide's text sits on top and gracefully exits */
+.homepage-main__content.is-leaving {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  pointer-events: none;
+  animation: homepageMainLeave 0.8s cubic-bezier(0.55, 0, 0.7, 0.4) both;
+}
+
+@keyframes homepageMainLeave {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(-70px, 0, 0);
+    filter: blur(8px);
+  }
+}
+
+/* staggered entrance for every text block */
+.homepage-main__reveal {
+  animation: homepageMainIn 1.05s var(--hm-ease) calc(var(--hm-in-delay) + var(--d, 0) * 80ms) both;
+}
+
+/* title words rise in one after another */
+.homepage-main__word {
+  display: inline-block;
+  animation: homepageMainWord 1.15s var(--hm-ease) calc(var(--hm-in-delay) + 80ms + var(--w, 0) * 90ms) both;
+}
+
+@keyframes homepageMainIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+
+@keyframes homepageMainWord {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 46px, 0) scale(0.96);
+    filter: blur(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+/* the leaving copy must not replay entrance animations */
+.homepage-main__content.is-leaving .homepage-main__reveal,
+.homepage-main__content.is-leaving .homepage-main__word {
+  animation: none;
+  opacity: 1;
+  transform: none;
+  filter: none;
 }
 
 .homepage-main__kicker {
@@ -330,7 +458,7 @@
   left: 0;
   right: 0;
   bottom: 150px;
-  z-index: 2;
+  z-index: 4;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -355,7 +483,7 @@
   background: rgba(255, 255, 255, 0.55);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
   cursor: pointer;
-  transition: width 0.5s var(--hm-ease), background 0.3s ease;
+  transition: width 0.7s var(--hm-ease), background 0.3s ease;
 }
 
 .homepage-main__indicator:hover {
@@ -1364,6 +1492,8 @@
 @media (max-width: 600px) {
   .homepage-main {
     --hm-pad-x: 20px;
+    --hm-slide-dur: 1500ms;
+    --hm-in-delay: 600ms;
   }
 
   .homepage-main__hero {
@@ -1591,7 +1721,7 @@
 
 /* large / ultra-wide screens */
 @media (min-width: 1800px) {
-  .homepage-main__content {
+  .homepage-main__stage {
     max-width: 1150px;
   }
 }
@@ -1672,11 +1802,14 @@
   }
 }
 
+/* reduced motion: no wipes, zooms or staggered text, just instant changes */
 @media (prefers-reduced-motion: reduce) {
   .homepage-main *,
   .homepage-main *::before,
   .homepage-main *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
   }
 }

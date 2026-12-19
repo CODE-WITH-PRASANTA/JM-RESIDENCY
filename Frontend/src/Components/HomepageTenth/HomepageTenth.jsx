@@ -6,11 +6,50 @@ import "./HomepageTenth.css";
 // "https://www.youtube.com/embed/YOUR_VIDEO_ID"
 const VIDEO_URL = "";
 
+/* Edit these numbers to match your real data */
 const stats = [
-  { value: "3+", label: "Years of Warm Hospitality" },
-  { value: "4k+", label: "Happy Guests & Families" },
-  { value: "24×7", label: "Attentive Guest Support" },
+  { end: 3, suffix: "+", label: "Years of Warm Hospitality" },
+  { end: 4, suffix: "k+", label: "Happy Guests & Families" },
+  { text: "24×7", label: "Attentive Guest Support" },
 ];
+
+const points = [
+  "Minutes from Shree Jagannath Temple",
+  "Spotless rooms, honest pricing",
+  "Warm Odia hospitality",
+];
+
+/* Animated number (runs once when the section becomes visible) */
+const CountUp = ({ end, suffix = "", active }) => {
+  const [val, setVal] = useState(0);
+
+  useEffect(() => {
+    if (!active) return undefined;
+    const reduce =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      setVal(end);
+      return undefined;
+    }
+    let raf;
+    const start = performance.now();
+    const dur = 1800;
+    const tick = (now) => {
+      const t = Math.min(1, (now - start) / dur);
+      setVal(Math.round(end * (1 - Math.pow(1 - t, 3))));
+      if (t < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [active, end]);
+
+  return (
+    <>
+      {val}
+      {suffix}
+    </>
+  );
+};
 
 const HomepageTenth = () => {
   const sectionRef = useRef(null);
@@ -20,7 +59,7 @@ const HomepageTenth = () => {
   // Scroll reveal
   useEffect(() => {
     const section = sectionRef.current;
-    if (!section) return;
+    if (!section) return undefined;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -38,7 +77,7 @@ const HomepageTenth = () => {
 
   // Close video with Escape + stop page scrolling behind it
   useEffect(() => {
-    if (!isPlaying) return;
+    if (!isPlaying) return undefined;
 
     const handleKeyDown = (event) => {
       if (event.key === "Escape") setIsPlaying(false);
@@ -59,74 +98,147 @@ const HomepageTenth = () => {
       className={`hero-tenth-section ${isVisible ? "hero-visible" : ""}`}
       ref={sectionRef}
     >
-      {/* Background Image with Overlay */}
-      <div className="hero-tenth-bg">
-        <img
-          src={bgTourImage}
-          alt="JM Residency Puri stay near Jagannath Temple and sea beach"
-          loading="lazy"
-        />
-        <div className="hero-tenth-overlay"></div>
+      {/* Background */}
+      <div className="hero-tenth-bg" aria-hidden="true">
+        <img src={bgTourImage} alt="" loading="lazy" />
+        <div className="hero-tenth-overlay" />
+        <div className="hero-tenth-glow" />
       </div>
 
-      {/* Main Content Container */}
       <div className="hero-tenth-container">
-        {/* Left Text Content */}
+        {/* ============ LEFT: CONTENT ============ */}
         <div className="hero-tenth-content">
-          <div className="hero-tenth-ornament">
-            <span>✦</span>
-            <i></i>
-            <span>❧</span>
-            <i></i>
-            <span>✦</span>
-          </div>
+          <span className="hero-tenth-kicker hero-rise" style={{ "--d": 0 }}>
+            <i aria-hidden="true" />
+            Stay Experience · Puri, Odisha
+          </span>
 
-          <h1 className="hero-tenth-title">
-            Experience JM Residency <br />
+          <h2 className="hero-tenth-title hero-rise" style={{ "--d": 1 }}>
+            Experience JM Residency
             <span>In the Sacred City of Puri</span>
-          </h1>
+          </h2>
 
-          <p className="hero-tenth-description">
+          <p className="hero-tenth-description hero-rise" style={{ "--d": 2 }}>
             Unwind in a calm, welcoming retreat designed around your peace of
             mind. At JM Residency, clean rooms, warm service, and easy access
             to Shree Jagannath Temple and Puri Sea Beach come together for an
             unforgettable stay.
           </p>
 
-          <div className="hero-tenth-actions">
+          <ul className="hero-tenth-points hero-rise" style={{ "--d": 3 }}>
+            {points.map((p) => (
+              <li key={p}>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m5 12 4 4L19 6" />
+                </svg>
+                {p}
+              </li>
+            ))}
+          </ul>
+
+          <div className="hero-tenth-actions hero-rise" style={{ "--d": 4 }}>
             <a href="/contact" className="hero-tenth-btn">
-              <span className="hero-btn-text">BOOK YOUR STAY</span>
+              <span className="hero-btn-text">Book your stay</span>
               <span className="hero-btn-arrow">→</span>
             </a>
-          </div>
 
-          {/* Quick stats */}
-          <div className="hero-tenth-stats">
-            {stats.map((item) => (
-              <div className="hero-stat" key={item.label}>
-                <strong>{item.value}</strong>
-                <span>{item.label}</span>
-              </div>
-            ))}
+            <button
+              type="button"
+              className="hero-tenth-btn-ghost"
+              onClick={() => setIsPlaying(true)}
+            >
+              <span className="hero-ghost-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5.14v13.72a1 1 0 0 0 1.5.87l11-6.86a1 1 0 0 0 0-1.74l-11-6.86a1 1 0 0 0-1.5.87z" />
+                </svg>
+              </span>
+              Watch tour
+            </button>
           </div>
         </div>
 
-        {/* Right Play Button */}
-        <div className="hero-tenth-right">
-          <button
-            className="hero-tenth-play-btn"
-            onClick={() => setIsPlaying(true)}
-            aria-label="Watch JM Residency Puri stay tour video"
-          >
-            <span className="play-pulse-ring"></span>
-            <span className="play-pulse-ring-two"></span>
-            <span className="play-icon-wrapper">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M8 5.14v13.72a1 1 0 0 0 1.5.87l11-6.86a1 1 0 0 0 0-1.74l-11-6.86a1 1 0 0 0-1.5.87z" />
+        {/* ============ RIGHT: ARCH VISUAL ============ */}
+        <div className="hero-tenth-visual">
+          <div className="hero-tenth-arch">
+            <div className="hero-tenth-arch-frame" aria-hidden="true" />
+            <div className="hero-tenth-arch-photo">
+              <img
+                src={bgTourImage}
+                alt="Welcoming room at JM Residency, Puri"
+                loading="lazy"
+              />
+              <span className="hero-tenth-arch-shade" aria-hidden="true" />
+            </div>
+
+            {/* Play button with rotating text ring */}
+            <button
+              className="hero-tenth-play-btn"
+              onClick={() => setIsPlaying(true)}
+              aria-label="Watch JM Residency Puri stay tour video"
+            >
+              <svg className="hero-play-ring" viewBox="0 0 200 200" aria-hidden="true">
+                <defs>
+                  <path
+                    id="heroRingPath"
+                    d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"
+                  />
+                </defs>
+                <text>
+                  <textPath href="#heroRingPath" startOffset="0">
+                    WATCH STAY TOUR ✦ JM RESIDENCY ✦ WATCH STAY TOUR ✦
+                  </textPath>
+                </text>
               </svg>
-            </span>
-          </button>
-          <span className="hero-play-label">Watch Stay Tour</span>
+              <span className="play-pulse-ring" />
+              <span className="play-icon-wrapper">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5.14v13.72a1 1 0 0 0 1.5.87l11-6.86a1 1 0 0 0 0-1.74l-11-6.86a1 1 0 0 0-1.5.87z" />
+                </svg>
+              </span>
+            </button>
+
+            {/* Floating badges */}
+            <div className="hero-float hero-float--a">
+              <span className="hero-float-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3v3M9 21V12l3-4 3 4v9M5 21h14M3 21h2M19 21h2" />
+                </svg>
+              </span>
+              <span>
+                <strong>5 min walk</strong>
+                <small>to Jagannath Temple</small>
+              </span>
+            </div>
+
+            <div className="hero-float hero-float--b">
+              <span className="hero-float-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3 5 6v5c0 5 3 8.5 7 10 4-1.5 7-5 7-10V6z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              </span>
+              <span>
+                <strong>Safe &amp; Spotless</strong>
+                <small>Family friendly rooms</small>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* ============ STATS BAND ============ */}
+        <div className="hero-tenth-stats hero-rise" style={{ "--d": 5 }}>
+          {stats.map((item) => (
+            <div className="hero-stat" key={item.label}>
+              <strong>
+                {item.text ? (
+                  item.text
+                ) : (
+                  <CountUp end={item.end} suffix={item.suffix} active={isVisible} />
+                )}
+              </strong>
+              <span>{item.label}</span>
+            </div>
+          ))}
         </div>
       </div>
 
@@ -147,10 +259,7 @@ const HomepageTenth = () => {
             ×
           </button>
 
-          <div
-            className="hero-modal-box"
-            onClick={(event) => event.stopPropagation()}
-          >
+          <div className="hero-modal-box" onClick={(event) => event.stopPropagation()}>
             {VIDEO_URL ? (
               <iframe
                 src={`${VIDEO_URL}${VIDEO_URL.includes("?") ? "&" : "?"}autoplay=1`}
