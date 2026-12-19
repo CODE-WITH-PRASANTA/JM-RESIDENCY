@@ -1,13 +1,13 @@
-@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
 
 /* =========================================================
-   JM RESIDENCY - TOPBAR
-   Synced with Navbar, Footer & Site palette:
-   - Midnight Obsidian Navy (#071a26 / #041018)
-   - Temple Bronze Gold (#b57a2c / #d9a85a)
-   - Sun Amber (#f2b86b)
-   - Vermilion Crimson (#c82323 / #9e1616)
-   - Warm Ivory Cream (#fcf9f2)
+   JM RESIDENCY - PREMIUM TOPBAR
+   Synced with the Navbar, Footer & site palette:
+   - Midnight Navy      #071a26 / #041018
+   - Temple Bronze Gold #b57a2c / #d9a85a
+   - Sun Amber          #f2b86b
+   - Vermilion Crimson  #c82323 / #9e1616
+   - Warm Ivory Cream   #fcf9f2
 ========================================================= */
 
 .Topbar {
@@ -17,33 +17,44 @@
   --jm-navy-light: #123145;
   --jm-gold: #b57a2c;
   --jm-gold-light: #d9a85a;
+  --jm-gold-pale: #f3d28f;
   --jm-sun: #f2b86b;
   --jm-crimson: #c82323;
   --jm-crimson-dark: #9e1616;
+  --jm-live: #4ade80;
+  --jm-ease: cubic-bezier(0.22, 0.8, 0.2, 1);
 
   position: relative;
   width: 100%;
-  background: linear-gradient(
-    90deg,
-    var(--jm-navy-deep) 0%,
-    var(--jm-navy) 50%,
-    var(--jm-navy-deep) 100%
-  );
+
+  background:
+    radial-gradient(circle at 10% 50%, rgba(217, 168, 90, 0.12), transparent 32%),
+    radial-gradient(circle at 90% 50%, rgba(200, 35, 35, 0.12), transparent 32%),
+    linear-gradient(
+      90deg,
+      var(--jm-navy-deep) 0%,
+      var(--jm-navy) 50%,
+      var(--jm-navy-deep) 100%
+    );
+
   color: var(--jm-ivory);
-  font-family: "Plus Jakarta Sans", sans-serif;
-  border-bottom: 1px solid rgba(217, 168, 90, 0.35);
+  font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+
+  border-bottom: 1px solid rgba(217, 168, 90, 0.4);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.03);
+
   z-index: 1001;
   box-sizing: border-box;
 }
 
-/* Subtle regal accent line along the very top */
+/* Regal accent line along the very top */
 .Topbar::before {
   content: "";
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
-  height: 2.5px;
+  height: 3px;
   background: linear-gradient(
     90deg,
     var(--jm-gold) 0%,
@@ -59,16 +70,18 @@
   box-sizing: border-box;
 }
 
+/* Same width and side padding as the Navbar so the edges line up */
 .Topbar__container {
   width: 100%;
-  max-width: 1360px;
-  min-height: 40px;
+  max-width: 1760px;
+  min-height: 50px;
   margin: 0 auto;
-  padding: 6px 5%;
+  padding: 8px 28px 7px;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 20px;
 }
 
 /* =========================================================
@@ -79,63 +92,180 @@
   display: flex;
   align-items: center;
   flex-wrap: nowrap;
-  gap: 14px;
+  gap: 18px;
   min-width: 0;
 }
 
 .Topbar__item {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  font-size: 12.5px;
+  gap: 9px;
+
+  font-size: 13.5px;
   font-weight: 500;
-  color: rgba(252, 249, 242, 0.9);
+  letter-spacing: 0.01em;
+  color: rgba(252, 249, 242, 0.92);
+
   white-space: nowrap;
   text-decoration: none;
+
   transition: color 0.25s ease;
 }
 
 .Topbar__item svg {
-  color: var(--jm-gold-light);
   flex-shrink: 0;
 }
 
-.Topbar__phone {
-  font-weight: 700;
-  color: var(--jm-ivory);
-  letter-spacing: 0.02em;
-}
-
+/* Round gold icon badge */
 .Topbar__icon-wrap {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: rgba(217, 168, 90, 0.16);
-  border: 1px solid rgba(217, 168, 90, 0.45);
+  position: relative;
+  flex-shrink: 0;
+
+  width: 28px;
+  height: 28px;
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.25s ease, border-color 0.25s ease;
+
+  border-radius: 50%;
+  color: var(--jm-gold-light);
+
+  background: rgba(217, 168, 90, 0.13);
+  border: 1px solid rgba(217, 168, 90, 0.5);
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+
+/* Phone pill */
+.Topbar__phone {
+  padding: 4px 16px 4px 4px;
+  border-radius: 999px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(217, 168, 90, 0.18),
+    rgba(217, 168, 90, 0.06)
+  );
+  border: 1px solid rgba(217, 168, 90, 0.5);
+
+  color: var(--jm-ivory);
+  font-weight: 700;
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s var(--jm-ease),
+    box-shadow 0.3s ease;
+}
+
+.Topbar__phone .Topbar__icon-wrap--gold {
+  width: 30px;
+  height: 30px;
+
+  color: var(--jm-navy);
+  background: linear-gradient(135deg, var(--jm-gold-pale), var(--jm-gold-light));
+  border-color: transparent;
+
+  box-shadow: 0 4px 10px -4px rgba(0, 0, 0, 0.6);
+}
+
+.Topbar__phone-number {
+  font-size: 14px;
+  letter-spacing: 0.03em;
 }
 
 .Topbar__phone:hover {
+  transform: translateY(-1px);
+
+  background: linear-gradient(135deg, var(--jm-crimson), var(--jm-crimson-dark));
+  border-color: var(--jm-gold-light);
+
+  box-shadow: 0 10px 20px -10px rgba(200, 35, 35, 0.7);
+}
+
+.Topbar__phone:hover .Topbar__icon-wrap--gold {
+  color: var(--jm-crimson);
+  background: #ffffff;
+}
+
+/* Gradient dividers */
+.Topbar__divider {
+  width: 1px;
+  height: 18px;
+  flex-shrink: 0;
+
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(217, 168, 90, 0.7),
+    transparent
+  );
+}
+
+/* Live pulse dot on the clock badge */
+.Topbar__pulse {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+
+  width: 9px;
+  height: 9px;
+
+  border-radius: 50%;
+  background: var(--jm-live);
+  border: 2px solid var(--jm-navy);
+
+  animation: Topbar-pulse 2.2s ease-out infinite;
+}
+
+@keyframes Topbar-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.6);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 8px rgba(74, 222, 128, 0);
+  }
+}
+
+/* =========================================================
+   CENTER: TAGLINE (wide screens)
+========================================================= */
+
+.Topbar__tagline {
+  display: none;
+  flex: 1;
+  min-width: 0;
+
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  margin: 0;
+
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+
   color: var(--jm-sun);
 }
 
-.Topbar__phone:hover .Topbar__icon-wrap {
+.Topbar__tagline i {
+  display: block;
+  width: 7px;
+  height: 7px;
+
   background: var(--jm-crimson);
-  border-color: var(--jm-gold-light);
-}
+  transform: rotate(45deg);
 
-.Topbar__phone:hover .Topbar__icon-wrap svg {
-  color: #ffffff;
-}
-
-.Topbar__divider {
-  width: 1px;
-  height: 14px;
-  background: rgba(217, 168, 90, 0.35);
-  flex-shrink: 0;
+  box-shadow: 0 0 0 3px rgba(200, 35, 35, 0.2);
 }
 
 /* =========================================================
@@ -145,78 +275,137 @@
 .Topbar__right {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 14px;
   flex-shrink: 0;
 }
 
 .Topbar__follow-label {
-  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+
+  font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
+
   color: var(--jm-gold-light);
+}
+
+.Topbar__follow-label::after {
+  content: "";
+  width: 28px;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--jm-gold-light), var(--jm-crimson));
 }
 
 .Topbar__socials {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
 .Topbar__social-link {
-  width: 26px;
-  height: 26px;
+  width: 32px;
+  height: 32px;
+
   border-radius: 50%;
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
+
   color: var(--jm-ivory);
   background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(217, 168, 90, 0.45);
+  border: 1px solid rgba(217, 168, 90, 0.5);
+
   text-decoration: none;
+
   transition:
-    transform 0.25s ease,
-    background 0.25s ease,
-    border-color 0.25s ease,
-    color 0.25s ease,
-    box-shadow 0.25s ease;
+    transform 0.3s var(--jm-ease),
+    background 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .Topbar__social-link:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
   color: #ffffff;
   border-color: transparent;
 }
 
 .Topbar__social-link--whatsapp:hover {
   background: #25d366;
-  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.35);
+  box-shadow: 0 8px 16px -6px rgba(37, 211, 102, 0.6);
 }
 
 .Topbar__social-link--instagram:hover {
   background: linear-gradient(135deg, #f58529 0%, #dd2a7b 55%, #8134af 100%);
-  box-shadow: 0 4px 12px rgba(221, 42, 123, 0.35);
+  box-shadow: 0 8px 16px -6px rgba(221, 42, 123, 0.6);
 }
 
 .Topbar__social-link--youtube:hover {
   background: #e11d48;
-  box-shadow: 0 4px 12px rgba(225, 29, 72, 0.35);
+  box-shadow: 0 8px 16px -6px rgba(225, 29, 72, 0.6);
 }
+
+/* =========================================================
+   FOCUS ACCESSIBILITY
+========================================================= */
 
 .Topbar__social-link:focus-visible,
 .Topbar__phone:focus-visible {
   outline: 2px solid var(--jm-sun);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
 /* =========================================================
    RESPONSIVE BREAKPOINTS
 ========================================================= */
 
+/* Large desktop: matches Navbar side padding */
+@media (min-width: 1660px) {
+  .Topbar__container {
+    padding: 8px 44px 7px;
+  }
+
+  .Topbar__item {
+    font-size: 14px;
+  }
+}
+
+/* Show the tagline only when there is room for it */
+@media (min-width: 1500px) {
+  .Topbar__tagline {
+    display: flex;
+  }
+}
+
+/* Standard desktop / laptop: matches Navbar */
+@media (min-width: 1480px) and (max-width: 1659px) {
+  .Topbar__container {
+    padding: 8px 24px 7px;
+  }
+}
+
+/* Tablet + mobile navbar range */
+@media (max-width: 1479px) {
+  .Topbar__container {
+    padding: 8px 22px 7px;
+  }
+}
+
 @media (max-width: 960px) {
   .Topbar__hours,
   .Topbar__divider--hours {
     display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .Topbar__container {
+    padding: 8px 18px 7px;
   }
 }
 
@@ -228,25 +417,51 @@
   }
 
   .Topbar__container {
-    min-height: 38px;
-    padding: 6px 16px;
+    min-height: 46px;
   }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 480px) {
   .Topbar__container {
-    padding: 6px 12px;
+    padding: 7px 14px 6px;
     gap: 10px;
   }
 
-  .Topbar__item {
-    font-size: 12px;
-    gap: 6px;
+  .Topbar__phone-number {
+    font-size: 13.5px;
+  }
+
+  .Topbar__socials {
+    gap: 8px;
   }
 
   .Topbar__social-link {
-    width: 25px;
-    height: 25px;
+    width: 30px;
+    height: 30px;
+  }
+}
+
+@media (max-width: 340px) {
+  .Topbar__container {
+    padding: 7px 10px 6px;
+  }
+
+  .Topbar__phone {
+    padding-right: 12px;
+  }
+
+  .Topbar__phone-number {
+    font-size: 12.5px;
+    letter-spacing: 0.01em;
+  }
+
+  .Topbar__social-link {
+    width: 28px;
+    height: 28px;
+  }
+
+  .Topbar__socials {
+    gap: 6px;
   }
 }
 
@@ -255,5 +470,6 @@
   .Topbar *::before,
   .Topbar *::after {
     transition: none !important;
+    animation: none !important;
   }
 }

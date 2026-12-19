@@ -1,19 +1,16 @@
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600;1,700&family=Poppins:wght@400;500;600;700&display=swap");
 
-/* =====================================
-   JM RESIDENCY - ABOUT FOURTH SECTION
-   Synced with Navbar, Footer & Site palette:
+/* =========================================================
+   JM RESIDENCY - ABOUT FOURTH (PREMIUM IMAGE + CONTENT)
+   Palette unchanged:
    - Ivory Cream (#fcf9f2 / #f6efe0)
    - Midnight Obsidian Navy (#071a26 / #041018)
    - Temple Bronze Gold (#b57a2c / #d9a85a)
    - Sun Amber (#f2b86b)
-   - Vermilion Crimson (#c82323)
-===================================== */
+   - Vermilion Crimson (#c82323 / #9e1616)
+========================================================= */
 
 .about-fourth {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 620px;
-
   --jm-ivory: #fcf9f2;
   --jm-cream: #f6efe0;
   --jm-cream-2: #ede1c6;
@@ -27,26 +24,23 @@
   --jm-navy-deep: #041018;
   --jm-navy-light: #123145;
   --jm-muted: #556b78;
-
-  --grad-navy: linear-gradient(135deg, #123145 0%, #071a26 100%);
-  --grad-crimson: linear-gradient(135deg, #c82323 0%, #9e1616 100%);
-  --grad-gold: linear-gradient(135deg, #d9a85a 0%, #b57a2c 100%);
+  --jm-ease: cubic-bezier(0.22, 0.8, 0.2, 1);
 
   position: relative;
   width: 100%;
-  padding: 68px 6% 74px;
+  padding: clamp(56px, 7vw, 108px) clamp(18px, 5vw, 70px) clamp(76px, 8vw, 120px);
+  overflow: hidden;
+  isolation: isolate;
+  font-family: "Poppins", "Segoe UI", system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
 
   background:
-    radial-gradient(circle at 5% 10%, rgba(242, 184, 107, 0.2), transparent 42%),
-    radial-gradient(circle at 96% 92%, rgba(200, 35, 35, 0.08), transparent 42%),
+    radial-gradient(circle at 5% 10%, rgba(242, 184, 107, 0.24), transparent 42%),
+    radial-gradient(circle at 96% 92%, rgba(200, 35, 35, 0.09), transparent 42%),
     linear-gradient(135deg, var(--jm-cream) 0%, var(--jm-ivory) 60%, var(--jm-cream-2) 100%);
-
-  overflow-x: clip;
-  box-sizing: border-box;
-  font-family: "Poppins", sans-serif;
 }
 
-/* Regal top accent bar matching Navbar & Footer */
+/* Regal top accent bar */
 .about-fourth::before {
   content: "";
   position: absolute;
@@ -63,300 +57,261 @@
   );
 }
 
-.about-fourth * {
+.about-fourth *,
+.about-fourth *::before,
+.about-fourth *::after {
   box-sizing: border-box;
 }
 
-/* Main Layout */
+.about-fourth__pattern {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(rgba(181, 122, 44, 0.16) 1px, transparent 1.4px);
+  background-size: 26px 26px;
+  pointer-events: none;
+}
+
+/* =========================================================
+   LAYOUT  (image left, content right on desktop)
+========================================================= */
 
 .about-fourth__container {
-  width: 100%;
-  max-width: 1380px;
-  margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   align-items: center;
-  gap: 52px;
+  gap: clamp(46px, 6vw, 96px);
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
 }
 
-/* =====================================
-   SCROLL REVEAL
-===================================== */
-
-.about-fourth__content,
 .about-fourth__visual {
+  order: -1;
+}
+
+/* =========================================================
+   SCROLL REVEAL (transform + opacity only = lag free)
+========================================================= */
+
+.about-fourth__reveal {
   opacity: 0;
+  transform: translate3d(0, 22px, 0);
 }
 
-.about-fourth--visible .about-fourth__content {
-  opacity: 1;
-  animation: aboutFourthContent 0.95s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+.about-fourth--visible .about-fourth__reveal {
+  animation: aboutFourthRise 0.8s var(--jm-ease) var(--d, 0s) both;
 }
 
-.about-fourth--visible .about-fourth__visual {
-  opacity: 1;
-  animation: aboutFourthImage 1.05s cubic-bezier(0.2, 0.7, 0.3, 1) 0.15s backwards;
+.about-fourth__reveal-visual {
+  opacity: 0;
+  transform: translate3d(-34px, 0, 0);
 }
 
-@keyframes aboutFourthContent {
-  from {
-    opacity: 0;
-    transform: translate3d(-32px, 0, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
+.about-fourth--visible .about-fourth__reveal-visual {
+  animation: aboutFourthSlide 1s var(--jm-ease) 0.1s both;
 }
 
-@keyframes aboutFourthImage {
-  from {
-    opacity: 0;
-    transform: translate3d(32px, 0, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
+@keyframes aboutFourthRise {
+  from { opacity: 0; transform: translate3d(0, 22px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
-/* =====================================
-   LEFT CONTENT
-===================================== */
+@keyframes aboutFourthSlide {
+  from { opacity: 0; transform: translate3d(-34px, 0, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* =========================================================
+   CONTENT
+========================================================= */
 
 .about-fourth__content {
-  width: 100%;
-  min-width: 0;
-  max-width: 680px;
-}
-
-/* Ornament */
-
-.about-fourth__ornament {
   display: flex;
-  align-items: center;
-  gap: 6px;
-  width: 185px;
-  height: 28px;
-  margin-bottom: 8px;
-  color: var(--jm-crimson);
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
 }
-
-.about-fourth__ornament b {
-  font-family: "Cormorant Garamond", serif;
-  font-size: 30px;
-  line-height: 1;
-  transform: rotate(180deg);
-}
-
-.about-fourth__ornament span {
-  position: relative;
-  width: 58px;
-  height: 1.5px;
-  background: linear-gradient(90deg, var(--jm-navy), var(--jm-gold), var(--jm-crimson));
-}
-
-.about-fourth__ornament span::before {
-  content: "✦";
-  position: absolute;
-  top: -8px;
-  font-size: 11px;
-  color: var(--jm-gold-dark);
-}
-
-.about-fourth__ornament span:first-child::before {
-  left: -4px;
-}
-
-.about-fourth__ornament span:last-child::before {
-  right: -4px;
-}
-
-/* Eyebrow */
 
 .about-fourth__eyebrow {
-  margin: 0 0 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  padding: 8px 20px 8px 16px;
   color: var(--jm-gold-dark);
-  font-family: "Cormorant Garamond", serif;
-  font-size: 18px;
+  font-size: clamp(10px, 0.95vw, 11.5px);
   font-weight: 700;
-  line-height: 1.3;
-  letter-spacing: 1.5px;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1.5px solid rgba(181, 122, 44, 0.65);
+  border-radius: 999px;
+  box-shadow: 0 10px 20px -14px rgba(7, 26, 38, 0.25);
 }
 
-/* Heading */
+.about-fourth__eyebrow-dot {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--jm-gold-light), var(--jm-crimson));
+  box-shadow: 0 0 0 4px rgba(200, 35, 35, 0.16);
+}
 
 .about-fourth__heading {
-  position: relative;
-  margin: 0 0 28px;
-  padding-bottom: 18px;
+  margin: 22px 0 0;
   color: var(--jm-navy);
-  font-family: "Cormorant Garamond", serif;
-  font-size: clamp(32px, 3.2vw, 48px);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(32px, 3.9vw, 54px);
   font-weight: 700;
-  line-height: 1.14;
-  letter-spacing: -0.6px;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
 }
 
-.about-fourth__heading::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 60px;
+.about-fourth__heading em {
+  font-style: italic;
+  color: var(--jm-crimson);
+  background: linear-gradient(90deg, var(--jm-gold-dark), var(--jm-crimson));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.about-fourth__divider {
+  display: block;
+  width: 72px;
   height: 3.5px;
+  margin: 22px 0 24px;
   border-radius: 4px;
   background: linear-gradient(90deg, var(--jm-gold), var(--jm-crimson));
 }
 
-/* Description */
-
 .about-fourth__description {
-  max-width: 640px;
-  margin: 0 0 26px;
+  max-width: 600px;
+  margin: 0 0 28px;
   color: var(--jm-muted);
-  font-size: 14.5px;
+  font-size: clamp(13.5px, 1.2vw, 15px);
   font-weight: 400;
-  line-height: 1.85;
+  line-height: 1.9;
 }
 
-/* =====================================
+/* =========================================================
    BENEFITS (2 x 2 cards)
-===================================== */
+========================================================= */
 
 .about-fourth__benefits {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
-  margin-bottom: 30px;
+  width: 100%;
+  max-width: 620px;
+  margin: 0 0 34px;
+  padding: 0;
+  list-style: none;
 }
 
 .about-fourth__benefit {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 13px;
   min-width: 0;
-  padding: 12px 15px;
-  background: rgba(255, 255, 255, 0.88);
-  border: 1.5px solid rgba(181, 122, 44, 0.25);
-  border-left: 3.5px solid var(--jm-gold);
-  border-radius: 16px;
-  box-shadow: 0 8px 20px rgba(7, 26, 38, 0.08);
+  padding: 14px 16px;
   color: var(--jm-navy);
-  font-size: 13.5px;
+  font-size: clamp(12.5px, 1.1vw, 13.5px);
   font-weight: 500;
-  line-height: 1.38;
-  transition: translate 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
-}
-
-.about-fourth__benefit:hover {
-  translate: 0 -4px;
-  border-color: var(--jm-gold-light);
-  border-left-color: var(--jm-crimson);
+  line-height: 1.4;
+  background: linear-gradient(165deg, #ffffff 0%, var(--jm-ivory) 100%);
+  border: 1.5px solid rgba(181, 122, 44, 0.32);
+  border-radius: 18px;
+  box-shadow: 0 12px 22px -16px rgba(7, 26, 38, 0.4);
+  transition: transform 0.4s var(--jm-ease), border-color 0.3s ease;
 }
 
 .about-fourth__check {
-  width: 28px;
-  height: 28px;
-  min-width: 28px;
   display: flex;
+  flex: 0 0 auto;
   align-items: center;
   justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(135deg, var(--jm-navy-light) 0%, var(--jm-navy) 100%);
+  border: 1px solid rgba(217, 168, 90, 0.7);
   border-radius: 50%;
-  background: var(--grad-navy);
-  border: 1px solid rgba(217, 168, 90, 0.55);
-  box-shadow: 0 5px 12px rgba(7, 26, 38, 0.25);
-  transition: background 0.4s ease, transform 0.4s ease;
+  box-shadow: 0 0 0 4px rgba(217, 168, 90, 0.14);
+  transition: background-color 0.35s ease, transform 0.4s var(--jm-ease);
 }
 
 .about-fourth__check svg {
-  width: 15px;
-  height: 15px;
+  width: 16px;
+  height: 16px;
   stroke: var(--jm-gold-light);
   stroke-width: 2.6;
   stroke-linecap: round;
   stroke-linejoin: round;
-  transition: stroke 0.4s ease;
+  transition: stroke 0.3s ease;
 }
 
-.about-fourth__benefit:hover .about-fourth__check {
-  background: var(--grad-crimson);
-  transform: rotate(-8deg) scale(1.08);
-}
-
-.about-fourth__benefit:hover .about-fourth__check svg {
-  stroke: #ffffff;
-}
-
-/* =====================================
+/* =========================================================
    BOOK BUTTON (Navy -> Crimson on hover)
-===================================== */
+========================================================= */
 
 .about-fourth__button {
   position: relative;
-  width: fit-content;
-  min-width: 205px;
-  min-height: 52px;
-  padding: 0 28px;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 12px;
-  white-space: nowrap;
-  border-radius: 999px;
-  background: var(--grad-navy);
-  border: 1.5px solid var(--jm-gold-light);
-  color: var(--jm-ivory);
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.5px;
+  gap: 18px;
+  min-height: 58px;
+  padding: 6px 7px 6px 30px;
   overflow: hidden;
-  box-shadow: 0 12px 24px rgba(7, 26, 38, 0.28);
-  transition:
-    color 0.4s ease,
-    translate 0.4s ease,
-    box-shadow 0.4s ease;
+  color: var(--jm-ivory);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  white-space: nowrap;
+  background: linear-gradient(135deg, var(--jm-navy-light) 0%, var(--jm-navy) 100%);
+  border: 1.5px solid var(--jm-gold-light);
+  border-radius: 999px;
+  box-shadow: 0 16px 26px -16px rgba(7, 26, 38, 0.8);
+  touch-action: manipulation;
+  transition: transform 0.4s var(--jm-ease);
 }
 
+/* Crimson fill fades in (opacity only) */
 .about-fourth__button::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--grad-crimson);
+  background: linear-gradient(135deg, var(--jm-crimson) 0%, var(--jm-crimson-dark) 100%);
   opacity: 0;
   transition: opacity 0.4s ease;
 }
 
 .about-fourth__button-text,
-.about-fourth__button svg {
+.about-fourth__button-arrow {
   position: relative;
   z-index: 1;
 }
 
-.about-fourth__button svg {
-  width: 19px;
-  height: 19px;
-  stroke: var(--jm-gold-light);
-  stroke-width: 2;
+.about-fourth__button-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, var(--jm-gold-light), var(--jm-gold));
+  border-radius: 50%;
+  transition: transform 0.45s var(--jm-ease), background-color 0.3s ease;
+}
+
+.about-fourth__button-arrow svg {
+  width: 20px;
+  height: 20px;
+  stroke: var(--jm-navy);
+  stroke-width: 2.4;
   stroke-linecap: round;
   stroke-linejoin: round;
-  transition: transform 0.4s ease, stroke 0.35s ease;
-}
-
-.about-fourth__button:hover {
-  color: #ffffff;
-  translate: 0 -4px;
-  box-shadow: 0 16px 30px rgba(200, 35, 35, 0.35);
-}
-
-.about-fourth__button:hover::before {
-  opacity: 1;
-}
-
-.about-fourth__button:hover svg {
-  stroke: #ffffff;
-  transform: translateX(6px);
 }
 
 .about-fourth__button:focus-visible {
@@ -364,77 +319,107 @@
   outline-offset: 3px;
 }
 
-/* =====================================
-   RIGHT IMAGE
-===================================== */
+.about-fourth__button:active {
+  transform: scale(0.98);
+}
+
+/* =========================================================
+   VISUAL (arch-shaped photo)
+========================================================= */
 
 .about-fourth__visual {
   position: relative;
   width: 100%;
+  max-width: 520px;
   min-width: 0;
-  min-height: 460px;
+  margin: 0 auto;
+}
+
+/* Gold outline offset behind the photo */
+.about-fourth__outline {
+  position: absolute;
+  inset: 18px -18px -18px 18px;
+  z-index: 0;
+  border: 2px solid rgba(181, 122, 44, 0.55);
+  border-radius: 999px 999px 34px 34px;
+  pointer-events: none;
+}
+
+/* Dotted accent block */
+.about-fourth__dots {
+  position: absolute;
+  top: 26px;
+  left: -34px;
+  z-index: 0;
+  width: 120px;
+  height: 150px;
+  background-image: radial-gradient(var(--jm-gold) 1.6px, transparent 2px);
+  background-size: 16px 16px;
+  opacity: 0.45;
+  pointer-events: none;
 }
 
 .about-fourth__image-frame {
   position: relative;
   z-index: 1;
   width: 100%;
-  height: 100%;
-  min-height: 460px;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
-  border-radius: 28px;
-  border: 1.5px solid rgba(181, 122, 44, 0.35);
-  border-bottom: 4px solid var(--jm-crimson);
-  background: var(--jm-cream-2);
-  box-shadow: 0 16px 36px rgba(7, 26, 38, 0.2);
+  background: var(--jm-navy);
+  border: 1.5px solid rgba(217, 168, 90, 0.7);
+  border-bottom: 5px solid var(--jm-crimson);
+  border-radius: 999px 999px 32px 32px;
+  box-shadow: 0 34px 50px -30px rgba(7, 26, 38, 0.7);
 }
 
 .about-fourth__image {
   display: block;
   width: 100%;
   height: 100%;
-  min-height: 460px;
   object-fit: cover;
   object-position: center;
-  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transform: translateZ(0);
+  transition: transform 1.2s var(--jm-ease);
 }
 
-.about-fourth__image-frame:hover .about-fourth__image {
-  transform: scale(1.06);
-}
-
-.about-fourth__image-overlay {
+/* Soft bottom shade for readability */
+.about-fourth__image-frame::after {
+  content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(4, 16, 24, 0.9) 0%,
-    rgba(7, 26, 38, 0.28) 45%,
-    rgba(181, 122, 44, 0.12) 100%
-  );
+  background: linear-gradient(180deg, transparent 58%, rgba(4, 16, 24, 0.55) 100%);
+  pointer-events: none;
 }
 
-.about-fourth__image-caption {
+/* ---------- Floating caption card ---------- */
+.about-fourth__caption {
   position: absolute;
-  bottom: 26px;
-  left: 28px;
-  right: 28px;
-  color: #ffffff;
+  right: clamp(-34px, -2.6vw, -14px);
+  bottom: clamp(26px, 4vw, 44px);
+  z-index: 3;
+  width: min(300px, 72%);
+  padding: 20px 22px 22px;
+  color: var(--jm-ivory);
+  background: linear-gradient(150deg, var(--jm-navy-light) 0%, var(--jm-navy) 60%, var(--jm-navy-deep) 100%);
+  border: 1.5px solid rgba(217, 168, 90, 0.7);
+  border-radius: 22px 22px 22px 6px;
+  box-shadow: 0 26px 36px -22px rgba(4, 16, 24, 0.85);
 }
 
-.about-fourth__image-caption span {
+.about-fourth__caption-tag {
+  display: block;
   color: var(--jm-gold-light);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 1.6px;
+  letter-spacing: 0.18em;
 }
 
-.about-fourth__image-caption p {
-  margin: 6px 0 12px;
-  font-family: "Cormorant Garamond", serif;
-  font-size: 27px;
+.about-fourth__caption p {
+  margin: 8px 0 14px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(19px, 1.9vw, 23px);
   font-weight: 700;
-  line-height: 1.18;
+  line-height: 1.22;
 }
 
 .about-fourth__caption-line {
@@ -443,225 +428,162 @@
   height: 3px;
   border-radius: 3px;
   background: linear-gradient(90deg, var(--jm-gold-light), var(--jm-crimson));
-  transition: width 0.5s ease;
+  transition: transform 0.5s var(--jm-ease);
+  transform-origin: left center;
 }
 
-.about-fourth__image-frame:hover .about-fourth__caption-line {
-  width: 90px;
+/* =========================================================
+   HOVER (mouse devices only, no sticky hover on touch)
+========================================================= */
+
+@media (hover: hover) and (pointer: fine) {
+  .about-fourth__benefit:hover {
+    transform: translate3d(0, -4px, 0);
+    border-color: var(--jm-gold-light);
+  }
+
+  .about-fourth__benefit:hover .about-fourth__check {
+    background: linear-gradient(135deg, var(--jm-crimson), var(--jm-crimson-dark));
+    transform: scale(1.08);
+  }
+
+  .about-fourth__benefit:hover .about-fourth__check svg {
+    stroke: #ffffff;
+  }
+
+  .about-fourth__button:hover {
+    transform: translate3d(0, -4px, 0);
+  }
+
+  .about-fourth__button:hover::before {
+    opacity: 1;
+  }
+
+  .about-fourth__button:hover .about-fourth__button-arrow {
+    transform: translate3d(4px, 0, 0);
+    background: #ffffff;
+  }
+
+  .about-fourth__visual:hover .about-fourth__image {
+    transform: scale(1.06);
+  }
+
+  .about-fourth__visual:hover .about-fourth__caption-line {
+    transform: scaleX(1.9);
+  }
 }
 
-/* Decorative gold outline behind the photo */
+/* =========================================================
+   RESPONSIVE
+========================================================= */
 
-.about-fourth__corner {
-  position: absolute;
-  inset: 14px -14px -14px 14px;
-  border: 2px solid rgba(181, 122, 44, 0.55);
-  border-radius: 28px;
-  z-index: 0;
-  pointer-events: none;
-}
-
-/* =====================================
-   LARGE LAPTOP (<= 1320px)
-===================================== */
-
-@media (max-width: 1320px) {
-  .about-fourth {
-    padding: 62px 5% 68px;
-  }
-
-  .about-fourth__container {
-    gap: 38px;
-  }
-
-  .about-fourth__heading {
-    font-size: 42px;
-  }
-
-  .about-fourth__visual,
-  .about-fourth__image-frame,
-  .about-fourth__image {
-    min-height: 430px;
-  }
-}
-
-/* =====================================
-   TABLET & IPAD (<= 1050px)
-===================================== */
-
-@media (max-width: 1050px) {
-  .about-fourth {
-    padding: 56px 5% 64px;
-  }
-
+/* Tablet: stack, content first, image below */
+@media (max-width: 992px) {
   .about-fourth__container {
     grid-template-columns: minmax(0, 1fr);
-    max-width: 780px;
-    gap: 38px;
+    gap: clamp(54px, 8vw, 70px);
+    max-width: 720px;
+  }
+
+  .about-fourth__visual {
+    order: 0;
+    max-width: 460px;
   }
 
   .about-fourth__content {
-    max-width: 100%;
-  }
-
-  .about-fourth__eyebrow {
-    font-size: 16px;
-    letter-spacing: 1.2px;
-  }
-
-  .about-fourth__heading {
-    font-size: clamp(32px, 4.2vw, 42px);
+    align-items: center;
+    text-align: center;
   }
 
   .about-fourth__description {
-    max-width: 100%;
-    font-size: 14.5px;
-  }
-
-  .about-fourth__visual,
-  .about-fourth__image-frame,
-  .about-fourth__image {
-    min-height: 390px;
-  }
-
-  .about-fourth__corner {
-    inset: 12px -10px -12px 10px;
-  }
-}
-
-/* =====================================
-   MOBILE (<= 640px)
-===================================== */
-
-@media (max-width: 640px) {
-  .about-fourth {
-    padding: 46px 18px 54px;
-  }
-
-  .about-fourth__container {
-    gap: 32px;
-  }
-
-  .about-fourth__ornament {
-    transform: scale(0.85);
-    transform-origin: left center;
-    margin-bottom: 4px;
-  }
-
-  .about-fourth__eyebrow {
-    font-size: 14px;
-    letter-spacing: 1px;
-  }
-
-  .about-fourth__heading {
-    font-size: 29px;
-    line-height: 1.18;
-    letter-spacing: -0.3px;
-    margin-bottom: 24px;
-    padding-bottom: 14px;
-  }
-
-  .about-fourth__desktop-break {
-    display: none;
-  }
-
-  .about-fourth__description {
-    font-size: 13.5px;
-    line-height: 1.78;
-    margin-bottom: 22px;
+    text-align: center;
   }
 
   .about-fourth__benefits {
-    grid-template-columns: 1fr;
-    gap: 10px;
-    margin-bottom: 24px;
+    margin-left: auto;
+    margin-right: auto;
   }
 
   .about-fourth__benefit {
-    padding: 11px 14px;
-    font-size: 13px;
+    text-align: left;
   }
 
-  .about-fourth__button {
-    width: fit-content;
-    min-width: 195px;
-    min-height: 48px;
-    padding: 0 24px;
-    font-size: 13.5px;
+  .about-fourth__reveal-visual {
+    transform: translate3d(0, 30px, 0);
   }
 
-  .about-fourth__visual,
-  .about-fourth__image-frame,
-  .about-fourth__image {
-    min-height: 300px;
-  }
-
-  .about-fourth__image-frame,
-  .about-fourth__corner {
-    border-radius: 22px;
-  }
-
-  .about-fourth__corner {
-    inset: 10px -7px -10px 7px;
-  }
-
-  .about-fourth__image-caption {
-    left: 20px;
-    right: 20px;
-    bottom: 20px;
-  }
-
-  .about-fourth__image-caption p {
-    font-size: 22px;
+  @keyframes aboutFourthSlide {
+    from { opacity: 0; transform: translate3d(0, 30px, 0); }
+    to   { opacity: 1; transform: translate3d(0, 0, 0); }
   }
 }
 
-/* =====================================
-   EXTRA SMALL MOBILE (<= 380px)
-===================================== */
-
-@media (max-width: 380px) {
-  .about-fourth__heading {
-    font-size: 26px;
+/* Phones */
+@media (max-width: 600px) {
+  .about-fourth__benefits {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
   }
 
   .about-fourth__eyebrow {
+    padding: 8px 16px 8px 13px;
+    letter-spacing: 0.1em;
+  }
+
+  .about-fourth__button {
+    min-height: 54px;
+    padding-left: 26px;
     font-size: 13px;
   }
 
-  .about-fourth__visual,
-  .about-fourth__image-frame,
-  .about-fourth__image {
-    min-height: 260px;
+  .about-fourth__button-arrow {
+    width: 40px;
+    height: 40px;
+  }
+
+  .about-fourth__outline {
+    inset: 14px -10px -14px 10px;
+  }
+
+  .about-fourth__dots {
+    left: -14px;
+    width: 90px;
+    height: 110px;
+  }
+
+  /* caption sits inside the image bottom on small screens */
+  .about-fourth__caption {
+    right: 12px;
+    left: 12px;
+    bottom: -34px;
+    width: auto;
+    padding: 16px 18px 18px;
+    border-radius: 20px 20px 20px 6px;
   }
 }
 
-/* =====================================
-   TOUCH: no hover, so no lift needed
-===================================== */
-
-@media (hover: none) {
-  .about-fourth__benefit:hover {
-    translate: 0 0;
+/* Very small phones */
+@media (max-width: 360px) {
+  .about-fourth__heading {
+    font-size: 29px;
   }
 }
 
-/* =====================================
+/* =========================================================
    REDUCED MOTION
-===================================== */
+========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
-  .about-fourth__content,
-  .about-fourth__visual {
-    opacity: 1 !important;
+  .about-fourth *,
+  .about-fourth *::before,
+  .about-fourth *::after {
     animation: none !important;
+    transition: none !important;
   }
 
-  .about-fourth__image,
-  .about-fourth__button,
-  .about-fourth__benefit,
-  .about-fourth__check,
-  .about-fourth__caption-line {
-    transition: none !important;
+  .about-fourth__reveal,
+  .about-fourth__reveal-visual {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

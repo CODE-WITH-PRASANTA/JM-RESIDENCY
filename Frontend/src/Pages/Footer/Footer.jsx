@@ -20,7 +20,7 @@ const USEFUL_LINKS = [
   { label: 'News', href: '/news' },
 ];
 
-const ADDRESS_TEXT = ' Near Asha Kalyani Mandap, Puri, 752001';
+const ADDRESS_TEXT = 'Near Asha Kalyani Mandap, Puri, 752001';
 const GOOGLE_MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
   `JM Residency Guest House, ${ADDRESS_TEXT}`
 )}`;
@@ -28,7 +28,7 @@ const GOOGLE_MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encod
 const CONTACTS = [
   {
     key: 'phone',
-    label: 'Call us anytime',
+    label: 'Call Us Anytime',
     value: '+91 77356 82314',
     href: 'tel:+917735682314',
     icon: 'phone',
@@ -36,7 +36,7 @@ const CONTACTS = [
   },
   {
     key: 'mail',
-    label: 'Send us an email',
+    label: 'Send Us An Email',
     value: 'info@jmresidency.com',
     href: 'mailto:info@jmresidency.com',
     icon: 'mail',
@@ -44,7 +44,7 @@ const CONTACTS = [
   },
   {
     key: 'address',
-    label: 'Address (Open in Maps)',
+    label: 'Find Us (Open in Maps)',
     value: ADDRESS_TEXT,
     href: GOOGLE_MAPS_URL,
     icon: 'pin',
@@ -63,8 +63,8 @@ const SOCIALS = [
 const Icon = ({ name }) => {
   const common = {
     viewBox: '0 0 24 24',
-    width: 22,
-    height: 22,
+    width: 20,
+    height: 20,
     fill: 'none',
     stroke: 'currentColor',
     strokeWidth: 1.8,
@@ -93,15 +93,34 @@ const Icon = ({ name }) => {
           <circle cx="12" cy="9.5" r="2.5" />
         </svg>
       );
-    case 'send':
+    case 'link':
       return (
-        <svg {...common} width={16} height={16}>
-          <path d="M21 3L10 14M21 3l-7 18-4-7-7-4 18-7z" />
+        <svg {...common} width={22} height={22} strokeWidth={2}>
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+        </svg>
+      );
+    case 'star':
+      return (
+        <svg {...common} width={22} height={22} strokeWidth={2}>
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+        </svg>
+      );
+    case 'phone-title':
+      return (
+        <svg {...common} width={22} height={22} strokeWidth={2}>
+          <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />
+        </svg>
+      );
+    case 'chevron':
+      return (
+        <svg {...common} width={13} height={13} strokeWidth={3}>
+          <path d="M9 5l7 7-7 7" />
         </svg>
       );
     case 'arrow':
       return (
-        <svg {...common} width={16} height={16} strokeWidth={2.2}>
+        <svg {...common} width={15} height={15} strokeWidth={2.4}>
           <path d="M5 12h14M13 6l6 6-6 6" />
         </svg>
       );
@@ -138,7 +157,22 @@ const Icon = ({ name }) => {
   }
 };
 
-/* ---------- Section: brand + subscribe ---------- */
+/* ---------- Temple ornament (sits on the wave) ---------- */
+const TempleMark = () => (
+  <svg className="footer__temple" viewBox="0 0 48 58" aria-hidden="true">
+    <path d="M24 1v9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    <path d="M24 1.5l9 2.6-9 2.6z" fill="currentColor" />
+    <circle cx="24" cy="12.5" r="2.2" fill="currentColor" />
+    <ellipse cx="24" cy="18" rx="7.5" ry="3.2" fill="currentColor" />
+    <path d="M14 46C14 33 18 24 24 20c6 4 10 13 10 26z" fill="currentColor" />
+    <path d="M17 38h14M16 32h16M18 26h12" stroke="#071a26" strokeWidth="1.1" opacity="0.55" />
+    <rect x="9" y="45" width="30" height="4" rx="1" fill="currentColor" />
+    <rect x="4" y="49" width="40" height="5" rx="1" fill="currentColor" />
+    <path d="M21 45v-4a3 3 0 0 1 6 0v4z" fill="#071a26" />
+  </svg>
+);
+
+/* ---------- Section: brand + subscribe + socials ---------- */
 const FooterBrand = () => {
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState('idle'); // idle | done | error
@@ -157,78 +191,87 @@ const FooterBrand = () => {
 
   return (
     <div className="footer__brand">
-      <Link to="/" className="footer__logo" aria-label="JM Residency Guest House - Home">
-        <img src={logo} alt="JM Residency Guest House" className="footer__logo-img" draggable="false" />
-      </Link>
-
-      <p className="footer__about">
-        Pure-veg stay just minutes from Shree Jagannath Temple. Clean rooms, warm service and a calm place to
-        return to after darshan.
-      </p>
-
-      <h3 className="footer__subtitle">Get updates and offers</h3>
-
-      <form className="footer__subscribe" onSubmit={onSubmit} noValidate>
-        <label htmlFor="footer-email" className="footer__sr-only">
-          Email address
-        </label>
-        <input
-          id="footer-email"
-          type="email"
-          className="footer__subscribe-input"
-          placeholder="Enter your email"
-          value={email}
-          onChange={(e) => {
-            setEmail(e.target.value);
-            if (status !== 'idle') setStatus('idle');
-          }}
-          aria-invalid={status === 'error'}
-        />
-        <button type="submit" className="footer__subscribe-btn">
-          <span>Subscribe</span>
-          <Icon name="send" />
-        </button>
-      </form>
-      <p className={`footer__subscribe-note footer__subscribe-note--${status}`} role="status">
-        {status === 'done' && 'Thank you. You are subscribed to our updates.'}
-        {status === 'error' && 'Enter a valid email address, for example name@email.com.'}
-      </p>
-
-      <div className="footer__brand-row">
-        <ul className="footer__socials">
-          {SOCIALS.map((s) => (
-            <li key={s.key}>
-              <a
-                href={s.href}
-                className="footer__social"
-                aria-label={s.label}
-                target={s.href.startsWith('http') ? '_blank' : undefined}
-                rel={s.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-              >
-                <Icon name={s.key} />
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        <Link to="/contact" className="footer__cta">
-          <span>Book Your Stay</span>
-          <Icon name="arrow" />
+      <div className="footer__brand-top">
+        <Link to="/" className="footer__logo" aria-label="JM Residency Guest House - Home">
+          <img src={logo} alt="JM Residency Guest House" className="footer__logo-img" draggable="false" />
         </Link>
+
+        <p className="footer__about">
+          Pure-veg stay just minutes from Shree Jagannath Temple. Clean rooms, warm service and a calm
+          place to return to after darshan.
+        </p>
+      </div>
+
+      <div className="footer__brand-form">
+        <form className="footer__subscribe" onSubmit={onSubmit} noValidate>
+          <span className="footer__subscribe-icon">
+            <Icon name="mail" />
+          </span>
+          <label htmlFor="footer-email" className="footer__sr-only">
+            Email address
+          </label>
+          <input
+            id="footer-email"
+            type="email"
+            className="footer__subscribe-input"
+            placeholder="Enter your email"
+            value={email}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              if (status !== 'idle') setStatus('idle');
+            }}
+            aria-invalid={status === 'error'}
+          />
+          <button type="submit" className="footer__subscribe-btn">
+            <span>Subscribe</span>
+            <Icon name="arrow" />
+          </button>
+        </form>
+        <p className={`footer__subscribe-note footer__subscribe-note--${status}`} role="status">
+          {status === 'done' && 'Thank you. You are subscribed to our updates.'}
+          {status === 'error' && 'Enter a valid email address, for example name@email.com.'}
+        </p>
+
+        <div className="footer__follow">
+          <span className="footer__follow-title">Follow Us</span>
+          <span className="footer__follow-line" aria-hidden="true" />
+          <ul className="footer__socials">
+            {SOCIALS.map((s) => (
+              <li key={s.key}>
+                <a
+                  href={s.href}
+                  className="footer__social"
+                  aria-label={s.label}
+                  target={s.href.startsWith('http') ? '_blank' : undefined}
+                  rel={s.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                >
+                  <Icon name={s.key} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </div>
   );
 };
 
 /* ---------- Section: link column ---------- */
-const FooterLinks = ({ title, links }) => (
-  <nav className="footer__col" aria-label={title}>
-    <h3 className="footer__title">{title}</h3>
+const FooterLinks = ({ title, links, icon, modifier }) => (
+  <nav className={`footer__col footer__col--${modifier}`} aria-label={title}>
+    <h3 className="footer__title">
+      <span className="footer__title-icon">
+        <Icon name={icon} />
+      </span>
+      <span>{title}</span>
+    </h3>
     <ul className="footer__list">
       {links.map((l) => (
         <li key={l.label}>
           <Link to={l.href} className="footer__link">
-            <span className="footer__link-dash" aria-hidden="true" />
+            <span className="footer__link-chevron">
+              <Icon name="chevron" />
+            </span>
             <span>{l.label}</span>
           </Link>
         </li>
@@ -240,7 +283,12 @@ const FooterLinks = ({ title, links }) => (
 /* ---------- Section: contact column ---------- */
 const FooterContact = () => (
   <div className="footer__col footer__col--contact">
-    <h3 className="footer__title">Contact Us</h3>
+    <h3 className="footer__title">
+      <span className="footer__title-icon">
+        <Icon name="phone-title" />
+      </span>
+      <span>Contact Us</span>
+    </h3>
     <ul className="footer__contact-list">
       {CONTACTS.map((c) => (
         <li key={c.key}>
@@ -265,14 +313,47 @@ const FooterContact = () => (
   </div>
 );
 
+/* ---------- Section: wavy divider above the bottom bar ---------- */
+const FooterWave = () => (
+  <div className="footer__wave" aria-hidden="true">
+    <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="FooterWaveGold" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#b57a2c" />
+          <stop offset="35%" stopColor="#f2b86b" />
+          <stop offset="70%" stopColor="#d9a85a" />
+          <stop offset="100%" stopColor="#b57a2c" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M0 58C220 30 470 22 720 42C970 62 1210 64 1440 18L1440 100L0 100Z"
+        fill="url(#FooterWaveGold)"
+      />
+      <path
+        className="footer__wave-navy"
+        d="M0 72C220 46 470 38 720 56C970 74 1210 76 1440 34L1440 100L0 100Z"
+      />
+    </svg>
+  </div>
+);
+
 /* ---------- Section: bottom bar ---------- */
 const FooterBottom = () => (
   <div className="footer__bottom">
+    <div className="footer__ornament" aria-hidden="true">
+      <span className="footer__ornament-line" />
+      <span className="footer__ornament-dot" />
+      <TempleMark />
+      <span className="footer__ornament-dot" />
+      <span className="footer__ornament-line" />
+    </div>
+
     <p className="footer__copy">
       &copy; {new Date().getFullYear()} JM Residency Guest House, Puri. All rights reserved.
     </p>
+
     <p className="footer__credit">
-      Designed &amp; developed by{' '}
+      Developed by{' '}
       <a
         href="https://prwebstock.com/"
         className="footer__credit-link"
@@ -283,9 +364,14 @@ const FooterBottom = () => (
         PR WEBSTOCK
       </a>
     </p>
+
     <ul className="footer__legal">
-      <li><Link to="/privacy" className="footer__legal-link">Privacy Policy</Link></li>
-      <li><Link to="/terms" className="footer__legal-link">Terms &amp; Conditions</Link></li>
+      <li>
+        <Link to="/privacy" className="footer__legal-link">Privacy Policy</Link>
+      </li>
+      <li>
+        <Link to="/terms" className="footer__legal-link">Terms &amp; Conditions</Link>
+      </li>
     </ul>
   </div>
 );
@@ -302,11 +388,13 @@ const Footer = () => (
     <div className="footer__container footer__container--main">
       <div className="footer__main">
         <FooterBrand />
-        <FooterLinks title="Quick Links" links={QUICK_LINKS} />
-        <FooterLinks title="Useful Links" links={USEFUL_LINKS} />
+        <FooterLinks title="Quick Links" links={QUICK_LINKS} icon="link" modifier="quick" />
+        <FooterLinks title="Useful Links" links={USEFUL_LINKS} icon="star" modifier="useful" />
         <FooterContact />
       </div>
     </div>
+
+    <FooterWave />
 
     {/* Bottom bar: leaves safe space for the floating Enquire / Call / WhatsApp buttons */}
     <div className="footer__bottom-wrap">

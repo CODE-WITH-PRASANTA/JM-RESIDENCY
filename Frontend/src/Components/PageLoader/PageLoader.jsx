@@ -1,100 +1,145 @@
-import React, { useEffect, useState } from 'react'
+import React from 'react'
+import logoImage from '../../assets/JM Residency Logo.webp'
 import './PageLoader.css'
-import logo from '../../assets/JM Residency Logo.webp'
 
-const LOAD_TIME = 1500 // loading time = 1.5 sec
-const EXIT_TIME = 1200 // smooth pearl + iris ending
-const SPARKS = Array.from({ length: 8 })
+const SPOKES = Array.from({ length: 12 }, (_, i) => i * 30)
+const BEADS = Array.from({ length: 32 }, (_, i) => i * (360 / 32))
 
-const PageLoader = ({ onFinish }) => {
-  const [progress, setProgress] = useState(0)
-  const [leaving, setLeaving] = useState(false)
-  const [visible, setVisible] = useState(true)
-
-  // count 0 -> 100 in 1.5 sec
-  useEffect(() => {
-    document.body.style.overflow = 'hidden'
-    const start = performance.now()
-    let raf
-
-    const tick = (now) => {
-      const p = Math.min((now - start) / LOAD_TIME, 1)
-      setProgress(Math.round(p * 100))
-      if (p < 1) {
-        raf = requestAnimationFrame(tick)
-      } else {
-        setLeaving(true)
-      }
-    }
-
-    raf = requestAnimationFrame(tick)
-    return () => {
-      cancelAnimationFrame(raf)
-      document.body.style.overflow = ''
-    }
-  }, [])
-
-  // after the pearl ending finishes, remove loader
-  useEffect(() => {
-    if (!leaving) return
-    const t = setTimeout(() => {
-      document.body.style.overflow = ''
-      setVisible(false)
-      if (onFinish) onFinish()
-    }, EXIT_TIME)
-    return () => clearTimeout(t)
-  }, [leaving, onFinish])
-
-  if (!visible) return null
-
+const PageLoader = () => {
   return (
     <div
-      className={`PageLoader ${leaving ? 'PageLoader-leaving' : ''}`}
+      className="PageLoader"
       role="status"
-      aria-label="Loading"
+      aria-live="polite"
+      aria-label="Loading JM Residency"
     >
-      <div className="PageLoader-bgGlow" />
+      {/* Soft saffron sun glow */}
+      <div className="PageLoader__sun" aria-hidden="true" />
 
-      <div className="PageLoader-wrap">
-        <div className="PageLoader-circle">
-          <span className="PageLoader-halo" />
+      {/* Birds drifting across the sky */}
+      <svg
+        className="PageLoader__bird PageLoader__bird--one"
+        viewBox="0 0 24 12"
+        aria-hidden="true"
+      >
+        <path d="M1 8 Q7 1 12 7 Q17 1 23 8" />
+      </svg>
+      <svg
+        className="PageLoader__bird PageLoader__bird--two"
+        viewBox="0 0 24 12"
+        aria-hidden="true"
+      >
+        <path d="M1 8 Q7 1 12 7 Q17 1 23 8" />
+      </svg>
 
-          {/* soft ripples on ending */}
-          <span className="PageLoader-ripple" />
-          <span className="PageLoader-ripple PageLoader-ripple-two" />
+      {/* Emblem: orbit ring + rotating chakra + static logo circle */}
+      <div className="PageLoader__emblem" aria-hidden="true">
+        <div className="PageLoader__orbit" />
 
-          <svg className="PageLoader-svg" viewBox="0 0 120 120">
-            <defs>
-              <linearGradient id="PageLoaderGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#d9a21f" />
-                <stop offset="55%" stopColor="#f4a62a" />
-                <stop offset="100%" stopColor="#1a8aa0" />
-              </linearGradient>
-            </defs>
-            <circle className="PageLoader-track" cx="60" cy="60" r="54" />
-            <circle className="PageLoader-progress" cx="60" cy="60" r="54" />
-          </svg>
+        <svg className="PageLoader__wheel" viewBox="0 0 200 200">
+          <defs>
+            <linearGradient id="PageLoaderGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#E6B960" />
+              <stop offset="50%" stopColor="#B8862B" />
+              <stop offset="100%" stopColor="#DDAA4A" />
+            </linearGradient>
+          </defs>
 
-          <div className="PageLoader-orbit">
-            <span className="PageLoader-pearl" />
-          </div>
+          {/* Outer rim */}
+          <circle
+            cx="100"
+            cy="100"
+            r="92"
+            fill="none"
+            stroke="url(#PageLoaderGold)"
+            strokeWidth="7"
+          />
+          <circle
+            cx="100"
+            cy="100"
+            r="86"
+            fill="none"
+            stroke="#B8862B"
+            strokeOpacity="0.55"
+            strokeWidth="1.5"
+          />
 
-          {/* tiny pearls that burst out on ending */}
-          <div className="PageLoader-sparks">
-            {SPARKS.map((_, i) => (
-              <span key={i} className="PageLoader-spark" style={{ '--i': i }} />
-            ))}
-          </div>
+          {/* Beaded ring */}
+          {BEADS.map((angle) => (
+            <circle
+              key={`bead-${angle}`}
+              cx="100"
+              cy="17"
+              r="2"
+              fill="url(#PageLoaderGold)"
+              transform={`rotate(${angle} 100 100)`}
+            />
+          ))}
 
-          <div className="PageLoader-inner">
-            <img className="PageLoader-logo" src={logo} alt="SriKshetra Residency" />
-            <span className="PageLoader-shine" />
-          </div>
+          {/* Spokes with medallions */}
+          {SPOKES.map((angle) => (
+            <g key={`spoke-${angle}`} transform={`rotate(${angle} 100 100)`}>
+              <rect
+                x="97.7"
+                y="22"
+                width="4.6"
+                height="19"
+                rx="2.3"
+                fill="url(#PageLoaderGold)"
+              />
+              <circle cx="100" cy="31.5" r="4" fill="url(#PageLoaderGold)" />
+              <circle cx="100" cy="31.5" r="1.5" fill="#101C3E" />
+            </g>
+          ))}
+
+          {/* Inner rings that frame the logo circle */}
+          <circle
+            cx="100"
+            cy="100"
+            r="51"
+            fill="none"
+            stroke="url(#PageLoaderGold)"
+            strokeWidth="4"
+          />
+          <circle
+            cx="100"
+            cy="100"
+            r="57"
+            fill="none"
+            stroke="#B8862B"
+            strokeOpacity="0.6"
+            strokeWidth="1.5"
+            strokeDasharray="2 4"
+          />
+        </svg>
+
+        {/* Logo image inside the circle */}
+        <div className="PageLoader__hub">
+          <img
+            className="PageLoader__image"
+            src={logoImage}
+            alt="JM Residency Guest House logo"
+            decoding="async"
+            draggable="false"
+          />
         </div>
-
-        <p className="PageLoader-text">Stay Closer to the Divine</p>
-        <div className="PageLoader-percent">{progress}%</div>
       </div>
+
+      {/* Brand name */}
+      <p className="PageLoader__title">JM Residency</p>
+
+      <div className="PageLoader__tagline">
+        <span className="PageLoader__line PageLoader__line--left" />
+        <span className="PageLoader__subtitle">Guest House</span>
+        <span className="PageLoader__line PageLoader__line--right" />
+      </div>
+
+      {/* Progress shimmer */}
+      <div className="PageLoader__bar" aria-hidden="true">
+        <span className="PageLoader__barFill" />
+      </div>
+
+      <span className="PageLoader__sr">Loading, please wait…</span>
     </div>
   )
 }

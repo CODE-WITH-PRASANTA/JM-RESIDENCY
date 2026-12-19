@@ -5,14 +5,15 @@ import "./RoomandSuitsFourth.css";
 
 const FeatureIcon = ({ type }) => {
   const common = {
-    width: 48,
-    height: 48,
+    width: 34,
+    height: 34,
     viewBox: "0 0 64 64",
     fill: "none",
     stroke: "currentColor",
-    strokeWidth: 1.9,
+    strokeWidth: 2,
     strokeLinecap: "round",
     strokeLinejoin: "round",
+    "aria-hidden": true,
   };
 
   switch (type) {
@@ -73,7 +74,7 @@ const roomHighlights = [
     title: "Comfortable and Well-Maintained Rooms for Every Traveller",
     description:
       "Clean and hygienic rooms at JM Residency for a peaceful stay—ideal for solo guests, couples, and group travellers seeking reliable accommodation in Puri.",
-    side: "left",
+    dark: true,
   },
   {
     id: 2,
@@ -82,7 +83,7 @@ const roomHighlights = [
     title: "Affordable Family Rooms and Budget Accommodation in Puri",
     description:
       "Best budget guest house in Puri for families with affordable rooms near Jagannath Temple and easy access to Jagannath Dham.",
-    side: "right",
+    dark: false,
   },
   {
     id: 3,
@@ -91,7 +92,7 @@ const roomHighlights = [
     title: "Find the Perfect Room for Your Family Vacation in Puri",
     description:
       "Family-friendly guest house in Puri, Odisha offering spacious bedding, warm hospitality, and a comfortable stay near Puri Sea Beach.",
-    side: "left",
+    dark: false,
   },
   {
     id: 4,
@@ -100,68 +101,89 @@ const roomHighlights = [
     title: "Enjoy a Relaxing Stay with Modern Room Facilities",
     description:
       "Experience AC and non-AC comfort, spotless washrooms, high-speed Wi-Fi, and 24/7 pilgrim support when you book JM Residency online.",
-    side: "right",
+    dark: true,
   },
 ];
 
-const RoomandSuitsFourth = () => {
-  const sectionRef = useRef(null);
-  const [visible, setVisible] = useState(false);
+/* One-shot reveal: no scroll listener, observer stops after it fires. */
+const useReveal = (threshold = 0.15) => {
+  const ref = useRef(null);
+  const [shown, setShown] = useState(false);
 
   useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
+    const el = ref.current;
+    if (!el) return undefined;
 
-    const observer = new IntersectionObserver(
+    const reduce =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (reduce || !("IntersectionObserver" in window)) {
+      setShown(true);
+      return undefined;
+    }
+
+    const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setVisible(true);
-          observer.unobserve(section);
+          setShown(true);
+          io.disconnect();
         }
       },
-      { threshold: 0.15 }
+      { threshold, rootMargin: "0px 0px -6% 0px" }
     );
 
-    observer.observe(section);
+    io.observe(el);
+    return () => io.disconnect();
+  }, [threshold]);
 
-    return () => observer.disconnect();
-  }, []);
+  return [ref, shown];
+};
 
-  const leftItems = roomHighlights.filter((item) => item.side === "left");
-  const rightItems = roomHighlights.filter((item) => item.side === "right");
-
-  const renderCard = (item, index) => (
-    <article
-      className={`RoomFourth__offer RoomFourth__offer--${item.side} ${
-        visible ? "RoomFourth__offer--visible" : ""
-      }`}
-      key={item.id}
-      style={{ "--offer-delay": `${index * 180}ms` }}
-    >
-      <div className="RoomFourth__icon">
-        <FeatureIcon type={item.type} />
-      </div>
-
-      <span className="RoomFourth__tag">{item.tag}</span>
-      <h3>{item.title}</h3>
-      <p>{item.description}</p>
-    </article>
-  );
+const OfferCard = ({ item, index }) => {
+  const [ref, shown] = useReveal(0.2);
 
   return (
-    <section
-      className={`RoomFourth ${visible ? "RoomFourth--visible" : ""}`}
-      ref={sectionRef}
+    <article
+      ref={ref}
+      className={`RoomFourth__offer ${item.dark ? "RoomFourth__offer--dark" : ""} ${
+        shown ? "is-in" : ""
+      }`}
+      style={{ "--d": `${(index % 2) * 110}ms` }}
     >
+      <div className="RoomFourth__offer-top">
+        <span className="RoomFourth__icon">
+          <FeatureIcon type={item.type} />
+        </span>
+        <span className="RoomFourth__tag">{item.tag}</span>
+      </div>
+
+      <h3 className="RoomFourth__offer-title">{item.title}</h3>
+
+      <span className="RoomFourth__offer-line" aria-hidden="true">
+        <i />
+      </span>
+
+      <p className="RoomFourth__offer-text">{item.description}</p>
+    </article>
+  );
+};
+
+const RoomandSuitsFourth = () => {
+  const [headRef, headShown] = useReveal(0.2);
+  const [stageRef, stageShown] = useReveal(0.15);
+
+  return (
+    <section className="RoomFourth">
       <div className="RoomFourth__container">
         {/* SECTION HEADER */}
-        <div className="RoomFourth__header">
-          <div className="RoomFourth__ornament">
-            <span>✦</span>
-            <i></i>
-            <span>❧</span>
-            <i></i>
-            <span>✦</span>
+        <div
+          ref={headRef}
+          className={`RoomFourth__header ${headShown ? "is-in" : ""}`}
+        >
+          <div className="RoomFourth__ornament" aria-hidden="true">
+            <span />
+            <i />
+            <span />
           </div>
 
           <p className="RoomFourth__subtitle">
@@ -171,7 +193,7 @@ const RoomandSuitsFourth = () => {
           <h2 className="RoomFourth__heading">
             Why Choose JM Residency
             <br />
-            for Your Puri Trip?
+            <em>for Your Puri Trip?</em>
           </h2>
 
           <p className="RoomFourth__lead">
@@ -180,42 +202,47 @@ const RoomandSuitsFourth = () => {
           </p>
         </div>
 
-        {/* 3-COLUMN ARCHED SHOWCASE */}
-        <div className="RoomFourth__content">
-          <div className="RoomFourth__column RoomFourth__column--left">
-            {leftItems.map((item, index) => renderCard(item, index))}
-          </div>
+        {/* IMAGE STAGE + FEATURE CARDS */}
+        <div className="RoomFourth__bento">
+          <div
+            ref={stageRef}
+            className={`RoomFourth__stage ${stageShown ? "is-in" : ""}`}
+          >
+            <img
+              className="RoomFourth__stage-img"
+              src={RoomShowcaseImg}
+              alt="Clean and hygienic family guest house rooms at JM Residency Puri near Jagannath Temple and Puri Sea Beach"
+              loading="lazy"
+              decoding="async"
+            />
+            <div className="RoomFourth__stage-shade" />
 
-          <div className="RoomFourth__image-wrapper">
-            <div className="RoomFourth__image-frame">
-              <img
-                src={RoomShowcaseImg}
-                alt="Clean and hygienic family guest house rooms at JM Residency Puri near Jagannath Temple and Puri Sea Beach"
-                loading="lazy"
-              />
-              <div className="RoomFourth__image-overlay"></div>
-              <div className="RoomFourth__image-shine"></div>
+            <span className="RoomFourth__stage-pill">
+              <i aria-hidden="true" />
+              JM RESIDENCY · PURI
+            </span>
 
-              <div className="RoomFourth__image-badge">
-                <span>JM RESIDENCY · PURI</span>
-                <strong>Near Temple &amp; Beach</strong>
-              </div>
+            <div className="RoomFourth__stage-body">
+              <strong className="RoomFourth__stage-title">
+                Near Temple &amp; Beach
+              </strong>
+
+              <Link to="/booking" className="RoomFourth__button">
+                <span className="RoomFourth__btn-text">
+                  BOOK JM RESIDENCY ONLINE
+                </span>
+                <span className="RoomFourth__btn-arrow" aria-hidden="true">
+                  →
+                </span>
+              </Link>
             </div>
           </div>
 
-          <div className="RoomFourth__column RoomFourth__column--right">
-            {rightItems.map((item, index) => renderCard(item, index))}
+          <div className="RoomFourth__grid">
+            {roomHighlights.map((item, index) => (
+              <OfferCard item={item} index={index} key={item.id} />
+            ))}
           </div>
-        </div>
-
-        {/* BOTTOM CTA BAR */}
-        <div className="RoomFourth__cta">
-          <Link to="/booking" className="RoomFourth__button">
-            <span className="RoomFourth__btn-text">
-              BOOK JM RESIDENCY ONLINE
-            </span>
-            <span className="RoomFourth__btn-arrow">→</span>
-          </Link>
         </div>
       </div>
     </section>

@@ -1,284 +1,220 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap');
 
 /* =====================================
-   JM RESIDENCY - GUEST AMENITIES SECTION
-   Synced with Navbar, Footer, Hero, About,
-   Rooms & Why Choose Us palette:
-   - Ivory Cream (#fcf9f2 / #f6efe0)
-   - Midnight Obsidian Navy (#071a26 / #041018)
-   - Temple Bronze Gold (#b57a2c / #d9a85a)
-   - Sun Amber (#f2b86b)
-   - Vermilion Crimson (#c82323)
+   JM RESIDENCY - GUEST AMENITIES (premium redesign)
+   Dark, immersive section: navy-tinted photo,
+   tall glass cards with gold medallion icons.
+   Palette: Ivory / Temple Gold / Midnight Navy / Vermilion
 ===================================== */
 
 .hotel-services-section {
   --jm-ivory: #fcf9f2;
-  --jm-cream: #f6efe0;
-  --jm-cream-2: #ede1c6;
   --jm-gold: #b57a2c;
-  --jm-gold-dark: #8f5c1a;
   --jm-gold-light: #d9a85a;
-  --jm-sun: #f2b86b;
   --jm-crimson: #c82323;
-  --jm-crimson-dark: #9e1616;
   --jm-navy: #071a26;
   --jm-navy-deep: #041018;
   --jm-navy-light: #123145;
-  --jm-muted: #556b78;
 
-  --grad-navy: linear-gradient(135deg, #123145 0%, #071a26 100%);
-  --grad-crimson: linear-gradient(135deg, #c82323 0%, #9e1616 100%);
-  --grad-gold: linear-gradient(135deg, #d9a85a 0%, #b57a2c 100%);
+  --grad-gold: linear-gradient(135deg, #e6bd7a 0%, #b57a2c 100%);
 
-  width: 100%;
-  min-height: 0;
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 70px 4%;
-  box-sizing: border-box;
+  width: 100%;
+  padding: 104px 5% 112px;
   overflow: hidden;
+  box-sizing: border-box;
+  font-family: "Plus Jakarta Sans", "Poppins", sans-serif;
 
   background-image: url("https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=2200&q=90");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  font-family: "Plus Jakarta Sans", "Poppins", sans-serif;
 }
 
-.hotel-services-section * {
+.hotel-services-section *,
+.hotel-services-section *::before,
+.hotel-services-section *::after {
   box-sizing: border-box;
 }
 
-/* Deep Midnight Navy & Warm Gold-Crimson backdrop tint */
 .services-background-overlay {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(
-      120deg,
-      rgba(4, 16, 24, 0.86) 0%,
-      rgba(7, 26, 38, 0.72) 55%,
-      rgba(181, 122, 44, 0.36) 100%
-    );
   z-index: 0;
+  background:
+    radial-gradient(circle at 85% 0%, rgba(181, 122, 44, 0.3), transparent 45%),
+    linear-gradient(180deg, rgba(4, 16, 24, 0.9) 0%, rgba(7, 26, 38, 0.82) 55%, rgba(4, 16, 24, 0.94) 100%);
 }
 
-/* Regal top accent bar matching Navbar & Footer */
 .hotel-services-section::before {
   content: "";
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
+  inset: 0 0 auto 0;
   height: 3.5px;
-  background: linear-gradient(
-    90deg,
-    var(--jm-navy) 0%,
-    var(--jm-gold) 35%,
-    var(--jm-crimson) 68%,
-    var(--jm-gold-light) 100%
-  );
   z-index: 2;
+  background: linear-gradient(90deg, var(--jm-navy) 0%, var(--jm-gold) 35%, var(--jm-crimson) 68%, var(--jm-gold-light) 100%);
 }
-
-/* =====================================
-   PANEL LAYOUT
-===================================== */
 
 .services-layout {
-  width: 100%;
-  max-width: 1600px;
-  margin: 0 auto;
-  display: flex;
-  justify-content: center;
   position: relative;
   z-index: 1;
-}
-
-.services-panel {
-  width: 100%;
-  max-width: 1050px;
-  padding: 45px 50px 32px;
-
-  background: linear-gradient(145deg, #ffffff 0%, var(--jm-ivory) 55%, var(--jm-cream) 100%);
-  border: 1.5px solid rgba(181, 122, 44, 0.55);
-  border-radius: 34px;
-  border-bottom: 5px solid var(--jm-crimson);
-  box-shadow: 0 30px 80px rgba(4, 16, 24, 0.45);
-
-  opacity: 0;
-  transform: translateY(70px);
-  transition:
-    opacity 1s ease,
-    transform 1s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.services-visible .services-panel {
-  opacity: 1;
-  transform: translateY(0);
+  max-width: 1280px;
+  margin: 0 auto;
 }
 
 /* =====================================
-   HEADING
+   HEADER
 ===================================== */
 
 .services-heading {
-  text-align: center;
-  margin-bottom: 30px;
-}
-
-.services-ornament {
-  width: 220px;
-  height: 25px;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  color: var(--jm-crimson);
-  margin: 0 auto 8px;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px 48px;
+  margin-bottom: 72px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid rgba(217, 168, 90, 0.35);
+
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.services-ornament i {
-  display: block;
-  width: 65px;
-  height: 1.5px;
-  background: linear-gradient(90deg, var(--jm-navy), var(--jm-gold), var(--jm-crimson));
-  position: relative;
-}
-
-.services-ornament i::after {
-  content: "";
-  width: 5px;
-  height: 5px;
-  position: absolute;
-  top: -2px;
-  right: 0;
-  border-radius: 50%;
-  background: var(--jm-gold-dark);
-}
-
-.services-ornament span {
-  font-size: 17px;
+.services-visible .services-heading {
+  opacity: 1;
+  transform: none;
 }
 
 .services-subtitle {
-  margin: 0 0 8px;
-  color: var(--jm-gold-dark);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 16px;
+  color: var(--jm-gold-light);
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 700;
-  letter-spacing: 2px;
+}
+
+.services-subtitle::before {
+  content: "";
+  width: 44px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--jm-crimson), var(--jm-gold-light));
 }
 
 .services-heading h2 {
-  position: relative;
   margin: 0;
-  padding-bottom: 20px;
-  color: var(--jm-navy);
+  max-width: 700px;
+  color: var(--jm-ivory);
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(38px, 3.4vw, 56px);
+  font-size: clamp(40px, 4.6vw, 66px);
   font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.8px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
 }
 
-.services-heading h2::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  width: 70px;
-  height: 4px;
-  transform: translateX(-50%);
-  border-radius: 4px;
-  background: linear-gradient(90deg, var(--jm-gold), var(--jm-crimson));
+.services-intro {
+  max-width: 300px;
+  margin: 0;
+  padding-left: 18px;
+  border-left: 2px solid var(--jm-crimson);
+  color: rgba(252, 249, 242, 0.82);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 22px;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 /* =====================================
-   SERVICE ITEMS - 2 x 2 GRID
+   CARDS: tall, staggered
 ===================================== */
 
 .services-list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
-  margin-top: 8px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .hotel-service-item {
+  position: relative;
   display: flex;
-  align-items: flex-start;
-  gap: 18px;
-
-  padding: 22px 24px;
-
-  border: 1.5px solid rgba(181, 122, 44, 0.25);
-  border-left: 4px solid var(--jm-gold);
-  border-radius: 24px;
-
-  background: rgba(255, 255, 255, 0.88);
-  box-shadow: 0 10px 26px rgba(7, 26, 38, 0.08);
-
+  flex-direction: column;
+  gap: 22px;
+  padding: 64px 28px 34px;
+  border: 1px solid rgba(217, 168, 90, 0.38);
+  border-radius: 26px;
+  background: linear-gradient(170deg, rgba(18, 49, 69, 0.62) 0%, rgba(7, 26, 38, 0.72) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 26px 50px rgba(4, 16, 24, 0.45);
   opacity: 0;
+  transition: border-color 0.4s ease, background 0.4s ease, translate 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
 
-  transition:
-    translate 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.5s ease,
-    border-color 0.4s ease,
-    background 0.4s ease;
+/* gold line along the bottom edge */
+.hotel-service-item::after {
+  content: "";
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  bottom: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(90deg, var(--jm-gold-light), var(--jm-crimson));
+  transform: scaleX(0.25);
+  transform-origin: left;
+  transition: transform 0.5s ease;
+}
+
+.hotel-service-item:nth-child(even) {
+  margin-top: 44px;
 }
 
 .services-visible .hotel-service-item {
-  animation: serviceUp 0.8s cubic-bezier(0.22, 1, 0.36, 1)
-    calc(var(--item-index) * 160ms + 350ms) both;
+  animation: serviceUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--item-index) * 140ms + 300ms) both;
 }
 
 @keyframes serviceUp {
-  from {
-    opacity: 0;
-    transform: translateY(35px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .hotel-service-item:hover {
   translate: 0 -8px;
-  background: #ffffff;
   border-color: var(--jm-gold-light);
-  border-left-color: var(--jm-crimson);
-  box-shadow: 0 20px 40px rgba(7, 26, 38, 0.16);
+  background: linear-gradient(170deg, rgba(18, 49, 69, 0.8) 0%, rgba(7, 26, 38, 0.88) 100%);
 }
 
-/* Icon */
+.hotel-service-item:hover::after {
+  transform: scaleX(1);
+}
+
+/* Icon medallion straddling the top edge */
 
 .hotel-service-icon {
-  width: 64px;
-  height: 64px;
-  min-width: 64px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
+  position: absolute;
+  top: -34px;
+  left: 28px;
+  width: 68px;
+  height: 68px;
+  padding: 16px;
+  display: grid;
+  place-items: center;
   border-radius: 50%;
-  background: var(--grad-navy);
-  border: 1.5px solid var(--jm-gold-light);
-  box-shadow: 0 10px 20px rgba(7, 26, 38, 0.28);
-
-  transition:
-    background 0.4s ease,
-    transform 0.4s ease,
-    box-shadow 0.4s ease;
+  background: var(--jm-navy-deep);
+  box-shadow: 0 0 0 3px var(--jm-gold-light), 0 0 0 8px rgba(4, 16, 24, 0.85), 0 14px 26px rgba(0, 0, 0, 0.4);
+  transition: background 0.4s ease, box-shadow 0.4s ease;
 }
 
 .hotel-service-icon svg {
-  width: 38px;
-  height: 38px;
+  width: 100%;
+  height: 100%;
   stroke: var(--jm-gold-light);
   stroke-width: 2;
   stroke-linecap: round;
@@ -287,232 +223,69 @@
 }
 
 .hotel-service-item:hover .hotel-service-icon {
-  background: var(--grad-crimson);
-  transform: rotate(-8deg) scale(1.08);
-  box-shadow: 0 12px 24px rgba(200, 35, 35, 0.35);
+  background: var(--grad-gold);
 }
 
 .hotel-service-item:hover .hotel-service-icon svg {
-  stroke: #ffffff;
-}
-
-/* Text */
-
-.hotel-service-info {
-  flex: 1;
+  stroke: var(--jm-navy);
 }
 
 .hotel-service-info h3 {
-  margin: 0 0 8px;
-  color: var(--jm-navy);
+  margin: 0 0 12px;
+  color: var(--jm-ivory);
   font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 27px;
   font-weight: 700;
-  line-height: 1.2;
-  transition: color 0.3s ease;
-}
-
-.hotel-service-item:hover .hotel-service-info h3 {
-  color: var(--jm-crimson);
+  line-height: 1.15;
 }
 
 .hotel-service-info p {
   margin: 0;
-  color: var(--jm-muted);
+  color: rgba(252, 249, 242, 0.76);
   font-size: 15px;
-  line-height: 1.7;
-  font-weight: 400;
+  line-height: 1.75;
 }
 
 /* =====================================
-   BOTTOM DECORATION
-===================================== */
-
-.services-bottom-line {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 28px;
-}
-
-.services-bottom-line span {
-  width: 55px;
-  height: 1.5px;
-  background: linear-gradient(90deg, transparent, var(--jm-gold));
-}
-
-.services-bottom-line span:last-child {
-  background: linear-gradient(90deg, var(--jm-gold), transparent);
-}
-
-.services-bottom-line p {
-  margin: 0;
-  color: var(--jm-gold-dark);
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 18px;
-  font-weight: 700;
-  font-style: italic;
-  text-align: center;
-}
-
-/* =====================================
-   TABLET
+   RESPONSIVE
 ===================================== */
 
 @media (max-width: 1100px) {
-  .hotel-services-section {
-    padding: 60px 4%;
-  }
+  .hotel-services-section { padding: 80px 5% 88px; }
 
-  .services-panel {
-    padding: 40px 30px 28px;
-    border-radius: 28px;
-  }
-
-  .services-heading h2 {
-    font-size: 42px;
-  }
-
-  .services-subtitle {
-    font-size: 19px;
-  }
+  .services-heading { margin-bottom: 64px; }
 
   .services-list {
-    gap: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 60px;
   }
 
-  .hotel-service-item {
-    padding: 18px 16px;
-    gap: 13px;
-  }
-
-  .hotel-service-icon {
-    width: 54px;
-    height: 54px;
-    min-width: 54px;
-  }
-
-  .hotel-service-icon svg {
-    width: 34px;
-    height: 34px;
-  }
-
-  .hotel-service-info h3 {
-    font-size: 23px;
-  }
-
-  .hotel-service-info p {
-    font-size: 14px;
-    line-height: 1.6;
-  }
+  .hotel-service-item:nth-child(even) { margin-top: 0; }
+  .hotel-service-item:nth-child(n + 3) { margin-top: 0; }
 }
 
-/* =====================================
-   MOBILE
-===================================== */
-
-@media (max-width: 768px) {
-  .hotel-services-section {
-    padding: 50px 5%;
-  }
-
-  .services-panel {
-    max-width: 600px;
-    padding: 35px 22px 26px;
-    border-radius: 25px;
-  }
+@media (max-width: 640px) {
+  .hotel-services-section { padding: 60px 5% 68px; }
 
   .services-heading {
-    margin-bottom: 22px;
+    margin-bottom: 52px;
+    padding-bottom: 22px;
   }
 
-  .services-heading h2 {
-    font-size: 36px;
-  }
+  .services-subtitle { font-size: 17px; }
+  .services-intro { font-size: 19px; max-width: none; }
 
   .services-list {
     grid-template-columns: 1fr;
-    gap: 14px;
+    row-gap: 56px;
   }
 
-  .hotel-service-item {
-    padding: 16px;
-    border-radius: 20px;
-  }
-
-  .hotel-service-info h3 {
-    font-size: 22px;
-    margin-bottom: 5px;
-  }
-
-  .services-bottom-line {
-    margin-top: 22px;
-  }
+  .hotel-service-item { padding: 58px 22px 30px; }
+  .hotel-service-info h3 { font-size: 25px; }
+  .hotel-service-info p { font-size: 14.5px; }
 }
 
-/* =====================================
-   SMALL MOBILE
-===================================== */
-
-@media (max-width: 480px) {
-  .hotel-services-section {
-    padding: 35px 4%;
-  }
-
-  .services-panel {
-    padding: 30px 16px 22px;
-    border-radius: 22px;
-  }
-
-  .services-ornament {
-    width: 180px;
-  }
-
-  .services-ornament i {
-    width: 50px;
-  }
-
-  .services-heading h2 {
-    font-size: 31px;
-  }
-
-  .services-subtitle {
-    font-size: 15px;
-    letter-spacing: 1px;
-  }
-
-  .hotel-service-item {
-    gap: 12px;
-  }
-
-  .hotel-service-icon {
-    width: 48px;
-    height: 48px;
-    min-width: 48px;
-  }
-
-  .hotel-service-icon svg {
-    width: 30px;
-    height: 30px;
-  }
-
-  .hotel-service-info h3 {
-    font-size: 20px;
-  }
-
-  .hotel-service-info p {
-    font-size: 13px;
-  }
-
-  .services-bottom-line p {
-    font-size: 14px;
-  }
-}
-
-/* =====================================
-   REDUCED MOTION ACCESSIBILITY
-===================================== */
+/* ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
   .hotel-services-section *,
@@ -522,7 +295,7 @@
     transition: none !important;
   }
 
-  .services-panel,
+  .services-heading,
   .hotel-service-item {
     opacity: 1 !important;
     transform: none !important;

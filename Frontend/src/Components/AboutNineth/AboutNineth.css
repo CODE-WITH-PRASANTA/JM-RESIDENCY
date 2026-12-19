@@ -1,8 +1,8 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600;1,700&display=swap');
 
 /* =========================================================
-   JM RESIDENCY - ABOUT NINETH (INSTAGRAM GALLERY)
-   Synced with Navbar, Footer & Site palette:
+   JM RESIDENCY - ABOUT NINETH (PREMIUM GALLERY)
+   Palette unchanged:
    - Ivory Cream (#fcf9f2 / #f6efe0)
    - Midnight Obsidian Navy (#071a26 / #041018)
    - Temple Bronze Gold (#b57a2c / #d9a85a)
@@ -10,7 +10,9 @@
    - Vermilion Crimson (#c82323 / #9e1616)
 ========================================================= */
 
-.about-nineth {
+/* Variables shared by the section AND the lightbox (portal) */
+.about-nineth,
+.about-nineth-lightbox {
   --jm-ivory: #fcf9f2;
   --jm-cream: #f6efe0;
   --jm-cream-2: #ede1c6;
@@ -26,14 +28,34 @@
   --jm-muted: #556b78;
   --jm-ease: cubic-bezier(0.22, 0.8, 0.2, 1);
 
+  font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.about-nineth *,
+.about-nineth *::before,
+.about-nineth *::after,
+.about-nineth-lightbox *,
+.about-nineth-lightbox *::before,
+.about-nineth-lightbox *::after {
+  box-sizing: border-box;
+}
+
+/* ---------------------------------------------------------
+   Section + fluid sizing (scales smoothly on every device)
+--------------------------------------------------------- */
+.about-nineth {
+  --nineth-card-w: clamp(224px, 24vw, 380px);
+  --nineth-gap: clamp(14px, 2vw, 34px);
+  --nineth-pad: clamp(6px, 0.6vw, 8px);
+  --nineth-radius: clamp(19px, 1.9vw, 26px);
+  --nineth-radius-inner: calc(var(--nineth-radius) - var(--nineth-pad) - 1px);
+
   position: relative;
   width: 100%;
-  padding: 56px 0 80px;
+  padding: clamp(54px, 7vw, 110px) 0 clamp(56px, 6.5vw, 100px);
   overflow: hidden;
   isolation: isolate;
-
-  font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
-  box-sizing: border-box;
 
   background: linear-gradient(
     135deg,
@@ -43,7 +65,7 @@
   );
 }
 
-/* Regal top accent bar matching Navbar & Footer */
+/* Regal top accent bar */
 .about-nineth::before {
   content: "";
   position: absolute;
@@ -60,45 +82,35 @@
   );
 }
 
-.about-nineth *,
-.about-nineth *::before,
-.about-nineth *::after {
-  box-sizing: border-box;
-}
-
-/* ---------- Background decoration ---------- */
+/* ---------- Background decoration (no blur filters = cheaper) ---------- */
 .about-nineth-pattern {
   position: absolute;
   inset: 0;
   z-index: -2;
-  background-image: radial-gradient(rgba(181, 122, 44, 0.2) 1px, transparent 1.4px);
+  background-image: radial-gradient(rgba(181, 122, 44, 0.18) 1px, transparent 1.4px);
   background-size: 26px 26px;
-  mask-image: linear-gradient(180deg, transparent, #000 25%, #000 75%, transparent);
-  -webkit-mask-image: linear-gradient(180deg, transparent, #000 25%, #000 75%, transparent);
+  pointer-events: none;
 }
 
 .about-nineth-glow {
   position: absolute;
   z-index: -2;
+  width: 560px;
+  height: 560px;
   border-radius: 50%;
-  filter: blur(90px);
   pointer-events: none;
 }
 
-.about-nineth-glow--teal {
-  top: -140px;
-  left: -120px;
-  width: 460px;
-  height: 460px;
-  background: rgba(242, 184, 107, 0.22);
+.about-nineth-glow--amber {
+  top: -220px;
+  left: -200px;
+  background: radial-gradient(circle, rgba(242, 184, 107, 0.3), transparent 68%);
 }
 
-.about-nineth-glow--gold {
-  right: -140px;
-  bottom: -120px;
-  width: 460px;
-  height: 460px;
-  background: rgba(200, 35, 35, 0.08);
+.about-nineth-glow--crimson {
+  right: -220px;
+  bottom: -220px;
+  background: radial-gradient(circle, rgba(200, 35, 35, 0.12), transparent 68%);
 }
 
 /* =========================================================
@@ -109,26 +121,24 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 100%;
-  margin-bottom: 40px;
-  padding: 0 20px;
+  margin-bottom: clamp(26px, 3.4vw, 44px);
+  padding: 0 clamp(16px, 3vw, 24px);
   text-align: center;
-  animation: ninethReveal 1s ease both;
+  animation: ninethReveal 0.9s var(--jm-ease) both;
 }
 
 @keyframes ninethReveal {
-  from { opacity: 0; transform: translateY(22px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translate3d(0, 22px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
-/* Eyebrow pill */
 .about-nineth-eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 10px;
   padding: 8px 20px 8px 16px;
   color: var(--jm-gold-dark);
-  font-size: 12px;
+  font-size: clamp(10.5px, 1vw, 12px);
   font-weight: 800;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -146,54 +156,23 @@
   box-shadow: 0 0 0 4px rgba(200, 35, 35, 0.16);
 }
 
-/* Instagram title */
 .about-nineth-title {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  margin-top: 18px;
+  margin: 18px 0 0;
   color: var(--jm-navy);
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(34px, 4vw, 54px);
+  font-size: clamp(34px, 4.4vw, 58px);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: 0.01em;
-  text-decoration: none;
-  transition: color 0.35s ease;
 }
 
-.about-nineth-title:hover {
+.about-nineth-title em {
+  font-style: italic;
   color: var(--jm-crimson);
-}
-
-.about-nineth-title:focus-visible {
-  outline: 2px solid var(--jm-crimson);
-  outline-offset: 6px;
-  border-radius: 12px;
-}
-
-/* Midnight Navy + Gold Instagram badge -> Crimson on hover */
-.about-nineth-title-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: clamp(42px, 4vw, 56px);
-  height: clamp(42px, 4vw, 56px);
-  color: var(--jm-gold-light);
-  background: linear-gradient(135deg, var(--jm-navy-light), var(--jm-navy));
-  border: 2px solid var(--jm-gold-light);
-  border-radius: 50%;
-  box-shadow:
-    0 14px 22px -10px rgba(7, 26, 38, 0.8),
-    0 0 0 5px rgba(217, 168, 90, 0.16);
-  transition: transform 0.45s var(--jm-ease), background 0.35s ease, color 0.35s ease;
-}
-
-.about-nineth-title:hover .about-nineth-title-icon {
-  transform: rotate(-10deg) scale(1.08);
-  color: #ffffff;
-  background: linear-gradient(135deg, var(--jm-crimson), var(--jm-crimson-dark));
+  background: linear-gradient(90deg, var(--jm-gold-dark), var(--jm-crimson));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .about-nineth-title-line {
@@ -209,82 +188,116 @@
   max-width: 480px;
   margin: 18px 0 0;
   color: var(--jm-muted);
-  font-size: 15px;
+  font-size: clamp(13.5px, 1.2vw, 15px);
   font-weight: 500;
   line-height: 1.8;
 }
 
 /* =========================================================
-   GALLERY
+   GALLERY MARQUEE  (compositor-only animation)
 ========================================================= */
 
 .about-nineth-gallery {
   position: relative;
   width: 100%;
   overflow: hidden;
-  padding: 24px 0 52px;
+  padding: 20px 0 clamp(36px, 4vw, 48px);
+  contain: layout paint;
+}
 
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+/* Edge fades as light overlays (cheaper than mask-image) */
+.about-nineth-gallery::before,
+.about-nineth-gallery::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 3;
+  width: clamp(24px, 7%, 120px);
+  pointer-events: none;
+}
+
+.about-nineth-gallery::before {
+  left: 0;
+  background: linear-gradient(to right, var(--jm-cream), rgba(246, 239, 224, 0));
+}
+
+.about-nineth-gallery::after {
+  right: 0;
+  background: linear-gradient(to left, var(--jm-cream-2), rgba(237, 225, 198, 0));
 }
 
 .about-nineth-track {
+  --nineth-duration: 60s; /* overwritten by JS for constant speed */
+
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   width: max-content;
-  animation: ninethMarquee 55s linear infinite;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  animation: ninethMarquee var(--nineth-duration) linear infinite;
   will-change: transform;
 }
 
 @keyframes ninethMarquee {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
 }
 
-.about-nineth-gallery:hover .about-nineth-track {
+/* Pause on hover (mouse devices only) */
+@media (hover: hover) {
+  .about-nineth-gallery:hover .about-nineth-track {
+    animation-play-state: paused;
+  }
+}
+
+/* Pause while lightbox is open or section is offscreen */
+.about-nineth--paused .about-nineth-track {
   animation-play-state: paused;
 }
 
 .about-nineth-group {
   display: flex;
   flex: 0 0 auto;
-  align-items: flex-start;
-  gap: 32px;
-  padding-right: 32px;
+  align-items: center;
+  gap: var(--nineth-gap);
+  padding-right: var(--nineth-gap);
 }
 
 /* =========================================================
-   PHOTO CARD (framed like a printed photo)
+   PHOTO CARD
 ========================================================= */
 
 .about-nineth-card {
   position: relative;
   display: block;
-  flex: 0 0 340px;
-  width: 340px;
-  padding: 8px;
-  text-decoration: none;
+  flex: 0 0 var(--nineth-card-w);
+  width: var(--nineth-card-w);
+  margin: 0;
+  padding: var(--nineth-pad);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
   background: #ffffff;
   border: 1.5px solid rgba(181, 122, 44, 0.5);
-  border-radius: 28px;
-  box-shadow:
-    0 26px 44px -26px rgba(7, 26, 38, 0.45),
-    0 0 0 5px rgba(217, 168, 90, 0.1);
-  isolation: isolate;
-  transition: transform 0.55s var(--jm-ease), box-shadow 0.55s ease, border-color 0.4s ease;
+  border-radius: var(--nineth-radius);
+  box-shadow: 0 14px 24px -18px rgba(7, 26, 38, 0.4);
+  transform: translateZ(0);
+  transition: transform 0.45s var(--jm-ease), border-color 0.35s ease;
+  touch-action: manipulation;
 }
 
-/* Stagger: every second card sits lower */
-.about-nineth-card:nth-child(even) {
-  margin-top: 30px;
-}
-
-.about-nineth-card:hover {
-  transform: translateY(-8px);
-  border-color: var(--jm-gold-light);
-  box-shadow:
-    0 36px 54px -24px rgba(181, 122, 44, 0.5),
-    0 0 0 6px rgba(217, 168, 90, 0.22);
+/* Hover glow = opacity fade on a pseudo-element (no shadow repaint) */
+.about-nineth-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: 0 26px 38px -20px rgba(181, 122, 44, 0.6);
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
 }
 
 .about-nineth-card:focus-visible {
@@ -292,13 +305,12 @@
   outline-offset: 4px;
 }
 
-/* Inner frame */
 .about-nineth-frame {
   position: relative;
   width: 100%;
-  height: 236px;
+  aspect-ratio: 17 / 12;
   overflow: hidden;
-  border-radius: 21px;
+  border-radius: var(--nineth-radius-inner);
   background: var(--jm-navy);
 }
 
@@ -307,134 +319,93 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1);
-  transition: transform 1.1s var(--jm-ease), filter 0.6s ease;
-  will-change: transform;
+  transform: translateZ(0);
+  transition: transform 0.9s var(--jm-ease);
 }
 
-.about-nineth-card:hover .about-nineth-frame img {
-  transform: scale(1.1);
-  filter: brightness(0.76);
-}
-
-/* Soft dark gradient at the bottom for the label */
 .about-nineth-frame::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 55%, rgba(4, 16, 24, 0.68) 100%);
+  background: linear-gradient(180deg, transparent 50%, rgba(4, 16, 24, 0.78) 100%);
   pointer-events: none;
 }
 
-/* ---------- Always-visible label ---------- */
-.about-nineth-tag {
+/* ---------- Caption ---------- */
+.about-nineth-caption {
   position: absolute;
-  left: 14px;
-  bottom: 14px;
-  z-index: 3;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 7px 13px 7px 11px;
-  color: var(--jm-ivory);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  background: rgba(7, 26, 38, 0.62);
-  border: 1px solid rgba(217, 168, 90, 0.78);
-  border-radius: 999px;
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  transition: opacity 0.4s ease, transform 0.4s ease;
-}
-
-.about-nineth-card:hover .about-nineth-tag {
-  opacity: 0;
-  transform: translateY(8px);
-}
-
-/* ---------- Hover overlay ---------- */
-.about-nineth-overlay {
-  position: absolute;
-  inset: 0;
+  left: clamp(10px, 1.2vw, 16px);
+  right: clamp(10px, 1.2vw, 16px);
+  bottom: clamp(10px, 1.1vw, 14px);
   z-index: 2;
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  gap: clamp(8px, 1vw, 12px);
+}
+
+.about-nineth-number {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
-  background:
-    radial-gradient(circle at 50% 120%, rgba(200, 35, 35, 0.32), transparent 60%),
-    linear-gradient(160deg, rgba(4, 16, 24, 0.78), rgba(7, 26, 38, 0.66));
-  opacity: 0;
-  transition: opacity 0.5s ease;
-}
-
-.about-nineth-card:hover .about-nineth-overlay {
-  opacity: 1;
-}
-
-.about-nineth-instagram-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 62px;
-  height: 62px;
-  color: var(--jm-navy);
-  background: var(--jm-ivory);
-  border: 2px solid var(--jm-gold-light);
-  border-radius: 50%;
-  box-shadow: 0 16px 26px -10px rgba(0, 0, 0, 0.6);
-  opacity: 0;
-  transform: translateY(18px) scale(0.82);
-  transition:
-    transform 0.55s var(--jm-ease),
-    opacity 0.45s ease,
-    background 0.35s ease,
-    color 0.35s ease;
-}
-
-.about-nineth-card:hover .about-nineth-instagram-button {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-}
-
-.about-nineth-card:hover .about-nineth-instagram-button:hover,
-.about-nineth-card:focus-visible .about-nineth-instagram-button {
-  color: #ffffff;
-  background: linear-gradient(135deg, var(--jm-crimson), var(--jm-crimson-dark));
-}
-
-.about-nineth-overlay-text {
+  min-width: clamp(30px, 2.8vw, 36px);
+  height: clamp(30px, 2.8vw, 36px);
+  padding: 0 8px;
   color: var(--jm-gold-light);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.18em;
-  opacity: 0;
-  transform: translateY(10px);
-  transition: transform 0.5s ease 0.08s, opacity 0.5s ease 0.08s;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(14px, 1.3vw, 17px);
+  font-weight: 700;
+  background: rgba(7, 26, 38, 0.78);
+  border: 1px solid rgba(217, 168, 90, 0.8);
+  border-radius: 50%;
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 
-.about-nineth-card:hover .about-nineth-overlay-text {
-  opacity: 1;
-  transform: translateY(0);
+.about-nineth-caption-title {
+  color: var(--jm-ivory);
+  font-size: clamp(10.5px, 1vw, 13px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Hover effects only for devices that really hover (no sticky hover on touch) */
+@media (hover: hover) and (pointer: fine) {
+  .about-nineth-card:hover {
+    transform: translate3d(0, -8px, 0);
+    border-color: var(--jm-gold-light);
+  }
+
+  .about-nineth-card:hover::after {
+    opacity: 1;
+  }
+
+  .about-nineth-card:hover .about-nineth-frame img {
+    transform: scale(1.08);
+  }
+
+  .about-nineth-card:hover .about-nineth-number {
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--jm-crimson), var(--jm-crimson-dark));
+    border-color: var(--jm-crimson);
+  }
 }
 
 /* =========================================================
-   BOTTOM DETAIL + BUTTON
+   BOTTOM DETAIL
 ========================================================= */
 
 .about-nineth-bottom {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 18px;
+  gap: clamp(12px, 1.6vw, 18px);
   padding: 0 20px;
 }
 
 .about-nineth-bottom-line {
   display: block;
-  width: 56px;
+  width: clamp(28px, 4vw, 56px);
   height: 1.5px;
   background: linear-gradient(90deg, transparent, rgba(181, 122, 44, 0.7));
 }
@@ -445,204 +416,440 @@
 
 .about-nineth-bottom-text {
   color: var(--jm-gold-dark);
-  font-size: 11px;
+  font-size: clamp(9.5px, 0.9vw, 11px);
   font-weight: 800;
-  letter-spacing: 0.22em;
+  letter-spacing: clamp(0.16em, 0.3vw, 0.22em);
   text-align: center;
 }
 
-.about-nineth-cta-wrap {
+/* =========================================================
+   LIGHTBOX  (portal on <body>, above navbar & floating buttons)
+========================================================= */
+
+.about-nineth-lightbox {
+  --lb-pad-top: clamp(72px, 9vh, 92px);
+  --lb-pad-bottom: clamp(104px, 15vh, 134px);
+  --lb-pad-side: clamp(14px, 7vw, 100px);
+
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
   display: flex;
+  align-items: center;
   justify-content: center;
-  margin-top: 28px;
-  padding: 0 20px;
+  padding:
+    calc(var(--lb-pad-top) + env(safe-area-inset-top, 0px))
+    calc(var(--lb-pad-side) + env(safe-area-inset-right, 0px))
+    calc(var(--lb-pad-bottom) + env(safe-area-inset-bottom, 0px))
+    calc(var(--lb-pad-side) + env(safe-area-inset-left, 0px));
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background:
+    radial-gradient(circle at 50% 125%, rgba(200, 35, 35, 0.28), transparent 60%),
+    radial-gradient(circle at 50% -10%, rgba(217, 168, 90, 0.12), transparent 55%),
+    rgba(4, 16, 24, 0.95);
+  animation: lbBackdropIn 0.45s ease both;
+}
+
+.about-nineth-lightbox.is-closing {
+  animation: lbBackdropOut 0.38s ease forwards;
+}
+
+@keyframes lbBackdropIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes lbBackdropOut {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+/* ---------- Top bar ---------- */
+.about-nineth-lb-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding:
+    calc(clamp(14px, 2.2vh, 22px) + env(safe-area-inset-top, 0px))
+    calc(clamp(14px, 2vw, 28px) + env(safe-area-inset-right, 0px))
+    clamp(14px, 2.2vh, 22px)
+    calc(clamp(14px, 2vw, 28px) + env(safe-area-inset-left, 0px));
+  cursor: default;
+}
+
+.about-nineth-lb-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(252, 249, 242, 0.7);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.about-nineth-lb-counter b {
+  color: var(--jm-gold-light);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(24px, 3vw, 30px);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.about-nineth-lb-counter i {
+  display: block;
+  width: 26px;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--jm-gold-light), transparent);
+}
+
+/* CLOSE (cancel) button */
+.about-nineth-lb-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: clamp(40px, 4.4vw, 46px);
+  padding: 0 clamp(16px, 1.6vw, 20px) 0 clamp(18px, 1.8vw, 22px);
+  color: var(--jm-ivory);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  cursor: pointer;
+  background: rgba(7, 26, 38, 0.85);
+  border: 1.5px solid var(--jm-gold-light);
+  border-radius: 999px;
+  box-shadow: 0 0 0 4px rgba(217, 168, 90, 0.14);
+  touch-action: manipulation;
+  transition: background 0.3s ease, transform 0.3s var(--jm-ease), border-color 0.3s ease;
+}
+
+.about-nineth-lb-close svg {
+  transition: transform 0.4s var(--jm-ease);
+}
+
+.about-nineth-lb-close:focus-visible,
+.about-nineth-lb-close:active {
+  background: linear-gradient(135deg, var(--jm-crimson), var(--jm-crimson-dark));
+  border-color: var(--jm-crimson);
+  outline: none;
+}
+
+/* ---------- Arrows ---------- */
+.about-nineth-lb-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(44px, 4.4vw, 54px);
+  height: clamp(44px, 4.4vw, 54px);
+  margin-top: -40px;
+  color: var(--jm-gold-light);
+  cursor: pointer;
+  background: rgba(7, 26, 38, 0.85);
+  border: 1.5px solid var(--jm-gold-light);
+  border-radius: 50%;
+  touch-action: manipulation;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.3s var(--jm-ease), border-color 0.3s ease;
+}
+
+.about-nineth-lb-prev { left: calc(clamp(12px, 2vw, 28px) + env(safe-area-inset-left, 0px)); }
+.about-nineth-lb-next { right: calc(clamp(12px, 2vw, 28px) + env(safe-area-inset-right, 0px)); }
+
+.about-nineth-lb-arrow:focus-visible,
+.about-nineth-lb-arrow:active {
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--jm-crimson), var(--jm-crimson-dark));
+  border-color: var(--jm-crimson);
+  outline: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .about-nineth-lb-close:hover {
+    background: linear-gradient(135deg, var(--jm-crimson), var(--jm-crimson-dark));
+    border-color: var(--jm-crimson);
+    transform: scale(1.04);
+  }
+
+  .about-nineth-lb-close:hover svg {
+    transform: rotate(90deg);
+  }
+
+  .about-nineth-lb-arrow:hover {
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--jm-crimson), var(--jm-crimson-dark));
+    border-color: var(--jm-crimson);
+    transform: scale(1.1);
+  }
+}
+
+/* ---------- Image ---------- */
+.about-nineth-lb-figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+  margin: 0;
+  cursor: default;
+  touch-action: pan-y;
+}
+
+.about-nineth-lb-imgwrap {
+  padding: clamp(5px, 0.6vw, 8px);
+  background: linear-gradient(135deg, var(--jm-gold-light), var(--jm-gold) 50%, var(--jm-gold-light));
+  border-radius: clamp(18px, 1.9vw, 24px);
+  box-shadow: 0 36px 70px -30px rgba(0, 0, 0, 0.85);
+  will-change: transform, opacity;
+}
+
+.about-nineth-lb-imgwrap img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100vh - var(--lb-pad-top) - var(--lb-pad-bottom) - 56px);
+  max-height: calc(100dvh - var(--lb-pad-top) - var(--lb-pad-bottom) - 56px);
+  object-fit: contain;
+  background: var(--jm-navy);
+  border-radius: clamp(13px, 1.5vw, 17px);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Opening / switching animations (transform + opacity only) */
+.about-nineth-lb-imgwrap[data-anim="open"] {
+  animation: lbImgOpen 0.7s var(--jm-ease) both;
+}
+
+.about-nineth-lb-imgwrap[data-anim="next"] {
+  animation: lbImgNext 0.5s var(--jm-ease) both;
+}
+
+.about-nineth-lb-imgwrap[data-anim="prev"] {
+  animation: lbImgPrev 0.5s var(--jm-ease) both;
+}
+
+@keyframes lbImgOpen {
+  from { opacity: 0; transform: translate3d(0, 28px, 0) scale(0.9); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes lbImgNext {
+  from { opacity: 0; transform: translate3d(60px, 0, 0) scale(0.97); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes lbImgPrev {
+  from { opacity: 0; transform: translate3d(-60px, 0, 0) scale(0.97); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+/* Closing: content eases back out */
+.about-nineth-lightbox.is-closing .about-nineth-lb-imgwrap,
+.about-nineth-lightbox.is-closing .about-nineth-lb-figure figcaption {
+  transition: transform 0.38s ease, opacity 0.3s ease;
+  transform: translate3d(0, 16px, 0) scale(0.95);
+  opacity: 0;
+  animation: none;
+}
+
+/* Caption */
+.about-nineth-lb-figure figcaption {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+  color: var(--jm-ivory);
+  font-size: clamp(11px, 1vw, 13px);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-align: center;
+  text-transform: uppercase;
+  animation: lbCaption 0.7s ease 0.15s both;
+}
+
+.about-nineth-lb-line {
+  display: block;
+  flex: 0 0 auto;
+  width: clamp(22px, 3vw, 38px);
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--jm-gold-light));
+}
+
+.about-nineth-lb-line:last-child {
+  background: linear-gradient(90deg, var(--jm-gold-light), transparent);
+}
+
+@keyframes lbCaption {
+  from { opacity: 0; transform: translate3d(0, 10px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* ---------- Thumbnails ---------- */
+.about-nineth-lb-thumbs {
+  position: absolute;
+  left: 50%;
+  bottom: calc(clamp(16px, 3vh, 26px) + env(safe-area-inset-bottom, 0px));
+  z-index: 5;
+  display: flex;
+  gap: 10px;
+  max-width: calc(100% - 40px);
+  padding: 8px 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  background: rgba(7, 26, 38, 0.8);
+  border: 1px solid rgba(217, 168, 90, 0.45);
+  border-radius: 16px;
+  transform: translate3d(-50%, 0, 0);
+  animation: lbThumbs 0.7s var(--jm-ease) 0.2s both;
+}
+
+.about-nineth-lb-thumbs::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes lbThumbs {
+  from { opacity: 0; transform: translate3d(-50%, 18px, 0); }
+  to   { opacity: 1; transform: translate3d(-50%, 0, 0); }
+}
+
+.about-nineth-lightbox.is-closing .about-nineth-lb-thumbs {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  animation: none;
+}
+
+.about-nineth-lb-thumb {
+  flex: 0 0 auto;
+  width: clamp(52px, 5vw, 66px);
+  height: clamp(38px, 3.6vw, 46px);
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--jm-navy);
+  border: 2px solid transparent;
+  border-radius: 10px;
+  opacity: 0.5;
+  touch-action: manipulation;
+  transition: opacity 0.3s ease, border-color 0.3s ease, transform 0.3s var(--jm-ease);
+}
+
+.about-nineth-lb-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .about-nineth-lb-thumb:hover {
+    opacity: 0.9;
+    transform: translate3d(0, -2px, 0);
+  }
+}
+
+.about-nineth-lb-thumb.is-active {
+  opacity: 1;
+  border-color: var(--jm-gold-light);
+}
+
+.about-nineth-lb-thumb:focus-visible {
+  outline: 2px solid var(--jm-crimson);
+  outline-offset: 2px;
 }
 
 /* =========================================================
-   RESPONSIVE
+   RESPONSIVE (only what fluid sizing cannot handle)
 ========================================================= */
 
-@media (min-width: 1600px) {
-  .about-nineth {
-    padding: 110px 0 100px;
-  }
-
-  .about-nineth-group {
-    gap: 38px;
-    padding-right: 38px;
-  }
-
-  .about-nineth-card {
-    flex-basis: 380px;
-    width: 380px;
-  }
-
-  .about-nineth-frame {
-    height: 262px;
-  }
-
-  .about-nineth-track {
-    animation-duration: 62s;
-  }
-}
-
-@media (max-width: 1200px) {
-  .about-nineth {
-    padding: 82px 0 80px;
-  }
-
-  .about-nineth-group {
-    gap: 26px;
-    padding-right: 26px;
-  }
-
-  .about-nineth-card {
-    flex-basis: 300px;
-    width: 300px;
-  }
-
-  .about-nineth-frame {
-    height: 208px;
-  }
-
-  .about-nineth-track {
-    animation-duration: 48s;
-  }
-}
-
+/* Tablets and phones: arrows move to the bottom, beside the thumbnails */
 @media (max-width: 768px) {
-  .about-nineth {
-    padding: 70px 0 70px;
+  .about-nineth-lightbox {
+    --lb-pad-top: 70px;
+    --lb-pad-bottom: 118px;
+    --lb-pad-side: 12px;
   }
 
-  .about-nineth-heading {
-    margin-bottom: 30px;
+  .about-nineth-lb-arrow {
+    top: auto;
+    bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    margin-top: 0;
   }
 
-  .about-nineth-group {
-    gap: 20px;
-    padding-right: 20px;
-  }
+  .about-nineth-lb-prev { left: calc(14px + env(safe-area-inset-left, 0px)); }
+  .about-nineth-lb-next { right: calc(14px + env(safe-area-inset-right, 0px)); }
 
-  .about-nineth-card {
-    flex-basis: 262px;
-    width: 262px;
-    padding: 7px;
-    border-radius: 24px;
-  }
-
-  .about-nineth-card:nth-child(even) {
-    margin-top: 22px;
-  }
-
-  .about-nineth-frame {
-    height: 182px;
-    border-radius: 18px;
-  }
-
-  .about-nineth-track {
-    animation-duration: 42s;
+  .about-nineth-lb-thumbs {
+    max-width: calc(100% - 130px);
+    bottom: calc(24px + env(safe-area-inset-bottom, 0px));
   }
 }
 
+/* Small phones: hide thumbnails, centre arrows */
 @media (max-width: 480px) {
-  .about-nineth {
-    padding: 58px 0 60px;
+  .about-nineth-lb-thumbs {
+    display: none;
   }
 
-  .about-nineth-heading {
-    margin-bottom: 24px;
-    padding: 0 16px;
-  }
+  .about-nineth-lb-prev { left: calc(50% - 62px); }
+  .about-nineth-lb-next { right: calc(50% - 62px); }
 
-  .about-nineth-eyebrow {
-    padding: 7px 16px 7px 13px;
-    font-size: 10.5px;
-    letter-spacing: 0.12em;
-  }
-
-  .about-nineth-title {
+  .about-nineth-lb-figure figcaption {
     gap: 10px;
-    margin-top: 14px;
+    letter-spacing: 0.14em;
   }
 
-  .about-nineth-subtitle {
-    max-width: 300px;
-    font-size: 13.5px;
-  }
-
-  .about-nineth-gallery {
-    padding-bottom: 44px;
-  }
-
-  .about-nineth-group {
-    gap: 16px;
-    padding-right: 16px;
-  }
-
-  .about-nineth-card {
-    flex-basis: 226px;
-    width: 226px;
-    padding: 6px;
-    border-radius: 21px;
-  }
-
-  .about-nineth-card:nth-child(even) {
-    margin-top: 18px;
-  }
-
-  .about-nineth-frame {
-    height: 160px;
-    border-radius: 16px;
-  }
-
-  .about-nineth-tag {
-    left: 10px;
-    bottom: 10px;
-    padding: 6px 11px 6px 9px;
-    font-size: 9px;
-  }
-
-  .about-nineth-instagram-button {
-    width: 52px;
-    height: 52px;
-  }
-
-  .about-nineth-overlay-text {
-    font-size: 10px;
-  }
-
-  .about-nineth-track {
-    animation-duration: 36s;
-  }
-
-  .about-nineth-bottom {
-    gap: 12px;
-  }
-
-  .about-nineth-bottom-line {
-    width: 28px;
-  }
-
-  .about-nineth-bottom-text {
-    font-size: 9.5px;
-    letter-spacing: 0.16em;
-  }
-
-  .about-nineth-cta-wrap {
-    margin-top: 24px;
-  }
-
-  .about-nineth-cta {
-    padding: 14px 26px;
-    font-size: 13px;
+  .about-nineth-lb-close span {
+    letter-spacing: 0.14em;
   }
 }
+
+/* Phones in landscape (very short screens) */
+@media (max-height: 520px) and (orientation: landscape) {
+  .about-nineth-lightbox {
+    --lb-pad-top: 58px;
+    --lb-pad-bottom: 18px;
+    --lb-pad-side: 76px;
+  }
+
+  .about-nineth-lb-thumbs,
+  .about-nineth-lb-figure figcaption {
+    display: none;
+  }
+
+  .about-nineth-lb-imgwrap img {
+    max-height: calc(100vh - var(--lb-pad-top) - var(--lb-pad-bottom));
+    max-height: calc(100dvh - var(--lb-pad-top) - var(--lb-pad-bottom));
+  }
+
+  .about-nineth-lb-arrow {
+    top: 50%;
+    bottom: auto;
+    margin-top: -22px;
+  }
+
+  .about-nineth-lb-prev { left: calc(14px + env(safe-area-inset-left, 0px)); right: auto; }
+  .about-nineth-lb-next { right: calc(14px + env(safe-area-inset-right, 0px)); left: auto; }
+}
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
   .about-nineth *,
   .about-nineth *::before,
-  .about-nineth *::after {
+  .about-nineth *::after,
+  .about-nineth-lightbox,
+  .about-nineth-lightbox * {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
@@ -654,8 +861,11 @@
 
   .about-nineth-gallery {
     overflow-x: auto;
-    -webkit-mask-image: none;
-    mask-image: none;
+  }
+
+  .about-nineth-gallery::before,
+  .about-nineth-gallery::after {
+    display: none;
   }
 
   .about-nineth-group[aria-hidden="true"] {

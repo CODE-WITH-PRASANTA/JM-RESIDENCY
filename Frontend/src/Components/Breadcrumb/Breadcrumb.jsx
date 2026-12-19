@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { FaHome, FaChevronRight } from "react-icons/fa";
 
 import "./Breadcrumb.css";
-import breadcrumbImage from "../../assets/breadcrumb.webp";
+import breadcrumbImage from "../../assets/home-1.webp";
 
 const Breadcrumb = ({
   title = "About Us",

@@ -1,17 +1,8 @@
-
 import React from "react";
 
-import {
-  Phone,
-  MapPin,
-  Clock,
-} from "lucide-react";
+import { Phone, MapPin, Clock } from "lucide-react";
 
-import {
-  FaWhatsapp,
-  FaInstagram,
-  FaYoutube,
-} from "react-icons/fa";
+import { FaWhatsapp, FaInstagram, FaYoutube } from "react-icons/fa";
 
 import "./Topbar.css";
 
@@ -23,38 +14,26 @@ const Topbar = () => {
       aria-label="Contact and social information"
     >
       <div className="Topbar__container">
-
         {/* LEFT: CONTACT INFORMATION */}
         <div className="Topbar__left">
-
-          <a
-            href="tel:+917735682314"
-            className="Topbar__item Topbar__phone"
-          >
-            <span className="Topbar__icon-wrap">
-              <Phone
-                size={13}
-                strokeWidth={2.2}
-                aria-hidden="true"
-              />
+          {/* PHONE */}
+          <a href="tel:+917735682314" className="Topbar__item Topbar__phone">
+            <span className="Topbar__icon-wrap Topbar__icon-wrap--gold">
+              <Phone size={14} strokeWidth={2.4} aria-hidden="true" />
             </span>
 
-            <span>+91 77356 82314</span>
+            <span className="Topbar__phone-number">+91 77356 82314</span>
           </a>
 
-          <span
-            className="Topbar__divider"
-            aria-hidden="true"
-          />
+          <span className="Topbar__divider" aria-hidden="true" />
 
+          {/* LOCATION */}
           <div className="Topbar__item Topbar__location">
-            <MapPin
-              size={13}
-              strokeWidth={2.2}
-              aria-hidden="true"
-            />
+            <span className="Topbar__icon-wrap">
+              <MapPin size={14} strokeWidth={2.2} aria-hidden="true" />
+            </span>
 
-            <span>
+            <span className="Topbar__text">
               Puri, Odisha · Near Temple &amp; Sea Beach
             </span>
           </div>
@@ -64,27 +43,29 @@ const Topbar = () => {
             aria-hidden="true"
           />
 
+          {/* FRONT DESK HOURS */}
           <div className="Topbar__item Topbar__hours">
-            <Clock
-              size={13}
-              strokeWidth={2.2}
-              aria-hidden="true"
-            />
+            <span className="Topbar__icon-wrap">
+              <Clock size={14} strokeWidth={2.2} aria-hidden="true" />
+              <span className="Topbar__pulse" aria-hidden="true" />
+            </span>
 
-            <span>24/7 Front Desk</span>
+            <span className="Topbar__text">24/7 Front Desk</span>
           </div>
-
         </div>
+
+        {/* CENTER: TAGLINE (wide screens only) */}
+        <p className="Topbar__tagline">
+          <i aria-hidden="true" />
+          <span>Stay Closer to the Divine</span>
+          <i aria-hidden="true" />
+        </p>
 
         {/* RIGHT: SOCIAL MEDIA */}
         <div className="Topbar__right">
-
-          <span className="Topbar__follow-label">
-            Connect:
-          </span>
+          <span className="Topbar__follow-label">Connect</span>
 
           <div className="Topbar__socials">
-
             {/* WHATSAPP */}
             <a
               href="https://wa.me/917735682314"
@@ -94,10 +75,7 @@ const Topbar = () => {
               aria-label="Chat with us on WhatsApp"
               title="WhatsApp"
             >
-              <FaWhatsapp
-                size={14}
-                aria-hidden="true"
-              />
+              <FaWhatsapp size={16} aria-hidden="true" />
             </a>
 
             {/* INSTAGRAM */}
@@ -109,10 +87,7 @@ const Topbar = () => {
               aria-label="Follow us on Instagram"
               title="Instagram"
             >
-              <FaInstagram
-                size={14}
-                aria-hidden="true"
-              />
+              <FaInstagram size={16} aria-hidden="true" />
             </a>
 
             {/* YOUTUBE */}
@@ -124,15 +99,10 @@ const Topbar = () => {
               aria-label="Subscribe on YouTube"
               title="YouTube"
             >
-              <FaYoutube
-                size={14}
-                aria-hidden="true"
-              />
+              <FaYoutube size={16} aria-hidden="true" />
             </a>
-
           </div>
         </div>
-
       </div>
     </div>
   );
